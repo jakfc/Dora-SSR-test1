@@ -151,6 +151,17 @@ export interface HistoryCodexEntry {
 }
 
 export const GameConfig = {
+	/**
+	 * 启动时把窗口设成这个像素尺寸（窗口化，1920x1080 = 标准 16:9 全高清）。
+	 * 设成 0 就不动窗口尺寸，由玩家自己拉。
+	 * 为什么写死：窗口如果不符 16:9，UI 空间会被撑成比设计框更宽/更高的一块，
+	 * 四角 UI 就会看上去偏移。1920x1080 下 UI 空间正好 = 设计框 1280x720（零留白）。
+	 */
+	WINDOW_WIDTH: 1920,
+	WINDOW_HEIGHT: 1080,
+	/** 启动时是否全屏；窗口化用 false */
+	WINDOW_FULLSCREEN: false,
+
 	// 视图与地图空间常量 (1D 逻辑，2D 卷轴)
 	SCREEN_WIDTH: 1280,
 	SCREEN_HEIGHT: 720,
