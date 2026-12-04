@@ -1,5 +1,4 @@
 local GS = require('src.config.GameState')
-local GC = require('src.config.GameConfig')
 local gs = GS.GameState.instance
 print(string.format('NIGHT day=%d phase=%s hallHp=%d/%d innerGateHp=%d/%d eastGateHp=%d/%d open=%s',
   gs.day, gs.phase, gs.ancestralHallHp, gs.ancestralHallMaxHp,

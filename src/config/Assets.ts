@@ -69,6 +69,7 @@ export const PERSON_TARGET: Record<string, number> = {
 	'villager_BUILDER': 1.0,
 	'villager_MILITIA': 1.0,
 	'villager_KUNG_FU': 1.0,
+	'villager_ARCHER': 1.0,
 	// 王叔杲是主角，比族丁高半个头
 	'player_idle': 1.08,
 	// 贼兵：斥候跟人差不多，武士高一头，头目要压人一头
@@ -81,6 +82,7 @@ export const PERSON_TARGET: Record<string, number> = {
 	'tool_hammer': 0.52,
 	'tool_spear': 0.52,
 	'tool_manual': 0.52,
+	'tool_bow': 0.52,
 	'salvage_driftwood': 0.48,
 	'salvage_salt_bag': 0.48,
 	// 田：贴地，只到人膝盖
@@ -97,10 +99,18 @@ export const PERSON_TARGET: Record<string, number> = {
 	'lm_house_lv1': 3.0,
 	'lm_house_lv2': 3.8,
 	'lm_house_lv3': 4.6,
-	// 城墙／箭塔：墙 3.2 人，塔 2.7~3.1 人
+	// 城墙／敌台：墙 5.0 人，lv1 敌台拔高到 5.5~5.6 人、上墙段 4.2 人、lv2 5.1~5.2 人
+	// ⚠ tower_arrow* 三行是第十二轮删箭塔后留下的退役记账：图还在盘上、登记还在，
+	// 只是 src/ 里再没有代码取它们（账落 tools/_probe_assetcov.lua 的 DEAD 名单）。
 	'lm_MAIN_WALL': 5.0,
-	'tower_arrow': 4.4,
-	'tower_cannon': 4.3,
+	'lm_wall_segment': 5.0,
+	'lm_wall_end_w': 5.0,
+	'lm_wall_end_e': 5.0,
+	'lm_barbican_wall': 5.0,
+	'tower_arrow': 5.6,
+	'tower_cannon': 5.5,
+	'tower_arrow_onwall': 4.2,
+	'tower_cannon_onwall': 4.2,
 	'tower_arrow_lv2': 5.2,
 	'tower_cannon_lv2': 5.1,
 	// 官署／宗祠：3 人起步，升级逐级拔高
@@ -116,7 +126,12 @@ export const PERSON_TARGET: Record<string, number> = {
 	'lm_EAST_GATE': 6.0,
 	'lm_EAST_GATE_lv2': 6.6,
 	'lm_EAST_GATE_lv3': 7.2,
+	'lm_EAST_OUTER_GATE': 6.0,
+	'lm_EAST_OUTER_GATE_lv2': 6.6,
+	'lm_EAST_OUTER_GATE_lv3': 7.2,
 	'gate_portcullis': 1.75,
+	'gate_cannon_body': 0.9,
+	'gate_cannon_mount': 0.7,
 	// 码头：桥面比人略高，桩子插在水里，总高约 3 人
 	// 栈桥是低矮的水上平台：连桩带面 2 人高（比人高一点，人才走得上去）
 	'lm_pier_W': 2.05,
@@ -155,12 +170,23 @@ export const ART: Record<string, ArtSpec> = {
 	'ground_decal_05': { path: 'assets/sprites/props/decal_shell_01.png', h: 6 },
 	'ground_decal_06': { path: 'assets/sprites/props/decal_wood_01.png', h: 8 },
 	'horizon': { path: 'assets/bg/d06_horizon_silhouette.png', w: 1280, h: 160, stretch: true, ax: 0, ay: 0 },
+	// 大帽山：远景唯一的主峰剪影。不平铺、只摆一座，给整条海岸线一个可辨认的地理锚
+	// （horizon 是 1280 宽的无缝带，重复感靠镜像压；主峰必须是「只有一个」才立得住）。
+	// 尺寸只给 w：1x 画布 160×380（@2x 320×760），按宽高比推显示高 = 380，
+	// base 落 GROUND_Y(104) ⇒ 峰顶离地 380、世界 y 484，仍在雾带顶 FOG_TOP(=GROUND_Y+420=524) 之下，
+	// 不会穿出雾层。⚠ 改 w 要连带复核峰顶与雾带/屋影的关系，不要只看不顺眼就放大。
+	'daluo_mountain': { path: 'assets/bg/b09_daluo_mountain.png', w: 160, ax: 0, ay: 0 },
 
 	// 中景村舍 / 标题封面 / 结算画面
 	'mid_houses': { path: 'assets/bg/d08_mid_houses.png', w: 1280, h: 160, stretch: true, ax: 0, ay: 0 },
 	'title_bg': { path: 'assets/bg/d09_title_bg.png', stretch: true, ax: 0, ay: 0 },
+	'cg_01': { path: 'assets/bg/cg01_wokou_raid.png', stretch: true, ax: 0.5, ay: 0.5 },
+	'cg_02': { path: 'assets/bg/cg02_return_oath.png', stretch: true, ax: 0.5, ay: 0.5 },
+	'cg_03': { path: 'assets/bg/cg03_eighteen_sections.png', stretch: true, ax: 0.5, ay: 0.5 },
+	'cg_04': { path: 'assets/bg/cg04_barbican_dawn.png', stretch: true, ax: 0.5, ay: 0.5 },
 	'over_victory': { path: 'assets/bg/d10_victory.png', stretch: true, ax: 0, ay: 0 },
 	'over_defeat': { path: 'assets/bg/d11_defeat.png', stretch: true, ax: 0, ay: 0 },
+	'fog_cloud': { path: 'assets/bg/b09_fog_cloud.png', w: 400, h: 400, stretch: true, ax: 0, ay: 0 },
 
 	// ---------- 地标建筑：升级 = 换一座楼，每级都有独立模型 ----------
 	'lm_ANCESTRAL_HALL': { path: 'assets/buildings/b01_shrine.png', w: 253, padBottom: 0.011 },
@@ -174,13 +200,23 @@ export const ART: Record<string, ArtSpec> = {
 	'lm_INNER_GATE_lv3': { path: 'assets/buildings/b04_inner_water_gate_lv3.png', w: 165, padBottom: 0.003 },
 	'lm_INNER_GATE_broken': { path: 'assets/buildings/b04_inner_water_gate_broken.png', w: 185, padBottom: 0.003 },
 	'lm_MAIN_WALL': { path: 'assets/buildings/b05_main_wall.png', w: 281 },
+	'lm_wall_segment': { path: 'assets/buildings/b05_wall_segment.png', w: 640, ax: 0 },
+	'lm_wall_end_w': { path: 'assets/buildings/b05_wall_end_w.png', w: 160, ax: 0 },
+	'lm_wall_end_e': { path: 'assets/buildings/b05_wall_end_e.png', w: 160, ax: 1 },
+	'lm_barbican_wall': { path: 'assets/buildings/b05b_barbican_wall.png', w: 340, ax: 0 },
 	'lm_EAST_GATE': { path: 'assets/buildings/b06_east_gate_barbican.png', w: 193, padBottom: 0.009 },
-	// 东门开启后的状态：把画布上半部分裁掉
-	'lm_EAST_GATE_open': { path: 'assets/buildings/b06_east_gate_barbican.png', w: 193, padBottom: 0.009, cropTop: 0.47 },
+	// 东门开启后的状态：门洞吊闸升起，直接换开启态贴图
+	'lm_EAST_GATE_open': { path: 'assets/buildings/b06_east_gate_open.png', w: 193, padBottom: 0.009 },
 	// 城门被攻破（耐久归零）后的破损态
 	'lm_EAST_GATE_broken': { path: 'assets/buildings/b06_east_gate_broken.png', w: 193, padBottom: 0.009 },
 	'lm_EAST_GATE_lv2': { path: 'assets/buildings/b06_east_gate_lv2.png', w: 181, padBottom: 0.009 },
 	'lm_EAST_GATE_lv3': { path: 'assets/buildings/b06_east_gate_lv3.png', w: 169, padBottom: 0.009 },
+	// 东门瓮城外门（迎敌大门：常态 / 开启 / 破损 / Lv2 / Lv3）
+	'lm_EAST_OUTER_GATE': { path: 'assets/buildings/b06b_outer_gate.png', w: 193, padBottom: 0.009 },
+	'lm_EAST_OUTER_GATE_open': { path: 'assets/buildings/b06b_outer_gate_open.png', w: 193, padBottom: 0.009 },
+	'lm_EAST_OUTER_GATE_broken': { path: 'assets/buildings/b06b_outer_gate_broken.png', w: 193, padBottom: 0.009 },
+	'lm_EAST_OUTER_GATE_lv2': { path: 'assets/buildings/b06b_outer_gate_lv2.png', w: 181, padBottom: 0.009 },
+	'lm_EAST_OUTER_GATE_lv3': { path: 'assets/buildings/b06b_outer_gate_lv3.png', w: 169, padBottom: 0.003 },
 	// 民居：每级一座（lv0 是空地地基）
 	'lm_house_plot': { path: 'assets/buildings/b12_house_plot.png', w: 43 },
 	'lm_house_lv1': { path: 'assets/buildings/b12_house_lv1.png', w: 139 },
@@ -198,11 +234,21 @@ export const ART: Record<string, ArtSpec> = {
 	'lm_saltflat_lv3': { path: 'assets/buildings/b10_saltflat_lv3.png', w: 470, padBottom: 0.03 },
 	// 东门闸门：可上下滑动的铁闸（闭门落下 / 开门升起），与城门楼分开画，开关才不割裂
 	'gate_portcullis': { path: 'assets/buildings/b06_east_gate_portcullis.png', w: 68 },
+	// 门顶佛郎机炮（炮身 + 炮架分开便于两态换图）
+	'gate_cannon_body': { path: 'assets/sprites/props/gate_cannon_body.png', w: 80, ay: 0.5 },
+	'gate_cannon_mount': { path: 'assets/sprites/props/gate_cannon_mount.png', w: 70 },
 	// 敌台：lv1 是低矮炮台、lv2 画布更宽更高，按可见内容同宽折算保持像素比例
-	'tower_arrow': { path: 'assets/buildings/b07_tower_arrow.png', w: 117 },
-	'tower_cannon': { path: 'assets/buildings/b08_tower_cannon.png', w: 117, padBottom: 0.019 },
+	// tower_arrow* = 已退役的箭楼图（第十二轮用户令删箭塔，射箭职能搬到城墙栈道），
+	// 登记保留是为了「图还在盘上」这件事有账可查；真要清理素材时照这三行删就不会误删。
+	'tower_arrow': { path: 'assets/buildings/b07_tower_arrow.png', w: 112 },
+	'tower_cannon': { path: 'assets/buildings/b08_tower_cannon.png', w: 110 },
+	'tower_arrow_onwall': { path: 'assets/buildings/b07_tower_arrow_onwall.png', w: 112 },
+	'tower_cannon_onwall': { path: 'assets/buildings/b08_tower_cannon_onwall.png', w: 112 },
+	// 王家拳的气劲波（武师远程放波）。缺图时 Villager 退回程序化月牙，不会崩
+	'fx_qi_wave': { path: 'assets/sprites/props/fx_qi_wave.png', w: 34, ay: 0.5 },
 	'tower_arrow_lv2': { path: 'assets/buildings/b07_tower_arrow_lv2.png', w: 156 },
 	'tower_cannon_lv2': { path: 'assets/buildings/b08_tower_cannon_lv2.png', w: 153 },
+	'tower_cannon_broken': { path: 'assets/buildings/b08_tower_cannon_broken.png', w: 110 },
 	// 东西海岸登陆点（同一张滩头图，摆在两头）
 	'lm_coast': { path: 'assets/bg/b11_coast.png', w: 300 },
 	// 两头的倭寇码头：完好时贼船靠岸，拆了就只剩散兵
@@ -223,6 +269,7 @@ export const ART: Record<string, ArtSpec> = {
 	'villager_BUILDER': { path: 'assets/sprites/villagers/villager_builder_01.png', h: 50, padTop: 0.031, padBottom: 0.031 },
 	'villager_MILITIA': { path: 'assets/sprites/villagers/villager_militia_01.png', h: 50, padTop: 0.031, padBottom: 0.031 },
 	'villager_KUNG_FU': { path: 'assets/sprites/villagers/villager_kung_fu_01.png', h: 50, padTop: 0.318, padBottom: 0.031 },
+	'villager_ARCHER': { path: 'assets/sprites/villagers/villager_archer_01.png', h: 50, padTop: 0.036, padBottom: 0.031 },
 	'enemy_SCOUT': { path: 'assets/sprites/enemies/enemy_scout_01.png', h: 52, padTop: 0.156, padBottom: 0.031 },
 	'enemy_SAMURAI': { path: 'assets/sprites/enemies/enemy_samurai_01.png', h: 62, padTop: 0.443, padBottom: 0.031 },
 	'enemy_BOSS': { path: 'assets/sprites/enemies/enemy_boss_01.png', h: 82, padTop: 0.457, padBottom: 0.023 },
@@ -235,6 +282,7 @@ export const ART: Record<string, ArtSpec> = {
 	'tool_hammer': { path: 'assets/sprites/tools/tool_hammer.png', h: 26, padTop: 0.042, padBottom: 0.042 },
 	'tool_spear': { path: 'assets/sprites/tools/tool_spear.png', h: 26, padTop: 0.042, padBottom: 0.042 },
 	'tool_manual': { path: 'assets/sprites/tools/tool_manual.png', h: 26, padTop: 0.042, padBottom: 0.042 },
+	'tool_bow': { path: 'assets/sprites/tools/tool_bow.png', h: 26, padTop: 0.042, padBottom: 0.042 },
 	'salvage_driftwood': { path: 'assets/sprites/tools/salvage_driftwood.png', h: 24 },
 	'salvage_salt_bag': { path: 'assets/sprites/tools/salvage_salt_bag.png', h: 24 },
 	'fx_shockwave': { path: 'assets/sprites/props/fx_shockwave.png', w: 90, h: 18, stretch: true },
@@ -250,6 +298,11 @@ export const ART: Record<string, ArtSpec> = {
 	'fx_cannon_hit': { path: 'assets/sprites/props/fx_cannon_hit.png', w: 60, h: 60, stretch: true, ay: 0.5 },
 	'fx_recruit': { path: 'assets/sprites/props/fx_recruit.png', h: 200 },
 	'fx_levelup': { path: 'assets/sprites/props/fx_levelup.png', h: 200 },
+	'fx_dust': { path: 'assets/sprites/props/fx_dust.png', w: 64, h: 64, stretch: true, ay: 0.5 },
+	'fx_gun_smoke': { path: 'assets/sprites/props/fx_gun_smoke_01.png', w: 96, h: 96, stretch: true, ay: 0.5 },
+	'fx_gun_smoke_02': { path: 'assets/sprites/props/fx_gun_smoke_02.png', w: 96, h: 96, stretch: true, ay: 0.5 },
+	'fx_gun_smoke_03': { path: 'assets/sprites/props/fx_gun_smoke_03.png', w: 96, h: 96, stretch: true, ay: 0.5 },
+	'fx_gun_smoke_04': { path: 'assets/sprites/props/fx_gun_smoke_04.png', w: 96, h: 96, stretch: true, ay: 0.5 },
 
 	// ---------- HUD 底板 / 控件 ----------
 	'ui_top_bar': { path: 'assets/ui/e01_top_bar.png', stretch: true, ax: 0, ay: 0 },
@@ -286,6 +339,7 @@ export const ART: Record<string, ArtSpec> = {
 	'icon_role_builder': { path: 'assets/ui/icons/icon_role_builder.png', h: 22 },
 	'icon_role_militia': { path: 'assets/ui/icons/icon_role_militia.png', h: 22 },
 	'icon_role_kungfu': { path: 'assets/ui/icons/icon_role_kungfu.png', h: 22 },
+	'icon_role_archer': { path: 'assets/ui/icons/icon_role_archer.png', h: 22 },
 	// 地标可置办的工具图标（HUD 提示用）
 	'icon_tool_hoe': { path: 'assets/ui/icons/icon_tool_hoe.png', h: 22 },
 	'icon_tool_shovel': { path: 'assets/ui/icons/icon_tool_shovel.png', h: 22 },
@@ -427,14 +481,18 @@ export function artSize(id: string): Size.Type | undefined {
  * @returns 精灵实例；素材缺失时返回 undefined —— 调用方应回退到程序化绘制。
  */
 export function artInto(holder: Node.Type, id: string, mirror?: Node.Type): Sprite.Type | undefined {
-	if (holder.tag !== id) {
+	// 「同 id 复用」的判据必须是「art 子节点真的还在」，不能只看 tag：
+	// 实测 artHide 里的 `holder.tag = ''` 并不生效（引擎把空串 tag 赋值吞了），
+	// 于是 hide 之后 tag 仍留着旧 id、子节点却被 removeAllChildren 摘光了。
+	// 只看 tag 会让下一次同 id 的 artInto 整段跳过创建，然后 return 一个不存在的子节点，
+	// 调用方误判成「素材缺失」而退回色块 —— 门顶炮（未架↔已架）与铁闸都是这个形状。
+	const existing = holder.getChildByTag('art');
+	if (holder.tag !== id || existing === undefined) {
 		// 只换掉贴图本体，别把挂点下其它东西（水面倒影挂点）一起清掉
-		const old = holder.getChildByTag('art');
-		if (old !== undefined) old.removeFromParent();
+		if (existing !== undefined) existing.removeFromParent();
 		holder.tag = id;
 		const sprite = artSprite(id);
 		if (sprite === undefined) {
-			holder.tag = '';
 			holder.visible = false;
 			if (mirror !== undefined) mirror.removeAllChildren();
 			return undefined;
@@ -615,7 +673,15 @@ export function artAnimInto(
 	const n = frames.length;
 	// 标签带帧数：帧序列变化（美术补图/换前缀）时自动重建
 	const tag = `anim|${styleId}|${prefix}|${n}`;
-	if (holder.tag !== tag) {
+	// ⚠ 判据不能只看 tag（与 artInto 的 existing 兜底同源，第七轮踩过）：
+	//   artHide() 里 holder.tag = '' 在引擎**不生效**，但 removeAllChildren() 生效
+	//   ⇒ 挂点已空、tag 却还留着旧值，只看 tag 会让下一次同 tag 调用整段跳过创建，
+	//   逐帧 getChildByTag 全 miss ⇒ 返回 undefined、挂点 visible 仍是 artHide 设的 false
+	//   ⇒ 角色默默退成程序化色块，编译与静态几何门禁**完全看不出来**。
+	// 所以「有帧却查不到首帧」也必须判成脏：f1 是帧精灵的数字标签（1 起），
+	// 只在 n > 0 时查它，避免无帧时每帧白跑一次 removeAllChildren。
+	const stale = holder.tag !== tag || (n > 0 && holder.getChildByTag('f1') === undefined);
+	if (stale) {
 		holder.removeAllChildren();
 		holder.tag = tag;
 		if (spec === undefined || n === 0) {
@@ -656,6 +722,24 @@ export function artAnimInto(
 export function artAnimFace(holder: Node.Type, styleId: string, facingLeft: boolean): void {
 	const base = flipBaseOf(styleId);
 	holder.scaleX = facingLeft ? -base : base;
+}
+
+/**
+ * 遍历一个美术挂点下的**全部**精灵：逐帧动画的 `f1..fN` 与静态单帧的 `art`。
+ *
+ * 为什么需要它：受击闪白要改的是「精灵自身的 blendFunc / color」，而
+ * `Sprite.texture` 是 readonly ⇒ 没法造一张副本去同步帧，只能直接动本体；
+ * 而动画每 0.08s 就换一张可见帧精灵，只动「当前那张」会把上一张永久留在叠加态。
+ * 所以必须能把全部帧精灵一次性点亮／还原。帧精灵靠数字标签索引，
+ * 绕开本项目运行时不支持的 `node.children.length`。
+ */
+export function artEachSprite(holder: Node.Type, visit: (sprite: Sprite.Type) => void): void {
+	for (let i = 0; i < ANIM_MAX_FRAMES; i++) {
+		const s = holder.getChildByTag(`f${i + 1}`) as Sprite.Type | undefined;
+		if (s !== undefined) visit(s);
+	}
+	const single = holder.getChildByTag('art') as Sprite.Type | undefined;
+	if (single !== undefined) visit(single);
 }
 
 /** 动画播放速率（帧/秒），按动作区分节奏。 */

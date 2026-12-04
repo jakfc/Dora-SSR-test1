@@ -112,6 +112,9 @@ export function tickFx(dt: number): void {
 			const scale = 1 + it.grow * t;
 			it.sprite.scaleX = it.sign * scale;
 			it.sprite.scaleY = scale;
+			// ⚠ Node.opacity 的值域是 **0~1.0**（Dora.d.ts:3096「应在0到1.0之间」），
+			// 不是 Color 的 0~255。这里必须保持 1 - t：接特效时我一度误把它乘成 255 倍，
+			// 结果特效卡在满不透明直到消失（反而不淡出）。探针 stageA 有值域断言守住这条。
 			it.sprite.opacity = Math.max(0, 1 - t);
 		}
 		if (it.rise !== 0) {
@@ -163,4 +166,24 @@ export function clearFx(): void {
 	pulses.splice(0, pulses.length);
 	moveYs.splice(0, moveYs.length);
 	clearPixelFx();
+}
+
+/**
+ * 当前活着的一次性特效个数。
+ * 只给回归探针用：本项目运行时不支持 `node.children.length`，
+ * 所以「特效真的生成了、且播完自动回收不泄漏」只能从这个出口取确定数字。
+ */
+export function fxLiveCount(): number {
+	return items.length;
+}
+
+/**
+ * 最近一个特效的精灵不透明度（**0~1 值域**）。无特效或无素材时返回 -1。
+ * 只给回归探针用：专门守住「把 Node.opacity 当 0~255 写」这类错 ——
+	 * 那种错不会报错，只会让特效卡在满不透明直到突然消失，肉眼以外没人发现。
+ */
+export function fxTopOpacity(): number {
+	if (items.length === 0) return -1;
+	const it = items[items.length - 1];
+	return it.sprite !== undefined ? it.sprite.opacity : -1;
 }

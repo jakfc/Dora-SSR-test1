@@ -1,16 +1,36 @@
 import { Color, DrawNode, KeyName, Keyboard, Label, Node, Size, Sprite, Vec2 } from 'Dora';
 import { SceneManager } from 'src/scenes/SceneManager';
-import { EnemyType, GameConfig, LandmarkId, ProjectKind, VillagerRole } from 'src/config/GameConfig';
+import { EnemyType, GameConfig, GateMountId, LandmarkId, ProjectKind, TowerFocus, VillagerRole, rogueCardById } from 'src/config/GameConfig';
 import { Screen } from 'src/config/Screen';
-import { artAt, artCover, artCoverSize, artInto, artReady, artStretch } from 'src/config/Assets';
+import { artAt, artCover, artCoverSize, artInto, artReady, artSize, artStretch } from 'src/config/Assets';
 import { GameState, BuildProject } from 'src/config/GameState';
 import { DefenseTower } from 'src/entities/DefenseTower';
 import { Enemy } from 'src/entities/Enemy';
 import { Player } from 'src/entities/Player';
-import { ToolDrop, Villager } from 'src/entities/Villager';
-import { HudLayer } from 'src/ui/HudLayer';
+import { Trap, clearTraps } from 'src/entities/Trap';
+import { clearWallPosts, ToolDrop, Villager } from 'src/entities/Villager';
+import { HudLayer, HouseFocus } from 'src/ui/HudLayer';
 import { animateMoveY, playFx, pulseNode, tickFx } from 'src/ui/Fx';
 import { soundBgm, soundSfx } from 'src/audio/Sound';
+
+/**
+ * 一道门的铁闸状态。两道门（东门内门 4980 / 瓮城外门 5320）各占一份，
+ * 共用同一套缓动与同一张栅身素材 —— 开闭的语言必须一致，
+ * 否则一道门是「平滑升闸」、另一道是「啪一下换整张图」，看着就是两处门不是一套城。
+ */
+interface GateLiftState {
+	node: Node.Type;
+	draw: DrawNode.Type;
+	/** 门中心 x（世界坐标），缓动与装机都以此为准 */
+	x: number;
+	/** 0 = 落闸，1 = 提闸 */
+	target: number;
+	/** 当前插值位置 */
+	lift: number;
+	prev: number;
+	/** 程序化铁栅只建一次，避免每次刷新叠一层 */
+	built: boolean;
+}
 
 interface ScavengeDrop {
 	x: number;
@@ -25,13 +45,21 @@ interface PendingSpawn {
 	side: 'W' | 'E';
 }
 
-/** 工地可视化：进度条 + 抡锤动画 */
+/** 工地可视化：脚手架（随工期长高）+ 进度条 + 抡锤动画 + 竣工拆架 */
 interface ProjectView {
 	p: BuildProject;
 	node: Node.Type;
 	bar: DrawNode.Type;
 	label: Label.Type;
 	hammer: Sprite.Type | undefined;
+	/** 脚手架本体（程序化木架，每帧重画） */
+	scaffold: DrawNode.Type;
+	/** 脚手架外框：anchor 锁左下角，size.height 恒等于当前架高（探针就量这个数） */
+	scaffoldBox: Node.Type;
+	/** 拆架计时：< 0 = 还在施工；>= 0 = 竣工后正在拆架 */
+	teardown: number;
+	/** 这项工程的落架高度（SCAFFOLD.maxHeight[kind]） */
+	maxHeight: number;
 }
 
 interface FloatingText {
@@ -46,6 +74,7 @@ const TOOL_ART: Partial<Record<VillagerRole, string>> = {
 	BUILDER: 'tool_hammer',
 	MILITIA: 'tool_spear',
 	KUNG_FU: 'tool_manual',
+	ARCHER: 'tool_bow',
 };
 
 /** 场上还活着的倭寇大将（给 HUD 显示血条用）。 */
@@ -54,6 +83,111 @@ const findBoss = (list: Enemy[]): Enemy | undefined => {
 		if (!e.dead && e.type === 'BOSS') return e;
 	}
 	return undefined;
+};
+
+// ---------------- 击杀结算：经验 / 等级 / 肉鸽欠账 ----------------
+// ⚠ 全项目只有这一处给经验。要加第二处，就得先想清楚「一具尸体给几次」。
+
+/** 一次击杀的结算结果（主循环据此决定特效与弹面，探据此对账） */
+export interface KillReward {
+	/** 实际入账的经验（等级封顶后为 0 —— 那时 addXp 根本不累积） */
+	xp: number;
+	/** 本次触发的升级次数（0 = 只是攒经验） */
+	levels: number;
+	/** 饮血止渴：本次给主角补的气血 */
+	heal: number;
+	/** 缴获赃银：本次入裤的白银 */
+	silver: number;
+}
+
+/**
+ * 已结算过击杀之功的贼兵台账 —— 防双重计数的唯一凭据。
+ * 主循环每帧都会扫到同一具尸体（倒地动画那 0.7s 里它一直在 enemies 里），
+ * 没有这张台账就是「一具尸体给四十次经验」。
+ */
+const settledKills: Enemy[] = [];
+
+const settledBefore = (enemy: Enemy): boolean => {
+	for (let i = 0; i < settledKills.length; i++) {
+		if (settledKills[i] === enemy) return true;
+	}
+	return false;
+};
+
+/** 清击杀台账：新场景开场、以及场上一个贼兵都不剩时调用（免得跨局认旧账） */
+export function clearKillLedger(): void {
+	settledKills.length = 0;
+}
+
+/** 台账里记着几具已入账的尸体（只给探针看，游戏逻辑不读） */
+export function killLedgerSize(): number {
+	return settledKills.length;
+}
+
+/**
+ * 击杀经验口径：敌手 maxHp × PLAYER_XP.xpPerHp，不写死三个数。
+ * ⚠ 取整方向必须与 GameConfig.PLAYER_XP 注释里的「现行」对齐：斥候 90→11、精锐 210→25、
+ *   统领 780→94 —— 那是**四舍五入**（90 × 0.12 = 10.8 → 11）；用 floor 会得 10/25/93，
+ *   与契约的书面数字差一格。tools/_probe_rogue.lua 的 A0 段有漂移哨兵盯着这三个数。
+ */
+export function killXpOf(maxHp: number): number {
+	return Math.round(maxHp * GameConfig.PLAYER_XP.xpPerHp);
+}
+
+/**
+ * 一名贼兵死亡的确证结算 —— 全项目唯一给经验的地方。
+ *
+ * 三条口径都写在 GameConfig.PLAYER_XP 的注释里，这里只是执行，不另立一套：
+ *   1) 逃走的（escaped）不是战功，一律 0 经验；
+ *   2) 谁杀的不管 —— Enemy 不追踪伤害来源，主角拳脚 / 族丁 / 炮台 / 弓手同样入账，
+ *      硬做「最后一击归属」会牵动所有战斗结算，而守城本该算集体功劳；
+ *   3) 同一具尸体只认一次（台账兜住主循环每帧重扫）。
+ * healOnKill / silverOnKill 这两个旋钮也只在这里结算，Player.ts 不做。
+ *
+ * 只做「数值账」：特效、飘字与三选一弹面归调用方（主循环）。这样探针不必开场景就能
+ * 正面裁决 A 段（单点结算），而不是拿节点树间接推断。
+ */
+export function settleEnemyDeath(enemy: Enemy, player: Player): KillReward {
+	const empty: KillReward = { xp: 0, levels: 0, heal: 0, silver: 0 };
+	if (enemy.escaped || !enemy.dead) return empty;
+	if (settledBefore(enemy)) return empty;
+	settledKills.push(enemy);
+
+	const gs = GameState.instance;
+	// 封顶与否必须在 addXp 之前判：到顶时 addXp 直接吞掉这笔（不存尾数），
+	// 返回的 xp 照实报 0，免得调用方白放一次升级特效。
+	const atCap = gs.playerLevel >= GameConfig.PLAYER_XP.maxLevel;
+	const xp = killXpOf(enemy.maxHp);
+	const levels = gs.addXp(xp);
+
+	const heal = gs.rogueAdd('healOnKill');
+	if (heal > 0) player.heal(heal); // 倒地中 heal 自己会忽略
+	const silver = gs.rogueAdd('silverOnKill');
+	if (silver > 0) gs.addSilver(silver);
+
+	return { xp: atCap ? 0 : xp, levels, heal, silver };
+}
+
+/**
+ * 运行时探针出口（tools/_probe_rogue.lua 用）。
+ *
+ * 为什么要有这一层：GameScene 的 waitingRogueModal / hud / player / enemies 全是闭包局部量，
+ * 模块外面读不到；而「弹窗有没有真的闸住模拟」「保险有没有真的把面关掉」是致命级验收，
+ * 不能靠肉眼，也不能只拿 dayTimer 的变化间接推断。
+ * ⚠ 只做镜像与受控引用：游戏逻辑一律读闭包局部量，别让这个对象变成第二份真相。
+ */
+export const RogueProbe = {
+	/** 当前是否有 GameScene 在册（新场景开场时置 true） */
+	live: false,
+	/** 两道闸门的镜像（真值仍是闭包局部量 waitingRogueModal / waitingVictoryModal） */
+	rogueGate: false,
+	victoryGate: false,
+	hud: undefined as HudLayer | undefined,
+	player: undefined as Player | undefined,
+	enemies: undefined as Enemy[] | undefined,
+	/** 受控开关：探针用它把弹面立起来 / 收回去，不必伪造一次真升级 */
+	openRogue: undefined as (() => void) | undefined,
+	closeRogue: undefined as (() => void) | undefined,
 };
 
 function drawRect(
@@ -147,6 +281,25 @@ export function GameScene(): Node.Type {
 			const tile = artAt(farLayer, 'horizon', i * 1280 + (flip ? 1280 : 0), GameConfig.GROUND_Y);
 			if (tile !== undefined && flip) tile.scaleX = -1;
 		}
+	}
+
+	// 远景主峰：大帽山。horizon 是 1280 宽的无缝带、靠镜像平铺压重复感，而主峰「只有一座」才立得住，
+	// 所以不平铺、只摆一次，给整条海岸线一个可辨认的地理锚（堡后抬头就认得出自己在哪一面）。
+	// 落位一律从配置反推，不留魔法数：
+	//   峰心 x = 堡内地标两道门的中间量（内城水门 INNER_GATE ↔ 东门内门 EAST_GATE 的中点），
+	//   底沿 y = GROUND_Y，与 horizon / mid_houses 共用同一条基线；
+	//   'daluo_mountain' 登记的是 ax:0, ay:0 ⇒ artAt 的 (x, y) 就是显示矩形的左下角，
+	//   所以要减掉半个显示宽；显示宽/高走 artSize 实测（Assets.ts 改 w 会自动跟上）。
+	// 160×380 的宽高比 ⇒ 显示高 380 ⇒ 峰顶世界 y = 484：露在屋影顶 264 之上、雾带顶
+	// FOG_TOP(524) 之下。画序上它在 horizon 之后（同层后加者在前，不会被地平线剪影盖掉），
+	// 而整层 farLayer 又早于 midLayer 加入场景 ⇒ 主峰永远在屋影背后。
+	// 以上全部由一次性回归探针 tools/_probe_bgmountain.lua 用实测数字裁决，不靠观感。
+	const peakSize = artSize('daluo_mountain');
+	if (peakSize !== undefined) {
+		const peakCenterX = (LM.INNER_GATE.x + LM.EAST_GATE.x) / 2;
+		const peakNode = artAt(farLayer, 'daluo_mountain', peakCenterX - peakSize.width / 2, GameConfig.GROUND_Y);
+		// tag 是给探针用的锚点（活场景里按字符串找节点，不做引用比较）；不参与任何玩法
+		if (peakNode !== undefined) peakNode.tag = 'bg_daluo_peak';
 	}
 
 	// 中景：堡内河浃、屋舍远影
@@ -367,6 +520,22 @@ export function GameScene(): Node.Type {
 		return n;
 	};
 
+	// 连续永昌堡城墙段（摆在静态地标之前作为背景主城墙：东西端头收柱 + 无缝墙段平铺）
+	const cityWallNode = Node();
+	worldLayer.addChild(cityWallNode);
+	artAt(cityWallNode, 'lm_wall_end_w', cityMinX, GameConfig.GROUND_Y);
+	artAt(cityWallNode, 'lm_wall_end_e', cityMaxX, GameConfig.GROUND_Y);
+	const wallStart = cityMinX + 140;
+	const wallEnd = cityMaxX - 140;
+	const wallSegW = 640;
+	for (let wx = wallStart; wx < wallEnd; wx += wallSegW) {
+		const clampedX = wx + wallSegW > wallEnd ? Math.max(wallStart, wallEnd - wallSegW) : wx;
+		artAt(cityWallNode, 'lm_wall_segment', clampedX, GameConfig.GROUND_Y);
+		if (wx + wallSegW >= wallEnd) break;
+	}
+	// 瓮城口袋区围合墙身（连接东门内门 4980 与外门 5320）
+	artAt(cityWallNode, 'lm_barbican_wall', LM.EAST_GATE.x, GameConfig.GROUND_Y);
+
 	// 绘制静态地标（宗祠、水田、盐课司、主城墙、东西滩头）
 	// 每级一块模型：升级后换的是「另一座楼」，不是同一个方块改数字。
 	const landmarkDraw = DrawNode();
@@ -386,9 +555,16 @@ export function GameScene(): Node.Type {
 		}
 		if (id === 'EAST_GATE') {
 			if (gs.eastGateHp <= 0) return 'lm_EAST_GATE_broken';
-			if (gs.eastGateOpen) return 'lm_EAST_GATE_open';
+			// 开闭不换图：门楼本体一动就割裂（lv2/lv3 换 open 图会跳回 lv1 体积，
+			// 实测高 -60.7 / 宽 +24 单位），开启态一律由闸门升降表达（见 equipPortcullis）。
 			const lv = gs.eastGateLevel;
 			return lv <= 1 ? 'lm_EAST_GATE' : `lm_EAST_GATE_lv${lv}`;
+		}
+		if (id === 'EAST_OUTER_GATE') {
+			if (gs.outerGateHp <= 0) return 'lm_EAST_OUTER_GATE_broken';
+			// 同上：外门也有自己的铁闸，两道门说同一种话
+			const lv = gs.outerGateLevel;
+			return lv <= 1 ? 'lm_EAST_OUTER_GATE' : `lm_EAST_OUTER_GATE_lv${lv}`;
 		}
 		if (id === 'WEST_PIER' || id === 'EAST_PIER') {
 			const side = id === 'WEST_PIER' ? 'W' : 'E';
@@ -520,41 +696,90 @@ export function GameScene(): Node.Type {
 	const gateArtNode = Node(); // 东门门楼：只换等级 / 破损，形状不随开闭变
 	const innerGateArtNode = Node(); // 内城水门：完好 / 破损
 	const shrineArtNode = Node(); // 王氏宗祠：1 级 / 2 级
-	// 东门闸门（单独一个节点）：只有它上下滑，门楼本体不动。
-	// 原来整座门楼往上跳 90px + 换成 cropTop 的另一张图，所以看着很割裂。
-	const portcullisNode = Node();
-	const portcullisDraw = DrawNode();
-	let gateLiftTarget = 0; // 0 = 落闸，1 = 提闸
-	let gateLift = 0; // 当前插值位置
-	let gateLiftPrev = 0;
-	let portcullisDrawBuilt = false;
+	// 铁闸门：只有栅身沿门洞上下滑，门楼本体一动不动。
+	// 旧做法是整座门楼往上跳 90px + 换一张 cropTop 图，所以看着很割裂；
+	// 而 lv2/lv3 门楼换 open 图还会跳回 lv1 体积（实测高 -60.7 / 宽 +24 单位）。
+	// 行程 74 故意小于栅身显示高 87.7：提到底仍留 14 单位停在门洞上沿，像真的收进了闸槽。
+	// 提满 87.7 会让整副铁栅悬到门楼立面上面 —— 闸门是画在门楼之上的（无遮罩），
+	// 那样就成了一块挂在墙皮上的铁板，比留一截在门洞里更割裂。
+	const PORTCULLIS_TRAVEL = 74;
+
+	/** smoothstep 缓动曲线：起落有重量感，插值位置与落位公式共用 */
+	const liftEase = (t: number): number => t * t * (3 - 2 * t);
+
+	const makeGateLift = (x: number): GateLiftState => {
+		const node = Node();
+		node.x = x;
+		// 初始 y 必须落在地平线上：缓动只在 lift 变化时写 y，
+		// 开局若是闭门态（lift 一直是 0）栅身就会埋在地下，门洞里看不见栅栏。
+		node.y = GameConfig.GROUND_Y;
+		return { node, draw: DrawNode(), x, target: 0, lift: 0, prev: 0, built: false };
+	};
+	// 东门内门与瓮城外门：同一张栅身、同一条行程、同一个缓动，只是各站各的门
+	const innerLift = makeGateLift(GameConfig.MAP_LANDMARKS.EAST_GATE.x);
+	const outerLift = makeGateLift(GameConfig.MAP_LANDMARKS.EAST_OUTER_GATE.x);
+	// 第三副铁闸：内城水门（西墙唯一的门）。与两道东门共用同一套栅身、行程与缓动，
+	// 只是站在 2350 那道门上。水门升降的判据是 gs.innerGateOpen / gs.innerGateHp，
+	// 见 refreshEnvironmentVisuals 末尾的 equipPortcullis。
+	const waterLift = makeGateLift(GameConfig.MAP_LANDMARKS.INNER_GATE.x);
 
 	/**
-	 * 城门铁闸缓动：只有闸门杆件沿门洞上下滑，门楼本体一动不动。
-	 * 位置用 smoothstep 插值（起落有重量感），落到底/提到顶各响一次尘烟。
+	 * 一道门的铁闸缓动。提到顶 / 落到底各响一次尘烟，落地那下更实。
 	 */
-	const tickGate = (rawDt: number) => {
+	const tickLift = (g: GateLiftState, rawDt: number): void => {
 		const dt = Math.min(rawDt, 0.05);
 		const speed = 1.7; // 每秒推进的比例，约 0.6 秒走完全程
-		const before = gateLift;
-		if (gateLift < gateLiftTarget) gateLift = Math.min(gateLiftTarget, gateLift + speed * dt);
-		else if (gateLift > gateLiftTarget) gateLift = Math.max(gateLiftTarget, gateLift - speed * dt);
-		if (gateLift === before) return;
-		const e = gateLift * gateLift * (3 - 2 * gateLift); // smoothstep
-		const eastLm = GameConfig.MAP_LANDMARKS.EAST_GATE;
-		portcullisNode.x = eastLm.x;
-		portcullisNode.y = GameConfig.GROUND_Y + e * 74;
-		// 闸门刚开始下沉时扬一层灰，落地那下更实
-		if (gateLift === 0 && gateLiftPrev > 0) {
-			playFx(worldLayer, 'fx_arrow_hit', eastLm.x, GameConfig.GROUND_Y + 10, 0.34, 0.6, 14);
-		} else if (gateLift === 1 && gateLiftPrev < 1) {
-			playFx(worldLayer, 'fx_arrow_hit', eastLm.x, GameConfig.GROUND_Y + 84, 0.26, 0.4, 12);
+		const before = g.lift;
+		if (g.lift < g.target) g.lift = Math.min(g.target, g.lift + speed * dt);
+		else if (g.lift > g.target) g.lift = Math.max(g.target, g.lift - speed * dt);
+		if (g.lift === before) return;
+		g.node.x = g.x;
+		g.node.y = GameConfig.GROUND_Y + liftEase(g.lift) * PORTCULLIS_TRAVEL;
+		if (g.lift === 0 && g.prev > 0) {
+			playFx(worldLayer, 'fx_arrow_hit', g.x, GameConfig.GROUND_Y + 10, 0.34, 0.6, 14);
+		} else if (g.lift === 1 && g.prev < 1) {
+			playFx(worldLayer, 'fx_arrow_hit', g.x, GameConfig.GROUND_Y + PORTCULLIS_TRAVEL + 10, 0.26, 0.4, 12);
 		}
-		gateLiftPrev = gateLift;
+		g.prev = g.lift;
+	};
+
+	/**
+	 * 给一道门装闸门：位置交给每帧的滑轨插值，这里只管素材与开关目标。
+	 * 破损时直接把栅身摘掉 —— 门都毁了还挂一副完好的铁闸，比不换图更割裂。
+	 */
+	const equipPortcullis = (g: GateLiftState, alive: boolean, open: boolean): void => {
+		g.node.x = g.x;
+		g.target = alive && open ? 1 : 0;
+		g.draw.clear();
+		if (!alive) {
+			g.lift = 1;
+			g.prev = 1;
+			g.node.visible = false;
+			return;
+		}
+		g.node.y = GameConfig.GROUND_Y + liftEase(g.lift) * PORTCULLIS_TRAVEL;
+		g.node.visible = true;
+		if (artInto(g.node, 'gate_portcullis') === undefined && !g.built) {
+			// 无素材时的程序化铁栅门（落在门洞口，向上提入楼内）
+			for (let i = -2; i <= 2; i++) {
+				drawRect(g.draw, i * 12 - 3, 0, 6, PORTCULLIS_TRAVEL, 0xff2d3748, 0xff718096);
+			}
+			drawRect(g.draw, -34, PORTCULLIS_TRAVEL - 4, 68, 8, 0xff4a5568, 0xff1a202c);
+			g.node.addChild(g.draw);
+			g.built = true;
+		}
+	};
+
+	const tickGate = (rawDt: number): void => {
+		tickLift(innerLift, rawDt);
+		tickLift(outerLift, rawDt);
+		tickLift(waterLift, rawDt);
 	};
 	worldLayer.addChild(innerGateArtNode);
 	worldLayer.addChild(gateArtNode);
-	worldLayer.addChild(portcullisNode);
+	worldLayer.addChild(innerLift.node);
+	worldLayer.addChild(outerLift.node);
+	worldLayer.addChild(waterLift.node);
 	worldLayer.addChild(shrineArtNode);
 
 	// 夜间火把光点
@@ -581,6 +806,11 @@ export function GameScene(): Node.Type {
 	const tools: ToolDrop[] = [];
 	const scavenges: ScavengeDrop[] = [];
 	const villagers: Villager[] = [];
+	// 城墙垛口是模块级的全局名额，而族丁列表是场景局部的：每次搭场景都得把上一局
+	// （或上一次「重整旗鼓」）留下的占位清干净，否则旧族丁在新场景里永久占着垛口。
+	clearWallPosts();
+	// 击杀台账也是模块级的：不清就是在「重整旗鼓」之后拿上一局的尸体再认一次账
+	clearKillLedger();
 	const enemies: Enemy[] = [];
 	const towers: DefenseTower[] = [];
 	const floatingTexts: FloatingText[] = [];
@@ -594,6 +824,24 @@ export function GameScene(): Node.Type {
 	worldLayer.addChild(fogLayer);
 	const fogDraw = DrawNode();
 	fogLayer.addChild(fogDraw);
+	const FOG_TOP = GameConfig.GROUND_Y + 420;
+	const fogArtNodes: Record<string, Node.Type> = {};
+	for (const z of GameConfig.FOG_ZONES) {
+		const fNode = Node();
+		fNode.anchor = Vec2(0, 0);
+		fogLayer.addChild(fNode);
+		fogArtNodes[z.id] = fNode;
+		for (let fx = z.x; fx < z.x + z.width; fx += 400) {
+			const tileW = Math.min(400, z.x + z.width - fx);
+			const sp = artStretch('fog_cloud', tileW, FOG_TOP);
+			if (sp !== undefined) {
+				sp.x = fx;
+				sp.y = 0;
+				sp.opacity = 0.72;
+				fNode.addChild(sp);
+			}
+		}
+	}
 	const fogLabels: Record<string, Label.Type> = {};
 	for (const z of GameConfig.FOG_ZONES) {
 		const lbl = Label('sarasa-mono-sc-regular', 22) as Label.Type;
@@ -604,11 +852,12 @@ export function GameScene(): Node.Type {
 		fogLayer.addChild(lbl);
 		fogLabels[z.id] = lbl;
 	}
-	const FOG_TOP = GameConfig.GROUND_Y + 420;
 	const refreshFogVisuals = () => {
 		fogDraw.clear();
 		for (const z of GameConfig.FOG_ZONES) {
 			const explored = gs.isExplored(z.id);
+			const fn = fogArtNodes[z.id];
+			if (fn !== undefined) fn.visible = !explored;
 			const lbl = fogLabels[z.id];
 			if (lbl !== undefined) lbl.visible = !explored;
 			if (explored) continue;
@@ -645,6 +894,21 @@ export function GameScene(): Node.Type {
 		worldLayer.addChild(tower.node);
 	}
 
+	// ---- 滩头鹿砦（第十九轮：替代两座盐田炮台）----
+	// 用户原话「外边的炮台可以改成什么陷阱之类的，路过减速掉血」。
+	// 与地标同层（worldLayer）才吃得到镜头平移与缩放；开局即布设 —— 不占筑城工匠、
+	// 不排工期（滩头等不起工期）。⚠ 它**不进 towers** ⇒ towerFocusAt 看不见它 ⇒
+	// [E] 的焦点自动归还盐田地标（用户那句「盐场交互实际上是给炮台了」就此结案）。
+	// ⚠ 先 clearTraps()：重开一局会再建一次 GameScene，不清就攒出第二份陷阱 ——
+	// 同一座滩头叠两层减速带，探针的 trapCount() 账也会翻倍。
+	const traps: Trap[] = [];
+	clearTraps();
+	for (const slot of GameConfig.TRAP.SLOTS) {
+		const trap = new Trap(slot);
+		traps.push(trap);
+		worldLayer.addChild(trap.node);
+	}
+
 	const player = new Player();
 	worldLayer.addChild(player.node);
 
@@ -675,10 +939,17 @@ export function GameScene(): Node.Type {
 		worldLayer.addChild(v.node);
 		playFx(worldLayer, 'fx_recruit', x, GameConfig.GROUND_Y + 60, 0.5, 0.3, 16);
 	};
-	// 开局三名闲散族丁就在宗祠前（新地图的城心是宗祠@2620，不再从西海那头起步）
+	// 开局两名闲散族丁就在宗祠前（新地图的城心是宗祠@2620，不再从西海那头起步）
+	// ⚠ 从三名降到两名是第二十轮「开局只有一间民居」的**配套**改动，不是削弱：
+	//   populationCount = villagers.length，而 maxPopulation = min(housingCapacity, foodCapacity)。
+	//   一间 lv1 民居 = 2 位、INITIAL_FOOD 120 / FOOD_PER_PERSON 25 = 4 位 ⇒ 上限 2。
+	//   白送三人就是**开局超编**（freeSlots = 2 - 3 = -1），招丁与添丁全被 if (gs.freeSlots <= 0)
+	//   拦成一句「住不下了」：玩家既看不见原因，也拿不到他要的第一条引导链。
+	//   现在两人一间房严丝合缝 —— 想添人就得先投 6 两起造第二间，这正是用户要的
+	//   「先是一个房子，然后能造三个房子」的入口。探针 _probe_reloc 的宗祠招丁档
+	//   就是被这条超编拦红的（本轮实跑 159 断言 / 3 FAIL 里的两条）。
 	spawnVillager(GameConfig.MAP_LANDMARKS.ANCESTRAL_HALL.x - 120, 'IDLE');
 	spawnVillager(GameConfig.MAP_LANDMARKS.ANCESTRAL_HALL.x - 60, 'IDLE');
-	spawnVillager(GameConfig.MAP_LANDMARKS.ANCESTRAL_HALL.x - 20, 'IDLE');
 
 	const addFloatingText = (text: string, x: number, y: number, color = 0xfff6e05e) => {
 		const lbl = Label('sarasa-mono-sc-regular', 15) as Label.Type;
@@ -760,6 +1031,19 @@ export function GameScene(): Node.Type {
 	let nightElapsed = 0;
 	let foodConsumeTimer = 0;
 	let waitingVictoryModal = false;
+	// 肉鸽三选一的闸。与胜利战报各归各的：两张面语义不同（一张是「歇息」，一张是「择修」），
+	// 合并成一个闸就会出现「战报面立着时选卡回调把闸一起解了」这类串味；
+	// 但入口判定一律收在 modalBlocking() 里，不散成六处 ||。
+	let waitingRogueModal = false;
+
+	/** 弹窗闸的统一收口：凡是「玩家能推动世界」的入口都先问这一句 */
+	const modalBlocking = (): boolean => waitingVictoryModal || waitingRogueModal;
+
+	/** 把两道闸的真值镜像到 RogueProbe（只给探针看，游戏逻辑不读它） */
+	const syncRogueProbeGate = (): void => {
+		RogueProbe.rogueGate = waitingRogueModal;
+		RogueProbe.victoryGate = waitingVictoryModal;
+	};
 	// 黄昏未归警告：每昼夜只弹一次
 	let curfewWarnedDay = 0;
 	// 调试探针：默认关闭。开发时改成 true 可在引擎日志里看到每秒态势（PROBE ...）
@@ -898,25 +1182,10 @@ export function GameScene(): Node.Type {
 			);
 		}
 
-		// 闸门：独立节点，位置交给每帧的滑轨插值，这里只管素材与开关目标
-		portcullisNode.x = eastLm.x;
-		gateLiftTarget = gs.eastGateHp > 0 && gs.eastGateOpen ? 1 : 0;
-		if (gs.eastGateHp <= 0) gateLift = 1; // 破损：闸门已毁，不再重画
-		portcullisDraw.clear();
-		if (gs.eastGateHp > 0) {
-			portcullisNode.visible = true;
-			if (artInto(portcullisNode, 'gate_portcullis') === undefined && !portcullisDrawBuilt) {
-				// 无素材时的程序化铁栅门（落在门洞口，向上提入楼内）
-				for (let i = -2; i <= 2; i++) {
-					drawRect(portcullisDraw, i * 12 - 3, 0, 6, 74, 0xff2d3748, 0xff718096);
-				}
-				drawRect(portcullisDraw, -34, 70, 68, 8, 0xff4a5568, 0xff1a202c);
-				portcullisNode.addChild(portcullisDraw);
-				portcullisDrawBuilt = true;
-			}
-		} else {
-			portcullisNode.visible = false;
-		}
+		// 闸门：三道门各装一副，开关只体现为栅身升降，门楼本体不动
+		equipPortcullis(innerLift, gs.eastGateHp > 0, gs.eastGateOpen);
+		equipPortcullis(outerLift, gs.outerGateHp > 0, gs.outerGateOpen);
+		equipPortcullis(waterLift, gs.innerGateHp > 0, gs.innerGateOpen);
 	};
 
 	// ---- 营建工程：读秒施工 + 工地可视化 ----
@@ -926,11 +1195,72 @@ export function GameScene(): Node.Type {
 	worldLayer.addChild(projectLayer);
 	const projectViews: ProjectView[] = [];
 
-	/** 工地可视化：进度条 + 抡锤动画 + 敲出火花 */
+	/**
+	 * 画一帧脚手架：两根立杆 + 一层层往上码的横担 + 隔层换向的斜撑 + 顶部作业台，
+	 * 脚边还有一堆随工期见底的木料。h 就是「现在搭到多高」，由工期百分比决定。
+	 */
+	const drawScaffold = (d: DrawNode.Type, h: number, materials: number): void => {
+		const cfg = GameConfig.SCAFFOLD;
+		const halfW = cfg.halfWidth;
+		d.clear();
+		if (h <= 1) return;
+		// 立杆：左右各一根，从地面立到当前架高
+		drawRect(d, -halfW, 0, cfg.poleWidth, h, cfg.woodColor, cfg.edgeColor);
+		drawRect(d, halfW - cfg.poleWidth, 0, cfg.poleWidth, h, cfg.woodColor, cfg.edgeColor);
+		// 横担与斜撑：搭到第几层就是第几层，斜撑隔层换向（看着像真绑的竹篍）
+		const lifts = Math.floor(h / cfg.liftHeight);
+		for (let i = 1; i <= lifts; i++) {
+			const y = i * cfg.liftHeight;
+			drawRect(d, -halfW - 4, y, halfW * 2 + 8, 3, cfg.woodColor, cfg.edgeColor);
+			const y0 = y - cfg.liftHeight;
+			if (i % 2 === 1) {
+				d.drawSegment(Vec2(-halfW + 2, y0 + 2), Vec2(halfW - 2, y - 2), 1.2, Color(cfg.braceColor));
+			} else {
+				d.drawSegment(Vec2(halfW - 2, y0 + 2), Vec2(-halfW + 2, y - 2), 1.2, Color(cfg.braceColor));
+			}
+		}
+		// 顶部作业台：工匠站的就是这块板，比横担厚一档
+		drawRect(d, -halfW - 6, h, halfW * 2 + 12, 5, cfg.deckColor, cfg.edgeColor);
+		// 脚边余料堆（摆在左侧，不与右边的锤子抢位）：工期越满，料越用光
+		if (materials > 0.02) {
+			drawRect(d, -halfW - 30, 0, 20, 12 * materials, cfg.braceColor, cfg.edgeColor);
+		}
+	};
+
+	/** 工地可视化：脚手架随工期长高 + 进度条 + 抡锤动画 + 竣工拆架 */
 	const syncProjectViews = (dt: number) => {
+		const cfg = GameConfig.SCAFFOLD;
+		// 已经不在施工队列里的工地：不是当场摘掉，而是先进「拆架」阶段，
+		// 架子从顶往下逐层退（退到 0 高）才摘节点 —— 竣工那一刻看得见拆手架。
 		for (let i = projectViews.length - 1; i >= 0; i--) {
-			if (gs.projects.indexOf(projectViews[i].p) < 0) {
-				projectViews[i].node.removeFromParent();
+			const view = projectViews[i];
+			if (view.teardown < 0 && gs.projects.indexOf(view.p) < 0) {
+				view.teardown = 0;
+				view.bar.visible = false;
+				view.label.visible = false;
+				if (view.hammer !== undefined) view.hammer.visible = false;
+				playFx(worldLayer, 'fx_dust', view.p.x, GameConfig.GROUND_Y + view.maxHeight, 0.4, 0.5, 10);
+			}
+			if (view.teardown < 0) continue;
+			view.teardown += dt;
+			const k = Math.max(0, 1 - view.teardown / cfg.teardownSeconds);
+			const h = view.maxHeight * k;
+			drawScaffold(view.scaffold, h, 0);
+			view.scaffoldBox.size = Size(cfg.halfWidth * 2, h);
+			// 拆架时木屑一件件往下掉，而不是贴图直接消失
+			if (Math.random() < dt * 6) {
+				playFx(
+					worldLayer,
+					'fx_dust',
+					view.p.x + (Math.random() * 44 - 22),
+					GameConfig.GROUND_Y + h,
+					0.3,
+					0.4,
+					6
+				);
+			}
+			if (view.teardown >= cfg.teardownSeconds) {
+				view.node.removeFromParent();
 				projectViews.splice(i, 1);
 			}
 		}
@@ -944,6 +1274,13 @@ export function GameScene(): Node.Type {
 				const node = Node();
 				node.x = p.x;
 				node.y = GameConfig.GROUND_Y + p.targetLevel * 2;
+				// 脚手架外框：漏设 anchor 就会被默认的 (0.5,0.5) 把子节点抬走半格
+				const scaffoldBox = Node();
+				scaffoldBox.anchor = Vec2(0, 0);
+				scaffoldBox.tag = 'scaffold';
+				const scaffold = DrawNode();
+				scaffoldBox.addChild(scaffold);
+				node.addChild(scaffoldBox);
 				const bar = DrawNode();
 				node.addChild(bar);
 				const label = Label('sarasa-mono-sc-regular', 12) as Label.Type;
@@ -956,23 +1293,44 @@ export function GameScene(): Node.Type {
 					hammer.size = Size(30, 30);
 				}
 				worldLayer.addChild(node);
-				view = { p, node, bar, label, hammer };
+				view = {
+					p,
+					node,
+					bar,
+					label,
+					hammer,
+					scaffold,
+					scaffoldBox,
+					teardown: -1,
+					maxHeight: cfg.maxHeight[p.kind],
+				};
 				projectViews.push(view);
 			}
 
 			const pct = Math.max(0, Math.min(1, 1 - p.remain / Math.max(0.001, p.total)));
+			// 架高：开工那一刻就先立起一截杆子（不是等半天啥也没有），此后跟着百分比长
+			const h = 6 + (view.maxHeight - 6) * pct;
+			drawScaffold(view.scaffold, h, 1 - pct);
+			view.scaffoldBox.size = Size(cfg.halfWidth * 2, h);
+
 			view.bar.clear();
 			drawRect(view.bar, -46, -10, 92, 10, 0xcc1a202c, 0xff4a5568);
 			drawRect(view.bar, -45, -9, 90 * pct, 8, 0xff48bb78);
-			view.label.text = `${p.label} ${Math.floor(pct * 100)}%${p.workers > 0 ? ` · 匠${p.workers}` : ' · 无匠'}`;
+			const stalled = p.workers === 0 && gs.builderCount === 0;
+			view.label.text = `${p.label} ${Math.floor(pct * 100)}%${
+				p.workers > 0 ? ` · 匠${p.workers}` : stalled ? ' · 无匠停工' : ' · 无匠'
+			}`;
 
-			// 工匠在场才抡锤，抡得快慢随人数
-			if (view.hammer !== undefined && p.workers > 0) {
-				const swing = Math.abs(Math.sin(p.hammerTimer * (6 + p.workers * 2)));
-				view.hammer.angle = 40 - swing * 80;
+			// 工匠在场才抡锤，抡得快慢随人数；锤子始终站在当层的作业台上
+			if (view.hammer !== undefined) {
+				view.hammer.y = h + 12;
+				if (p.workers > 0) {
+					const swing = Math.abs(Math.sin(p.hammerTimer * (6 + p.workers * 2)));
+					view.hammer.angle = 40 - swing * 80;
+				}
 			}
 			if (p.workers > 0 && Math.random() < dt * 3) {
-				playFx(worldLayer, 'fx_arrow_hit', p.x + 30, GameConfig.GROUND_Y + 22, 0.26, 0.35, 8);
+				playFx(worldLayer, 'fx_arrow_hit', p.x + 30, GameConfig.GROUND_Y + h, 0.26, 0.35, 8);
 				soundSfx('build_hammer');
 			}
 		}
@@ -1043,6 +1401,24 @@ export function GameScene(): Node.Type {
 			return;
 		}
 
+		if (p.kind === 'OUTER_GATE_UPGRADE') {
+			gs.outerGateLevel++;
+			gs.outerGateMaxHp += 380;
+			gs.outerGateHp = gs.outerGateMaxHp;
+			refreshEnvironmentVisuals();
+			playFx(
+				worldLayer,
+				'fx_levelup',
+				GameConfig.MAP_LANDMARKS.EAST_OUTER_GATE.x,
+				GameConfig.GROUND_Y + 120,
+				0.7,
+				0.35,
+				26
+			);
+			hud.showToast(`外门加固竣工，升至 Lv.${gs.outerGateLevel}！`, 2.4);
+			return;
+		}
+
 		if (p.kind === 'HOUSE_UPGRADE') {
 			const idx = Number(p.towerId.replace('HOUSE:', ''));
 			const house = gs.houses[idx];
@@ -1100,7 +1476,7 @@ export function GameScene(): Node.Type {
 			if (t.state.id === p.towerId) tower = t;
 		}
 		if (tower === undefined) return;
-		if (p.kind === 'TOWER_UNLOCK') {
+		if (p.kind === 'TOWER_UNLOCK' || p.kind === 'GATE_CANNON') {
 			tower.state.unlocked = true;
 			// 新敌台同样享受宗祠士气带来的气血加成
 			const boosted = Math.round(
@@ -1116,9 +1492,34 @@ export function GameScene(): Node.Type {
 			tower.state.hp = tower.state.maxHp;
 		}
 		tower.refreshVisual();
-		playFx(worldLayer, 'fx_levelup', tower.state.x, GameConfig.GROUND_Y + 90, 0.7, 0.35, 24);
+		// 竣工的土花与光柱落在塔自己的挂点上：地面塔 = 地平线，门顶炮 = 门楼步道面
+		playFx(worldLayer, 'fx_dust', tower.state.x, tower.state.mountY + 16, 0.45, 0.65, 14);
+		playFx(worldLayer, 'fx_levelup', tower.state.x, tower.state.mountY + 90, 0.7, 0.35, 24);
 		hud.showToast(`${p.label}竣工！`, 2.2);
 	};
+
+	/** 场上有没有活着的筑城工匠（读实体数组，点击当帧就准，不等每帧同步的快照） */
+	const hasBuilderOnSite = (): boolean => {
+		for (const v of villagers) {
+			if (!v.dead && v.role === 'BUILDER') return true;
+		}
+		return false;
+	};
+
+	/**
+	 * 这项工程是否必须「场上有活着的筑城工匠」才开工（第十九轮加）。
+	 * 民居扩建在 BUILD_BUILDER_EXEMPT 名单里：自家木瓦的小事不该和筑城大工程共用同一道闸，
+	 * 否则开局一个工匠都没有，玩家连一间房都扩不了 —— 人口卡死、经济连锁停摆，
+	 * 这就是用户报「房子不能升级」的根因。
+	 * ⚠ 只豁免工匠闸：投银、捐银池、工期长短、无工匠停摆（BUILD_STALL_WITHOUT_BUILDER）一律照旧。
+	 * ⚠ 取值必须是 indexOf(kind) >= 0 这种数组读法（Dora 的 Lua 后端不支持对 record 做 pairs 迭代）。
+	 */
+	const requiresBuilder = (kind: ProjectKind): boolean =>
+		GameConfig.BUILD_REQUIRES_BUILDER && GameConfig.BUILD_BUILDER_EXEMPT.indexOf(kind) < 0;
+
+	/** 没工匠时给的那句话：说清去哪、花多少、怎么让人拿起锤子 */
+	const noBuilderToast = (): string =>
+		`场上没有筑城工匠，工程不开工：到王氏宗祠按 [E] 置办木锤（${GameConfig.ROLES.BUILDER.toolCost} ${GameConfig.SILVER_NAME}），让闲散族丁捡锤转匠。`;
 
 	/** 发起一项营建工程：白银当场扣除，效果等工期走完才生效 */
 	const beginProject = (
@@ -1131,6 +1532,13 @@ export function GameScene(): Node.Type {
 	): boolean => {
 		if (gs.hasProject(kind, towerId)) {
 			hud.showToast(`「${label}」已在施工中，等候工匠完工。`, 2.0);
+			return false;
+		}
+		// 工匠门槛：没人筑城就不起工。上一道 throwSilverBuild 已经在扣银前拦住，
+		// 这里是最后一道闸：任何绕过投银直接起工程的入口也休想开工。
+		// ⚠ 闸按工程类型判定（requiresBuilder）：民居扩建在豁免名单里，其余工程照旧。
+		if (requiresBuilder(kind) && !hasBuilderOnSite()) {
+			hud.showToast(noBuilderToast(), 3.0);
 			return false;
 		}
 		gs.startProject(kind, label, x, seconds, targetLevel, towerId);
@@ -1146,10 +1554,39 @@ export function GameScene(): Node.Type {
 		soundBgm('night');
 		soundSfx('wave_horn');
 		soundSfx('gate_open');
-		if (gs.eastGateOpen && gs.eastGateHp > 0) {
-			gs.eastGateOpen = false;
+		// 入夜落闸：三道门一起落下铁闸（以前只锁瓮城两道门，西墙那道水门整夜敞着，
+		// 三道门不说同一种话）。关门会把前线推到门外，这是真玩法不是装饰。
+		const innerShut = gs.eastGateOpen && gs.eastGateHp > 0;
+		const outerShut = gs.outerGateOpen && gs.outerGateHp > 0;
+		const waterShut = gs.innerGateOpen && gs.innerGateHp > 0;
+		if (innerShut || outerShut || waterShut) {
+			if (innerShut) gs.eastGateOpen = false;
+			if (outerShut) gs.outerGateOpen = false;
+			if (waterShut) gs.innerGateOpen = false;
 			refreshEnvironmentVisuals();
-			hud.showToast('暮鼓一响，东门落锁。若还要出城拾荒，到东门按 [E] 再开门。', 2.6);
+			// 哪几道门真的落了闸就说哪几道的名字：已经关着的门不能被谎称「刚落下」
+			const shutNames: string[] = [];
+			if (outerShut) shutNames.push('外门');
+			if (innerShut) shutNames.push('内门');
+			if (waterShut) shutNames.push('水门');
+			hud.showToast(
+				`暮鼓一响，${shutNames.join('、')}一起落闸。若还要出城拾荒，到门前按 [E] 再开门。`,
+				2.6
+			);
+		}
+
+		// 城墙栈道的名额：弓手比垛口多，就一定有人上不了墙。这句话在「换防那一刻」
+		// 由场景说一次，不放进 Villager 的逐帧状态机里（实体拿不到 hud，逐帧说还会刷屏）。
+		const wallSlots = GameConfig.WALL_WALK.postCount * GameConfig.WALL_WALK.slotsPerPost;
+		let archerCount = 0;
+		for (const v of villagers) {
+			if (!v.dead && v.role === 'ARCHER') archerCount++;
+		}
+		if (archerCount > wallSlots) {
+			hud.showToast(
+				`城墙栈道 ${wallSlots} 个垛口已满编，超出 ${archerCount - wallSlots} 名弓手只能在地面列阵。`,
+				2.8
+			);
 		}
 		nightElapsed = 0;
 		foodConsumeTimer = 0;
@@ -1371,6 +1808,53 @@ export function GameScene(): Node.Type {
 		);
 	};
 
+	/**
+	 * 营建类投银：先确认场上有活着的筑城工匠，再谈钱。
+	 * 没工匠就拦在扣银之前 —— 一袋都不扣、捐银池也不动，免得玩家白扔了钱才发现没人施工。
+	 * 所有会起 beginProject 的入口（塔 / 门 / 祠 / 民居 / 开垦）都走这个，不用裸的 throwSilver。
+	 * ⚠ 第一个形参 kind 是必填的：这道闸现在按「是哪项工程」放行与否，
+	 * 少传就不知道该不该拦。全部调用点（开垦 / 塔升级 / 塔营建 / 门顶炮 / 民居 / 宗祠 /
+	 * 水门 / 内城炮台营建 / 内城炮台升级 / 东门 / 外门）都已补齐 kind。
+	 * ⚠ 豁免判定必须在扣银之前：这里只看闸，一分钱都不动，过了闸才交给 throwSilver。
+	 */
+	const throwSilverBuild = (
+		kind: ProjectKind,
+		purpose: string,
+		targetX: number,
+		cost: number,
+		label: string,
+		onFull: () => void
+	): void => {
+		if (requiresBuilder(kind) && !hasBuilderOnSite()) {
+			hud.showToast(noBuilderToast(), 3.0);
+			return;
+		}
+		throwSilver(purpose, targetX, cost, label, onFull);
+	};
+
+	/**
+	 * 站到哪个民居旁交给 HUD 的民居焦点数据（第二十轮：接上断掉的那根线）。
+	 * ⚠ HUD 侧（buildHouseButtons 的起造 / 扩建 / 施工中 / 已到顶四态）与工侧（completeProject
+	 *   会 refreshHouses + 播 fx_levelup + 念「落成」）早就完备，唯独 hud.update 的第九形参
+	 *   一直没传 ⇒ 面板永不出现，玩家只看到 3 秒 toast，于是「房子明明能升、却谁都升不了」。
+	 *   上一轮建 HUD 的那一路自己就在注释里点了这一行是禁区，所以它没敢接。
+	 * 与 towerFocusAt 同一套纯数据通路：HUD 不反向依赖实体类，只读这份快照。
+	 */
+	const houseFocusAt = (): HouseFocus | undefined => {
+		const idx = houseInRange();
+		if (idx < 0) return undefined;
+		const house = gs.houses[idx];
+		return {
+			index: house.index,
+			level: house.level,
+			maxLevel: GameConfig.HOUSE_MAX_LEVEL,
+			// 价目只有一条来源：与 handleInteract 的民居优先分支共用 houseUpgradeCost，
+			// 面板念的银两与实际扣的银两不会各说一套
+			cost: houseUpgradeCost(house.level),
+			underProject: gs.hasProject('HOUSE_UPGRADE', `HOUSE:${house.index}`),
+		};
+	};
+
 	/** 站在哪间民居的投银点旁（-1 = 不在任何民居旁） */
 	const houseInRange = (): number => {
 		let best = -1;
@@ -1429,6 +1913,7 @@ export function GameScene(): Node.Type {
 			worldLayer.addChild(enemy.node);
 		}
 		playFx(worldLayer, 'fx_shockwave', shoreX, GameConfig.GROUND_Y + 26, 0.6, 0.6, 0);
+		playFx(worldLayer, 'fx_dust', shoreX, GameConfig.GROUND_Y + 24, 0.42, 0.55, 16);
 		playFx(worldLayer, 'fx_torch_glow', shoreX, GameConfig.GROUND_Y + 60, 0.9, 0.35, 12);
 		addFloatingText(`贼船在放人上岸！×${n}`, shoreX, GameConfig.GROUND_Y + 140, 0xfffc8181);
 		soundSfx('drum_rally');
@@ -1500,10 +1985,12 @@ export function GameScene(): Node.Type {
 	};
 
 	const lightAttack = (): void => {
-		if (waitingVictoryModal) return;
+		if (modalBlocking()) return;
 		const res = player.triggerLightAttack(enemies);
 		if (!res.triggered) return;
 		// 拳头也能砍栈桥：以主角为中心往朝向伸出 HIT_REACH
+		// ⚠ 这里仍读 GameConfig.PLAYER.lightRange：轻拳的射程旋钮不在那十个强化契约里
+		//   （契约只给了 attackRange），Player.triggerLightAttack 内部读的也是同一个原值。
 		const reach = GameConfig.PLAYER.lightRange + GameConfig.PIER.HIT_REACH;
 		attackPiers(player.x - GameConfig.PIER.HIT_BOX_HALF, player.x + player.facing * reach, GameConfig.PIER.HIT_DAMAGE);
 		if (res.hitCount > 0) {
@@ -1523,11 +2010,13 @@ export function GameScene(): Node.Type {
 	 */
 	const qilinAttack = (fromX: number): void => {
 		// ① 扫过的整段都算攻击范围：从起手点到落点 + 刀刃余势
-		const reach = GameConfig.PLAYER.attackRange + GameConfig.PIER.HIT_REACH;
+		// 走 player 的旋钮 getter（B 路口径）：梢子鞭长 / 力贯千斤 才吃得到码头与城墙伤害，
+		// 以前这里读 GameConfig 原值，等于「人强化了、打出去的拳没强化」。
+		const reach = player.attackRange + GameConfig.PIER.HIT_REACH;
 		attackPiers(
 			Math.min(fromX, player.x) - GameConfig.PIER.HIT_BOX_HALF,
 			Math.max(fromX, player.x) + player.facing * reach,
-			GameConfig.PLAYER.attackDamage
+			player.attackDamage
 		);
 		// ② 这一段城墙上的敌台应令发矢
 		let fired = 0;
@@ -1544,7 +2033,7 @@ export function GameScene(): Node.Type {
 
 	/** [F] 撒银退敌：给最近的倭寇一笔银子，让他掉头离场（头目只买得到一瞬喘息） */
 	const bribeNearestEnemy = () => {
-		if (waitingVictoryModal) return;
+		if (modalBlocking()) return;
 		let target: Enemy | undefined = undefined;
 		let bestDist = GameConfig.BRIBE_RANGE;
 		for (const e of enemies) {
@@ -1592,13 +2081,234 @@ export function GameScene(): Node.Type {
 		const cost = GameConfig.RECLAIM.COST[kind] * (level + 1);
 		const seconds = GameConfig.RECLAIM.SECONDS[kind] * (1 + 0.25 * level);
 		const label = `${lm.name} 开垦 Lv.${level + 1}`;
-		throwSilver(`RECLAIM:${id}`, x, cost, label, () =>
+		throwSilverBuild('LAND_RECLAIM', `RECLAIM:${id}`, x, cost, label, () =>
 			beginProject('LAND_RECLAIM', label, x, seconds, level + 1, id)
 		);
 	};
 
+	/**
+ * 站在哪座敌台旁边（塔不在 MAP_LANDMARKS 里，findNearestLandmark 量不到它）。
+ * 只认 PLAYER.interactRange 内最近的一座；HUD 与 [E] 都调这个函数，
+ * 面板与行为才不会各说一套。
+ */
+	const towerFocusAt = (x: number): TowerFocus | undefined => {
+		let best: DefenseTower | undefined = undefined;
+		let bestDist = GameConfig.PLAYER.interactRange;
+		for (const t of towers) {
+			// 门顶炮不参与焦点裁决：站到门口必须是「开关门 / 加固 / 架炮」三件事，
+			// 被炮抢走焦点门就开不了了。它由那道门的交互面板代管（见 handleGateCannon）。
+			if (t.state.gateMount !== undefined) continue;
+			const d = Math.abs(x - t.state.x);
+			if (d <= bestDist) {
+				bestDist = d;
+				best = t;
+			}
+		}
+		if (best === undefined) return undefined;
+		const st = best.state;
+		const stats = GameConfig.TOWER_STATS[st.type];
+		return {
+			id: st.id,
+			name: stats.name,
+			unlocked: st.unlocked,
+			level: st.level,
+			maxLevel: GameConfig.TOWER_MAX_LEVEL,
+			garrison: best.garrisonCount,
+			capacity: best.garrisonCapacity,
+			hp: st.hp,
+			maxHp: st.maxHp,
+			unlockCost: st.unlockCost,
+			upgradeCost: stats.upgradeCost,
+			type: st.type,
+			damage: stats.damage,
+			range: stats.range,
+			splash: stats.splashRadius,
+		};
+	};
+
+	/** 敌台交互：optionIndex 0 = 修筑 / 派族丁登塔，1 = 升级 */
+	const handleTowerInteract = (towerId: string, optionIndex: number): void => {
+		let tower: DefenseTower | undefined = undefined;
+		for (const t of towers) {
+			if (t.state.id === towerId) tower = t;
+		}
+		if (tower === undefined) return;
+		const st = tower.state;
+		const stats = GameConfig.TOWER_STATS[st.type];
+
+		if (optionIndex === 1) {
+			if (!st.unlocked) {
+				hud.showToast(`${stats.name}还没修筑，先按 [E] 投银把台基垒起来。`, 2.2);
+				return;
+			}
+			if (st.level >= GameConfig.TOWER_MAX_LEVEL) {
+				hud.showToast(`${stats.name}已是 Lv.${st.level}，敌台美术只到两级，再升就没有图了。`, 2.4);
+				return;
+			}
+			if (gs.hasProject('TOWER_UPGRADE', towerId)) {
+				hud.showToast(`${stats.name}正在升级中。`, 2.0);
+				return;
+			}
+			throwSilverBuild('TOWER_UPGRADE', `TOWER:${towerId}`, st.x, stats.upgradeCost, `${stats.name}升级`, () =>
+				beginProject(
+					'TOWER_UPGRADE',
+					`${stats.name} Lv.${st.level + 1}`,
+					st.x,
+					GameConfig.CONSTRUCTION_SECONDS.TOWER_UPGRADE,
+					st.level + 1,
+					towerId
+				)
+			);
+			return;
+		}
+
+		if (!st.unlocked) {
+			if (gs.hasProject('TOWER_UNLOCK', towerId)) {
+				hud.showToast(`${stats.name}正在施工中。`, 2.0);
+				return;
+			}
+			throwSilverBuild('TOWER_UNLOCK', `TOWER:${towerId}`, st.x, st.unlockCost, `${stats.name}营建`, () =>
+				beginProject(
+					'TOWER_UNLOCK',
+					stats.name,
+					st.x,
+					GameConfig.CONSTRUCTION_SECONDS.TOWER_UNLOCK,
+					1,
+					towerId
+				)
+			);
+			return;
+		}
+
+		// 派人上塔：塔没人就不开火（DefenseTower 齐射前查名册）
+		if (st.hp <= 0) {
+			hud.showToast(`${stats.name}已被打塌，塔顶站不住人；升级宗祠的士气能把气血带回来。`, 2.6);
+			return;
+		}
+		if (tower.isFull()) {
+			hud.showToast(`${stats.name}驻兵已满 ${tower.garrisonCount}/${tower.garrisonCapacity}。`, 2.0);
+			return;
+		}
+		let pick: Villager | undefined = undefined;
+		let pickDist = 1e9;
+		for (const v of villagers) {
+			if (v.dead) continue;
+			// 农/灶/匠各有活计，抽上塔就断了生产链；能拿枪的四类才算塔兵源
+			if (v.role === 'FARMER' || v.role === 'SALT_WORKER' || v.role === 'BUILDER') continue;
+			if (v.garrisonTowerId === towerId) continue;
+			const d = Math.abs(v.x - st.x);
+			if (d < pickDist) {
+				pickDist = d;
+				pick = v;
+			}
+		}
+		if (pick === undefined) {
+			hud.showToast('附近没有能上塔的壮丁（闲丁/乡兵/弓手/拳师），先去宗祠募丁。', 2.4);
+			return;
+		}
+		if (!tower.assign(pick)) {
+			hud.showToast('这名族丁上不去塔（塔已塌或名额已满）。', 2.0);
+			return;
+		}
+		const who =
+			pick.role === 'MILITIA'
+				? '乡兵'
+				: pick.role === 'ARCHER'
+					? '弓手'
+					: pick.role === 'KUNG_FU'
+						? '拳师'
+						: '闲散族丁';
+		addFloatingText(`${who}登塔`, st.x, GameConfig.GROUND_Y + 150);
+		hud.showToast(
+			`${who}上了${stats.name}：驻兵 ${tower.garrisonCount}/${tower.garrisonCapacity}，有人才能开火。`,
+			2.2
+		);
+	};
+
+	/** 那道门上的炮位（GATE_CANNON_SLOTS 里配的那两门） */
+	const gateCannonOf = (gate: GateMountId): DefenseTower | undefined => {
+		for (const t of towers) {
+			if (t.state.gateMount === gate) return t;
+		}
+		return undefined;
+	};
+
+	/**
+	 * 门顶炮的一件事三种状态：未架 → 投银起工；已架无人 → 派炮手；已满员 → 报状态。
+	 * 内外两道门共用这一段，所以两门炮说同一种话。门顶炮故意不进 towerFocusAt，
+	 * 只能从门的交互面板或 [E] 分流进来 —— 这才与 interactHint 里那句「在门顶架佛郎机炮」对齐。
+	 */
+	const handleGateCannon = (gate: GateMountId, gateName: string): void => {
+		const cannon = gateCannonOf(gate);
+		if (cannon === undefined) {
+			hud.showToast(`${gateName}没有炮位挂点（GATE_CANNON_SLOTS 里少配了一道门）。`, 2.4);
+			return;
+		}
+		const st = cannon.state;
+		if (!st.unlocked) {
+			if (gs.hasProject('GATE_CANNON', st.id)) {
+				hud.showToast(`${gateName}的炮正在吊装中，等工匠把脚手架拆了就能开火。`, 2.2);
+				return;
+			}
+			throwSilverBuild(
+				'GATE_CANNON',
+				`GATE_CANNON:${st.id}`,
+				st.x,
+				GameConfig.GATE_CANNON.cost,
+				`${gateName}顶架炮`,
+				() =>
+					beginProject(
+						'GATE_CANNON',
+						`${gateName}佛郎机炮`,
+						st.x,
+						GameConfig.CONSTRUCTION_SECONDS.GATE_CANNON,
+						1,
+						st.id
+					)
+			);
+			return;
+		}
+		if (st.hp <= 0) {
+			hud.showToast(`${gateName}的门顶炮已被打塌，炮架站不住人；升级宗祠的士气能把气血带回来。`, 2.8);
+			return;
+		}
+		if (cannon.isFull()) {
+			hud.showToast(
+				`${gateName}门顶炮已有炮手 ${cannon.garrisonCount}/${cannon.garrisonCapacity}，一门炮只吃一名。`,
+				2.0
+			);
+			return;
+		}
+		// 选人规则与地面塔完全一致：农/灶/匠不抽（抽走就断了生产链），能拿枪的四类才算炮手
+		let pick: Villager | undefined = undefined;
+		let pickDist = 1e9;
+		for (const v of villagers) {
+			if (v.dead) continue;
+			if (v.role === 'FARMER' || v.role === 'SALT_WORKER' || v.role === 'BUILDER') continue;
+			if (v.garrisonTowerId === st.id) continue;
+			const d = Math.abs(v.x - st.x);
+			if (d < pickDist) {
+				pickDist = d;
+				pick = v;
+			}
+		}
+		if (pick === undefined) {
+			hud.showToast('附近没有能上炮的壮丁（闲丁/乡兵/弓手/拳师），先去宗祠募丁。', 2.4);
+			return;
+		}
+		if (!cannon.assign(pick)) {
+			hud.showToast('这名族丁上不去炮位（炮已塌或名额已满）。', 2.0);
+			return;
+		}
+		addFloatingText('炮手登门', st.x, st.mountY + GameConfig.GATE_CANNON.topLocal + 20);
+		hud.showToast(
+			`${gateName}门顶炮就位：炮手 ${cannon.garrisonCount}/${cannon.garrisonCapacity}，有人才能开火。`,
+			2.2
+		);
+	};
+
 	const handleInteract = (optionIndex = 0) => {
-		if (waitingVictoryModal) return;
+		if (modalBlocking()) return;
 
 		// 民居优先：站到民居投银点旁就是「投银起造 / 扩建民居」
 		const houseIdx = houseInRange();
@@ -1615,7 +2325,8 @@ export function GameScene(): Node.Type {
 			}
 			const cost = houseUpgradeCost(house.level);
 			const targetLevel = house.level + 1;
-			throwSilver(key, house.x, cost, house.level <= 0 ? '起造民居' : '扩建民居', () =>
+			// 民居扩建是唯一豁免工匠闸的工程：零工匠也能起工（工期照旧要等，见 requiresBuilder）
+			throwSilverBuild('HOUSE_UPGRADE', key, house.x, cost, house.level <= 0 ? '起造民居' : '扩建民居', () =>
 				beginProject(
 					'HOUSE_UPGRADE',
 					`民居 Lv.${targetLevel}`,
@@ -1625,6 +2336,13 @@ export function GameScene(): Node.Type {
 					key
 				)
 			);
+			return;
+		}
+
+		// 敌台优先于地标：塔不在 MAP_LANDMARKS 里，不先接管就会掉进下面「请靠近…」的死胡同
+		const towerFocus = towerFocusAt(player.x);
+		if (towerFocus !== undefined) {
+			handleTowerInteract(towerFocus.id, optionIndex);
 			return;
 		}
 
@@ -1665,7 +2383,9 @@ export function GameScene(): Node.Type {
 		}
 
 		if (landmark === 'ANCESTRAL_HALL') {
-			if (optionIndex === 1) {
+			// 三档与 interactHint 逐字对齐：0 投银招募族丁 / 1 置办【木锤】派工匠 / 2 升级宗祠。
+			// 工匠从内城水门整段搬来这里（第十九轮：「宗祠可以招募工匠，别去门那了」）。
+			if (optionIndex === 2) {
 				if (gs.ancestralHallLevel >= GameConfig.ANCESTRAL_HALL_MAX_LEVEL) {
 					hud.showToast('王氏宗祠已达最高等级！', 2.0);
 					return;
@@ -1678,7 +2398,7 @@ export function GameScene(): Node.Type {
 				// 等级越高工期越长（+20%/级）
 				const hallSeconds =
 					GameConfig.CONSTRUCTION_SECONDS.HALL_UPGRADE * (1 + 0.2 * (gs.ancestralHallLevel - 1));
-				throwSilver('HALL:UPGRADE', GameConfig.MAP_LANDMARKS.ANCESTRAL_HALL.x, cost, '宗祠营建', () =>
+				throwSilverBuild('HALL_UPGRADE', 'HALL:UPGRADE', GameConfig.MAP_LANDMARKS.ANCESTRAL_HALL.x, cost, '宗祠营建', () =>
 					beginProject(
 						'HALL_UPGRADE',
 						`宗祠 Lv.${gs.ancestralHallLevel + 1}`,
@@ -1687,6 +2407,17 @@ export function GameScene(): Node.Type {
 						gs.ancestralHallLevel + 1
 					)
 				);
+				return;
+			}
+
+			// 置办木锤：从内城水门整段搬来，落点改成宗祠中心。置办是买家伙什、不是营建，
+			// 所以走裸 throwSilver，不碰工匠闸也不排工期；捡锤转职由 Villager 的捡工具机制负责。
+			if (optionIndex === 1) {
+				const cost = GameConfig.ROLES.BUILDER.toolCost;
+				throwSilver('TOOL:BUILDER', GameConfig.MAP_LANDMARKS.ANCESTRAL_HALL.x, cost, '置办木锤', () => {
+					spawnTool(GameConfig.MAP_LANDMARKS.ANCESTRAL_HALL.x, 'BUILDER');
+					addFloatingText('置办【木锤】', GameConfig.MAP_LANDMARKS.ANCESTRAL_HALL.x, GameConfig.GROUND_Y + 80);
+				});
 				return;
 			}
 
@@ -1733,7 +2464,29 @@ export function GameScene(): Node.Type {
 				addFloatingText('置办【盐铲】', officeX, GameConfig.GROUND_Y + 80);
 			});
 		} else if (landmark === 'INNER_GATE') {
-			if (optionIndex === 2) {
+			// 第三道门也要开合：水门是西墙唯一的门，行为与两道东门同构。
+			// 开着 ⇒ 族丁能出城往西、西面贼兵也直穿门洞去叩宗祠；关着 ⇒ 必须先砸开铁闸。
+			// 摘掉木锤后这一支只剩三档，与 interactHint 逐字对齐：
+			// 0 开关水门 / 1 加固水门 / 2 修筑内城炮台（[E] 的默认档 = 开关水门）。
+			if (optionIndex === 0) {
+				if (gs.innerGateHp <= 0) {
+					hud.showToast('内城水门已毁，需由筑城工匠修复后方可开关！', 2.0);
+					return;
+				}
+				gs.innerGateOpen = !gs.innerGateOpen;
+				soundSfx('gate_open');
+				pulseNode(innerGateArtNode, 0.06, 0.32);
+				playFx(worldLayer, 'fx_arrow_hit', GameConfig.MAP_LANDMARKS.INNER_GATE.x, GameConfig.GROUND_Y + 42, 0.35, 0.55, 16);
+				hud.showToast(
+					gs.innerGateOpen
+						? '水门已开启，族丁可出城往西。西面贼兵也会直穿门洞。'
+						: '水门已关闭，西墙挡贼：来敌得先砸开铁闸才能进口。',
+					2.0
+				);
+				refreshEnvironmentVisuals();
+				return;
+			}
+			if (optionIndex === 1) {
 				if (gs.innerGateLevel >= GameConfig.INNER_GATE_MAX_LEVEL) {
 					hud.showToast('内城水门已达最高坚固等级！', 2.0);
 					return;
@@ -1742,7 +2495,8 @@ export function GameScene(): Node.Type {
 					hud.showToast('内城水门正在加固中。', 2.0);
 					return;
 				}
-				throwSilver(
+				throwSilverBuild(
+					'INNER_GATE_UPGRADE',
 					'GATE:INNER',
 					GameConfig.MAP_LANDMARKS.INNER_GATE.x,
 					GameConfig.INNER_GATE_UPGRADE_COST,
@@ -1758,16 +2512,18 @@ export function GameScene(): Node.Type {
 				);
 				return;
 			}
-			if (optionIndex === 1) {
+			if (optionIndex === 2) {
 				const innerTower = towers.find((t) => t.state.id === 'INNER_TOWER');
 				if (!innerTower) return;
 				if (!innerTower.state.unlocked) {
-					const cost = 150;
+					// 价格从 TOWER_SLOTS 来：以前这里写死 150 两（配置是 7 两），
+					// 开局只有 8 两、八夜总合也买不起，看起来就像「炮塔没有交互」。
+					const cost = innerTower.state.unlockCost;
 					if (gs.hasProject('TOWER_UNLOCK', 'INNER_TOWER')) {
 						hud.showToast('内城炮台正在施工中。', 2.0);
 						return;
 					}
-					throwSilver('TOWER:INNER_TOWER', innerTower.state.x, cost, '内城炮台营建', () =>
+					throwSilverBuild('TOWER_UNLOCK', 'TOWER:INNER_TOWER', innerTower.state.x, cost, '内城炮台营建', () =>
 						beginProject(
 							'TOWER_UNLOCK',
 							'内城佛郎机炮台',
@@ -1783,7 +2539,7 @@ export function GameScene(): Node.Type {
 						hud.showToast('炮台正在升级中。', 2.0);
 						return;
 					}
-					throwSilver('TOWER:INNER_TOWER', innerTower.state.x, cost, '内城炮台升级', () =>
+					throwSilverBuild('TOWER_UPGRADE', 'TOWER:INNER_TOWER', innerTower.state.x, cost, '内城炮台升级', () =>
 						beginProject(
 							'TOWER_UPGRADE',
 							`内城炮台 Lv.${innerTower.state.level + 1}`,
@@ -1796,14 +2552,13 @@ export function GameScene(): Node.Type {
 				}
 				return;
 			}
-
-			const cost = GameConfig.ROLES.BUILDER.toolCost;
-			throwSilver('TOOL:BUILDER', GameConfig.MAP_LANDMARKS.INNER_GATE.x - 30, cost, '置办木锤', () => {
-				spawnTool(GameConfig.MAP_LANDMARKS.INNER_GATE.x - 30, 'BUILDER');
-				addFloatingText('置办【木锤】', GameConfig.MAP_LANDMARKS.INNER_GATE.x - 30, GameConfig.GROUND_Y + 80);
-			});
+			// 木锤已整段搬去王氏宗祠（那里新的 optionIndex === 1 档）：内门这一支到此为止，
+			// 按 [E]（默认档 0）只会开关水门，在门那儿再也买不到锤子。
 		} else if (landmark === 'MAIN_WALL') {
-			const role: VillagerRole = optionIndex === 1 ? 'KUNG_FU' : 'MILITIA';
+			// 三档与 interactHint 逐字对齐：0 长枪→乡兵 / 1 红绸拳谱→拳师 / 2 弓→弓手。
+			// 弓手此前是全项目的孤儿职业：有完整实现、有美术、有城墙垛口，却没有一个 UI 入口。
+			// 置办不是营建：走裸 throwSilver，不占工匠闸、不排工期；捡弓转职由 Villager 的捡工具机制负责。
+			const role: VillagerRole = optionIndex === 2 ? 'ARCHER' : optionIndex === 1 ? 'KUNG_FU' : 'MILITIA';
 			const cfg = GameConfig.ROLES[role];
 			throwSilver(`TOOL:${role}`, GameConfig.MAP_LANDMARKS.MAIN_WALL.x, cfg.toolCost, `置办${cfg.toolName}`, () => {
 				spawnTool(GameConfig.MAP_LANDMARKS.MAIN_WALL.x, role);
@@ -1814,6 +2569,11 @@ export function GameScene(): Node.Type {
 				);
 			});
 		} else if (landmark === 'EAST_GATE') {
+			// [E] 的第三件事：门顶架炮 / 派炮手（interactHint 早就答应了这句）
+			if (optionIndex === 2) {
+				handleGateCannon('EAST_GATE', '内门');
+				return;
+			}
 			if (optionIndex === 1) {
 				if (gs.eastGateLevel >= GameConfig.EAST_GATE_MAX_LEVEL) {
 					hud.showToast('东门瓮城已达最高坚固等级！', 2.0);
@@ -1826,7 +2586,7 @@ export function GameScene(): Node.Type {
 				}
 				const gateSeconds =
 					GameConfig.CONSTRUCTION_SECONDS.EAST_GATE_UPGRADE * (1 + 0.15 * (gs.eastGateLevel - 1));
-				throwSilver('GATE:EAST', GameConfig.MAP_LANDMARKS.EAST_GATE.x, cost, '东门加固', () =>
+				throwSilverBuild('EAST_GATE_UPGRADE', 'GATE:EAST', GameConfig.MAP_LANDMARKS.EAST_GATE.x, cost, '东门加固', () =>
 					beginProject(
 						'EAST_GATE_UPGRADE',
 						`东门 Lv.${gs.eastGateLevel + 1}`,
@@ -1848,33 +2608,96 @@ export function GameScene(): Node.Type {
 			playFx(worldLayer, 'fx_arrow_hit', GameConfig.MAP_LANDMARKS.EAST_GATE.x, GameConfig.GROUND_Y + 42, 0.35, 0.55, 16);
 			hud.showToast(gs.eastGateOpen ? '东门已开启，族丁可出城拾荒。' : '东门已关闭，瓮城严阵以待！', 2.0);
 			refreshEnvironmentVisuals();
+		} else if (landmark === 'EAST_OUTER_GATE') {
+			// 外门以前根本没有交互分支：interactHint 写了三件事，面板上一件都没有，
+			// outerGateLevel 也恒为 1（没有涨的机会）。这里把三件事全部接上。
+			if (optionIndex === 2) {
+				handleGateCannon('EAST_OUTER_GATE', '外门');
+				return;
+			}
+			if (optionIndex === 1) {
+				if (gs.outerGateLevel >= GameConfig.EAST_OUTER_GATE_MAX_LEVEL) {
+					hud.showToast('外门已达最高坚固等级！', 2.0);
+					return;
+				}
+				const cost = GameConfig.EAST_OUTER_GATE_UPGRADE_BASE_COST * gs.outerGateLevel;
+				if (gs.hasProject('OUTER_GATE_UPGRADE')) {
+					hud.showToast('外门正在加固中。', 2.0);
+					return;
+				}
+				const outerSeconds =
+					GameConfig.CONSTRUCTION_SECONDS.OUTER_GATE_UPGRADE * (1 + 0.15 * (gs.outerGateLevel - 1));
+				throwSilverBuild('OUTER_GATE_UPGRADE', 'GATE:OUTER', GameConfig.MAP_LANDMARKS.EAST_OUTER_GATE.x, cost, '外门加固', () =>
+					beginProject(
+						'OUTER_GATE_UPGRADE',
+						`外门 Lv.${gs.outerGateLevel + 1}`,
+						GameConfig.MAP_LANDMARKS.EAST_OUTER_GATE.x,
+						outerSeconds,
+						gs.outerGateLevel + 1
+					)
+				);
+				return;
+			}
+
+			if (gs.outerGateHp <= 0) {
+				hud.showToast('外门已毁，需由筑城工匠修复后方可开关！', 2.0);
+				return;
+			}
+			gs.outerGateOpen = !gs.outerGateOpen;
+			soundSfx('gate_open');
+			refreshEnvironmentVisuals();
+			// 开关外门不是只看个样子：GameState.getFrontDefenseX 会因为它而把前线推到外门
+			hud.showToast(
+				gs.outerGateOpen
+					? '外门已开启，瓮城放行。贼兵也会直接冲到内门跟前。'
+					: '外门已关闭，贼兵得先砸开大门才能进口袋。',
+				2.4
+			);
 		} else if (landmark === 'WEST_SALT_FLAT' || landmark === 'EAST_SALT_FLAT') {
+			// 第十九轮：这一档原先是「盐田炮台营建」。两座塔已从 TOWER_SLOTS 整条撤掉，
+			// 那段 towers.find(...) 永远找不到人，是彻头彻尾的死代码 —— 也正是用户抱怨
+			// 「盐场交互实际上是给炮台了」的确切位置。现在按 interactHint 那句
+			// 「置办【盐铲】派灶户晒盐 / 投银升级盐田 / 重布滩头鹿砦」拆成三档，逐字对上。
 			const lmX = GameConfig.MAP_LANDMARKS[landmark].x;
 			if (optionIndex === 1) {
 				startReclaim(landmark, lmX);
 				return;
 			}
-			const saltTower = towers.find((t) =>
-				landmark === 'WEST_SALT_FLAT' ? t.state.id === 'WEST_SALT_TOWER' : t.state.id === 'EAST_SALT_TOWER'
-			);
-			if (saltTower !== undefined && !saltTower.state.unlocked) {
-				if (gs.hasProject('TOWER_UNLOCK', saltTower.state.id)) {
-					hud.showToast('盐田敌台正在施工中。', 2.0);
+			if (optionIndex === 2) {
+				// 重布滩头鹿砦：**裸 throwSilver** —— 陷阱不占筑城工匠、不排工期（设计决策写在
+				// GameConfig.TRAP 的注释里），所以绝不能走 throwSilverBuild 那道工匠闸。
+				const trap = traps.find((t) => t.homeLandmark === landmark);
+				if (trap === undefined) {
+					hud.showToast('这一滩的鹿砦不在册（TRAP.SLOTS 少配了一处）。', 2.4);
 					return;
 				}
-				const cost = 220;
-				throwSilver(`TOWER:${saltTower.state.id}`, saltTower.state.x, cost, '盐田敌台营建', () =>
-					beginProject(
-						'TOWER_UNLOCK',
-						'盐田敌台',
-						saltTower.state.x,
-						GameConfig.CONSTRUCTION_SECONDS.TOWER_UNLOCK,
-						1,
-						saltTower.state.id
-					)
-				);
+				const before = trap.snapshot;
+				const rearmCost = GameConfig.TRAP.rearmCost;
+				throwSilver(`TRAP:${before.id}`, before.x, rearmCost, '重布鹿砦', () => {
+					trap.rearm();
+					addFloatingText('滩头鹿砦已重布', before.x, GameConfig.GROUND_Y + 46);
+					soundSfx('upgrade');
+					// 未损坏也允许重布（当作提前补强），但 toast 必须说清当前磨损状态，
+					// 免得玩家花 4 两把一件全新的东西「补」了一遍却不知道省下了什么。
+					hud.showToast(
+						before.broken
+							? `鹿砦已重布：先前磨穿的 ${before.wear}/${before.durability} 点补齐，尖木重新插满滩头。`
+							: `鹿砦提前补强：原先已磨 ${before.wear}/${before.durability} 点（本还能再磨 ${before.durability - before.wear} 人），现回满 ${before.durability} 点。`,
+						3.0
+					);
+				});
 				return;
 			}
+			if (optionIndex === 0) {
+				// 置办盐铲：扣钱方式与参数与盐课司那一档同源（共用捐银池 key 'TOOL:SALT_WORKER'）
+				const toolCost = GameConfig.ROLES.SALT_WORKER.toolCost;
+				throwSilver('TOOL:SALT_WORKER', lmX, toolCost, '置办盐铲', () => {
+					spawnTool(lmX, 'SALT_WORKER');
+					addFloatingText('置办【盐铲】', lmX, GameConfig.GROUND_Y + 80);
+				});
+				return;
+			}
+			// 兜底：面板只发 0/1/2，走到这里说明有人加了新档位却没接实现
 			let saltCount = 0;
 			for (const v of villagers) {
 				if (!v.dead && v.role === 'SALT_WORKER') saltCount++;
@@ -1888,16 +2711,22 @@ export function GameScene(): Node.Type {
 		}
 	};
 
+	// 选卡实现的转发口：真正的实现在 hud 之后就位（见下面 rogueChooseImpl = ...）。
+	// 为什么要拐一道：TSTL 按源序出 Lua，写在 hud 之前的函数体若直接引用 hud，
+	// 落到的是一个当时还不存在的 local（运行时 nil）；而 HudLayer 的回调又必须在构造时就能拿到。
+	let rogueChooseImpl: (id: string) => void = () => {};
+
 	const hud = new HudLayer({
 		onSkipDay: () => {
-			if (!waitingVictoryModal && gs.phase === 'DAY') {
+			if (!modalBlocking() && gs.phase === 'DAY') {
 				startNightPhase();
 			}
 		},
 		onInteract: (optionIndex) => handleInteract(optionIndex),
+		onTowerInteract: (towerId, optionIndex) => handleTowerInteract(towerId, optionIndex),
 		onLightAttack: () => lightAttack(),
 		onQilinStep: () => {
-			if (waitingVictoryModal) return;
+			if (modalBlocking()) return;
 			const fromX = player.x;
 			const res = player.triggerQilinStep(enemies);
 			if (res.triggered) {
@@ -1906,7 +2735,7 @@ export function GameScene(): Node.Type {
 			}
 		},
 		onRally: () => {
-			if (waitingVictoryModal) return;
+			if (modalBlocking()) return;
 			const res = player.triggerRally(villagers);
 			if (res.triggered) {
 				hud.showToast(`鸣鼓集结！已召回/集结 ${res.recalledCount} 名族丁。`, 2.0);
@@ -1915,16 +2744,76 @@ export function GameScene(): Node.Type {
 		onBribe: () => bribeNearestEnemy(),
 		onVictoryModalConfirm: () => {
 			waitingVictoryModal = false;
+			syncRogueProbeGate();
 			gs.day++;
 			gs.phase = 'DAY';
-			gs.dayTimer = GameConfig.DAY_DURATION;
+			// 装载本局白昼秒数（难度旋钮），不再写死 DAY_DURATION：普通档要天天长一半
+			gs.dayTimer = gs.dayDuration;
 			gs.duskWarned = false;
 			spawnDailyScavenges();
 			refreshEnvironmentVisuals();
 			soundBgm('day');
 		},
+		/** 肉鸽三选一的选卡口：id 一定来自当前面上那张卡（HUD 不写死卡名，只传 ROGUE_CARDS 的 id） */
+		onRogueChoose: (id: string) => rogueChooseImpl(id),
 	});
 	scene.addChild(hud.node);
+
+	// ---- 肉鸽三选一弹窗：开面 / 关面 / 选定 ----
+	const closeRogueModal = (): void => {
+		waitingRogueModal = false;
+		hud.hideRogueModal();
+		syncRogueProbeGate();
+	};
+
+	/**
+	 * 把欠下的升级选择摊成三选一。
+	 * ⚠ 软锁防线（致命级）：弹面前先判候选是否为空。十张卡全叠满时 rollRogueOffer()
+	 *   返回空表，那时弹面就是一块点不动的死板 —— 直接把欠账清掉、念一句，不立面。
+	 */
+	const openRogueModal = (): void => {
+		if (gs.roguePending <= 0) return;
+		if (gs.rogueOffer.length === 0) gs.rollRogueOffer();
+		if (gs.rogueOffer.length === 0) {
+			gs.roguePending = 0;
+			closeRogueModal();
+			hud.showToast('强化已尽，此级无增益。', 2.6);
+			return;
+		}
+		waitingRogueModal = true;
+		hud.showRogueModal(gs.rogueOffer, gs.roguePending);
+		syncRogueProbeGate();
+	};
+
+	rogueChooseImpl = (id: string): void => {
+		// 面没立着就不许选：免得别处绕过弹面偷拿强化
+		if (!waitingRogueModal) return;
+		if (gs.chooseRogue(id)) {
+			// B 路口径：强化层数变了，把铜皮铁骨新增的上限补成当前气血
+			player.onRogueChanged();
+			const card = rogueCardById(id);
+			if (card !== undefined) {
+				hud.showToast(`得强化「${card.name}」×${gs.rogueStack(id)} —— ${card.desc}`, 2.8);
+			}
+		}
+		// 选定即扣欠账，不给二次机会：还有余量就接着摊一批，没有就关面解闸
+		if (gs.roguePending > 0 && gs.rogueOffer.length > 0) {
+			hud.showRogueModal(gs.rogueOffer, gs.roguePending);
+		} else {
+			// 卡池抽干了却还欠着：当场清账，不留悬账
+			if (gs.roguePending > 0) gs.roguePending = 0;
+			closeRogueModal();
+		}
+	};
+
+	// 探针出口登记（只镜像、只给引用，游戏逻辑不读）
+	RogueProbe.live = true;
+	RogueProbe.hud = hud;
+	RogueProbe.player = player;
+	RogueProbe.enemies = enemies;
+	RogueProbe.openRogue = () => openRogueModal();
+	RogueProbe.closeRogue = () => closeRogueModal();
+	syncRogueProbeGate();
 	refreshEnvironmentVisuals();
 	soundBgm('day');
 
@@ -1947,6 +2836,29 @@ export function GameScene(): Node.Type {
 		tickGate(dt);
 
 		if (waitingVictoryModal) {
+			const boss = findBoss(enemies);
+			hud.update(
+				clampedDt,
+				player.findNearestLandmark(),
+				enemies.length,
+				boss !== undefined ? boss.hp : 0,
+				boss !== undefined ? boss.maxHp : 0,
+				boss !== undefined ? GameConfig.ENEMIES.BOSS.name : ''
+			);
+			return false;
+		}
+
+		// 软锁防线第二道：面立着而候选已空（卡池在这一次选完被抽干、或被别处清掉）
+		// —— 立刻关面解闸，本帧照常推进模拟，绝不让游戏停在一块点不动的板上。
+		if (waitingRogueModal && gs.rogueOffer.length === 0) {
+			gs.roguePending = 0;
+			closeRogueModal();
+			hud.showToast('强化已尽，此级无增益。', 2.4);
+		}
+
+		// 肉鸽三选一：照胜利战报的范式掐住模拟（贼兵 / 族丁 / 工期 / 昼夜一律不推进），
+		// 但 tickGate 已在上面跑过、hud.update 在这里照跑 —— 否则弹窗自己点不动。
+		if (waitingRogueModal) {
 			const boss = findBoss(enemies);
 			hud.update(
 				clampedDt,
@@ -2186,9 +3098,46 @@ export function GameScene(): Node.Type {
 			t.update(clampedDt, enemies);
 		}
 
+		// 5.8 滩头鹿砦：先施加减速与地形伤，再让贼兵带着这一帧的减速走。
+		// 顺序反过来的话，出带子的那一帧会先拿全额速度跑完位移、再被补上一个减速，
+		// 实测位移就会比 moveSpeed × slowScale 多出一帧的量。
+		// ⚠ 陷阱的 DrawNode 只在磨损档位变化时重画自己那一张（见 Trap.refreshVisual），
+		// 不参与「每帧 clear + 各自画」的节奏 ⇒ 不会与 waterDraw / rippleDraw 互相抹掉。
+		for (const trap of traps) {
+			trap.tick(clampedDt, enemies);
+		}
+
 		for (const e of enemies) {
 			e.update(clampedDt, villagers);
 		}
+		// 5.95 击杀结算：经验 / 饮血 / 缴获 —— 在「死亡成立」的那一刻入账，不在下面 splice 处。
+		// 为什么不在 splice 处：那一支的条件把 escaped（买通退兵、坠海逃走）与 dead 混在同一句里，
+		// 在那儿给经验会把「根本没打死」的也算成战功；而且尸体要等倒地动画放完才走那一支，
+		// 等于把入账拖到 0.7s 之后，玩家早已忘了是谁死的。逃走的一律 0 经验。
+		for (const e of enemies) {
+			const reward = settleEnemyDeath(e, player);
+			if (reward.xp > 0) {
+				addFloatingText(`+${reward.xp} 功`, e.x, GameConfig.GROUND_Y + 92, 0xff9ae6b4);
+			}
+			if (reward.heal > 0) {
+				addFloatingText(`+${reward.heal} 气血`, player.x, GameConfig.GROUND_Y + 122, 0xff68d391);
+			}
+			if (reward.silver > 0) {
+				addFloatingText(`+${reward.silver} ${GameConfig.SILVER_NAME}`, player.x, GameConfig.GROUND_Y + 106, 0xfff6e05e);
+			}
+			if (reward.levels > 0) {
+				// 升级那一刻的演出：沿用已把 fx_levelup 挂在主角身上的那套参数形状
+				playFx(worldLayer, 'fx_levelup', player.x, GameConfig.GROUND_Y + 110, 0.5, 0.3, 12);
+				hud.showToast(
+					`${GameConfig.PLAYER.name} 境界提升 · Lv.${gs.playerLevel}（+${reward.levels} 级，择一强化）`,
+					2.6
+				);
+				openRogueModal();
+			}
+		}
+		// 场上一个贼兵都不剩就把击杀台账清空：尸体引用留着就是把上一战的账带到下一战
+		if (enemies.length === 0) clearKillLedger();
+
 		for (let i = enemies.length - 1; i >= 0; i--) {
 			if (enemies[i].escaped || (enemies[i].dead && enemies[i].dying === 0)) enemies.splice(i, 1);
 		}
@@ -2254,6 +3203,7 @@ export function GameScene(): Node.Type {
 			}
 
 			waitingVictoryModal = true;
+			syncRogueProbeGate();
 			hud.showVictoryModal(wave);
 		}
 
@@ -2330,7 +3280,9 @@ export function GameScene(): Node.Type {
 				emptyLots: gs.houses.filter((h) => h.level <= 0).length,
 				houseSpawn: gs.freeSlots > 0 ? gs.houseSpawnProgress : 0,
 				donation: donationSummary(),
-			}
+			},
+			towerFocusAt(player.x),
+			houseFocusAt()
 		);
 		return false;
 	});

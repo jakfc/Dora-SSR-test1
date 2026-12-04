@@ -56,3 +56,6 @@ art_src/
 
 # Aseprite 便捷入口（与 tools/aseprite 下同一份）
 !art_src/*.bat
+
+# 打包生成的网页运行目录（发布至 gh-pages 分支，不提交到 main）
+web_dist/

@@ -43,7 +43,7 @@
 - `b02_paddy.png` (堡内水田，440×88)
 - `b04_inner_water_gate.png` (内城水门与作坊，260×380)
 - `b06_east_gate_barbican.png` (环海楼与东门瓮城，280×440)
-- `b07_tower_arrow.png` (敌台箭楼，112×210)
+- ~~`b07_tower_arrow.png` (敌台箭楼，112×210)~~ —— 第十二轮删箭塔，此张**不再出图**（图仍在盘上、ART 登记保留，落 assetcov 的 DEAD 豁免）
 - `b08_tower_cannon.png` (佛郎机炮台，112×210)
 
 ### 1.3 场景与背景 (`assets/bg/`)
