@@ -59,3 +59,6 @@ art_src/
 
 # 打包生成的网页运行目录（发布至 gh-pages 分支，不提交到 main）
 web_dist/
+
+# 百度比赛提交产物目录（本地构建输出，不提交到源码分支）
+baidu_submit/

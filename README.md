@@ -14,6 +14,10 @@
 
 - **在线试玩 & 开发者日志门户（GitHub Pages）**：<https://jakfc.github.io/Dora-SSR-test1/>（无需安装引擎，打开浏览器即可直接游玩 WebAssembly 实机版、观看嘉靖三十七年史实四幕开场 CG，以及有声互动开发者日志）
 - **竞赛开发者日志视频（1080p 有声成片）**：[`devlog/yongchangbao_devlog.mp4`](devlog/yongchangbao_devlog.mp4)
+- **小红书系列开发日志（三篇独立专题）**：
+  1. [开发日志 01：历史考据与玩法设计](docs/小红书开发日志_01_历史考据与玩法设计.md)
+  2. [开发日志 02：国风美术与水墨开场 CG](docs/小红书开发日志_02_国风美术与水墨开场CG.md)
+  3. [开发日志 03：实机战斗系统与网页试玩](docs/小红书开发日志_03_实机战斗系统与网页试玩.md)
 - **本地打包静态网页版**：先运行 `dora cli build` 编译 `.lua`，再执行 `python tools/build_web.py` 生成独立静态包 `web_dist/`，双击其中的 `start_local.bat` 即可在本机浏览器离线启动。
 
 ## 快速开始
@@ -109,24 +113,24 @@ API/Dora.d.ts            引擎导出的类型声明（提供编辑器补全）
 
 ## 代码许可
 
-本项目全部源代码（`init.ts`、`src/`、`tools/`、`devlog/`）采用 **MIT License** 开源，详见 [`LICENSE`](LICENSE)。
+本项目全部源代码（`init.ts`、`src/`、`tools/`、`devlog/`）采用 **AGPL-3.0（GNU Affero General Public License v3.0）** 开源，详见 [`LICENSE`](LICENSE)。
 
 ## 资产许可
 
-本项目原创及二次精修的美术贴图、四幕史实开场 CG 原画、音频文件与文档图片（位于 `assets/`、`docs/`、`devlog/clips/`、`devlog/devlog_audio.mp3`、`devlog/yongchangbao_devlog.mp4`）统一采用 **CC BY-NC-SA 4.0（署名-非商业性使用-相同方式共享 4.0 国际许可协议）** 发布，署名「永昌堡：铁血筑城项目组」，详见 [`LICENSE-ASSETS.md`](LICENSE-ASSETS.md)。
+本项目团队原创及二次精修的美术贴图、四幕史实开场 CG 原画、游戏封面、音频文件与文档图片（位于 `assets/`、`docs/`、`devlog/cover_*.png`、`devlog/clips/`、`devlog/devlog_audio.mp3`、`devlog/yongchangbao_devlog.mp4`）统一采用 **CC BY 4.0（知识共享「署名 4.0 国际」许可协议）** 发布，署名「永昌堡：铁血筑城项目组」，详见 [`LICENSE-ASSETS.md`](LICENSE-ASSETS.md)。
 
-- 您可以出于**非商业用途**复制、传播或改编上述资产，但必须保留原作者署名，且基于其创作的衍生作品须继续以 **CC BY-NC-SA 4.0** 协议分发。
+- 您可以复制、传播、修改或基于上述团队原创资产进行再创作，只需保留原作者署名并标注许可协议链接。
 
 ## 第三方素材与 AIGC 声明
 
 ### 第三方素材声明
 
 - 本项目**未使用任何未经授权的第三方商业美术、音频或代码素材**。
-- 游戏运行时与内置 CJK 字体（`sarasa-mono-sc-regular` / 更纱黑体）由开源引擎 [Dora SSR](https://github.com/IppClub/Dora-SSR)（MIT 许可）及其开源字体协议（SIL OFL 1.1）提供。
+- 游戏运行时与内置 CJK 字体（`sarasa-mono-sc-regular` / 更纱黑体）由开源引擎 [Dora SSR](https://github.com/IppClub/Dora-SSR) 及其上游开源协议（含 SIL OFL 1.1 等）提供，作为独立运行环境依赖，不计入团队原创资产包。
 - 开发过程中查阅的地方文献资料（本地 `参考/` 目录）仅用于明嘉靖三十七年史实考据，已通过 `.gitignore` 排除，**不随本仓库分发**。
 
 ### AIGC 声明
 
 - **美术资源（AIGC 辅助生成 + 人工审校精修）**：`assets/` 目录下的背景、明代青砖建筑、角色逐帧精灵及四幕史实开场 CG 原画（`cg01`–`cg04`），采用 AI 图像生成模型（Gemini / NanoBanana 等 AIGC 工具）生成初稿，并由项目组完成统一 0° 平视透视规范、明代青砖水墨调色、白边去底清理、逐帧躯干重心对齐与人高比例验收后入库。
 - **音频与旁白**：`assets/audio/` 目录下的 5 首场景 BGM 与 19 组游戏音效由项目组通过程序化合成脚本（`tools/generate_audio_assets.py`）生成；开发者日志网页及视频旁白使用 `edge-tts`（微软语音合成）生成。
-- 所有 AIGC 辅助产出均已由项目组审校并二次加工，对外分发均受上述 **CC BY-NC-SA 4.0** 资产许可约束。
+- 上述经项目组审校与二次加工的团队成品，对外统一受 **CC BY 4.0** 资产许可约束。

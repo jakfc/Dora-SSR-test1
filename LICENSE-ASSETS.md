@@ -1,32 +1,29 @@
-# 资产许可与第三方素材 / AIGC 声明（Asset License & Attribution）
+# 资产许可声明（Asset License）
 
-## 1. 资产许可（CC BY-NC-SA 4.0）
+本项目团队原创及二次精修的非代码类资产，包括但不限于：
 
-除另有说明外，本仓库中除源代码之外的所有创意与视听资产——包括但不限于：
+- `assets/` 目录下的场景背景图、建筑分层贴图、角色逐帧精灵图（含 `2x/`）、UI 面板图、开场四幕史实 CG 原画（`cg01`–`cg04`）与背景音乐 / 音效（`assets/audio/`）
+- `docs/` 目录下的设计文档配图与开发日志图文内容
+- `devlog/` 目录下的封面图、实机演示片段（`devlog/clips/`）、开发者日志旁白音频（`devlog/devlog_audio.mp3`）与实机演示视频（`devlog/yongchangbao_devlog.mp4`）
 
-- `assets/` 目录下的游戏背景、建筑贴图、人物/敌军逐帧精灵、UI 图标、音频（BGM/SFX）及四幕史实开场 CG（`cg01_wokou_raid.png` – `cg04_barbican_dawn.png`）；
-- `docs/` 目录下的配图；
-- `devlog/` 目录下的开发者日志视频、实机片段截图及旁白配音；
+统一采用 **Creative Commons Attribution 4.0 International (CC BY 4.0)**（知识共享「署名 4.0 国际」许可协议）发布。
 
-均依据 **知识共享 署名-非商业性使用-相同方式共享 4.0 国际许可协议（Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International, CC BY-NC-SA 4.0）** 授权使用：
+- **协议全文**：<https://creativecommons.org/licenses/by/4.0/legalcode>
+- **协议摘要**：<https://creativecommons.org/licenses/by/4.0/deed.zh-hans>
 
-- **协议全文**：<https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans>
-- **署名（BY）**：您必须以合理方式注明原作者为「**永昌堡：铁血筑城项目组 (jakfc)**」，提供许可链接并说明是否做了修改。
-- **非商业性使用（NC）**：您不得将本作品及包含本资产的衍生包用于商业目的。
-- **相同方式共享（SA）**：如果您再混合、转换或者基于本资产进行创作，您必须基于 **CC BY-NC-SA 4.0** 分发您的贡献。
+## 您可以：
 
----
+1. **共享** — 以任何媒介或格式复制、发行本作品。
+2. **演绎** — 修改、转换或以本作品为基础进行创作，可用于任何目的，包括商业用途。
 
-## 2. 第三方素材声明
+## 惟须遵守下列条件：
 
-- 本项目**不包含任何未经授权的第三方商业美术、音效、音乐或专有代码素材**。
-- 游戏运行时与内置字体（`sarasa-mono-sc-regular`）由开源 2D 引擎 [Dora SSR](https://github.com/IppClub/Dora-SSR)（MIT License）及对应开源字体许可（SIL Open Font License 1.1）提供。
-- 本地文献资料目录 `参考/` 仅用于嘉靖三十七年永昌堡抗倭历史考据，未纳入 Git 版本库，亦不随项目分发。
+- **署名（Attribution）** — 您必须给出适当的署名（标注「永昌堡：铁血筑城项目组」及原仓库链接），提供指向本许可协议的链接，并说明是否对原始作品作了修改。
 
 ---
 
-## 3. AIGC 声明
+## 第三方素材与引擎组件说明（排除于上述协议之外）
 
-- **美术贴图与开场 CG**：`assets/bg/`、`assets/buildings/`、`assets/sprites/`、`assets/ui/`、`assets/gemini/` 中的美术资源采用 AIGC 图像生成模型（Gemini / NanoBanana）辅助生成初稿，随后由项目组完成画风统一（0° 明代青砖水墨风）、去底清理、逐帧重心防抖对齐与比例规范校验。
-- **音频与配音**：`assets/audio/` 中的 BGM 与音效由自研 Python 音频合成脚本（`tools/generate_audio_assets.py`）生成；`devlog/` 开发者日志旁白使用 `edge-tts` 语音合成技术生成。
-- 本项目作者对全部 AIGC 辅助资产经过了人工筛选、编辑、规范化与版权合规审核，相关衍生资产统一按本文件中的 **CC BY-NC-SA 4.0** 协议开放非商业共享。
+1. **开源引擎与内嵌字体**：游戏运行时及 `sarasa-mono-sc-regular`（更纱黑体）由 [Dora SSR](https://github.com/IppClub/Dora-SSR) 提供，各自遵循其上游开源协议（如 SIL OFL 1.1 等）。
+2. **地方历史文献参考**：本地 `参考/` 目录仅用于明嘉靖三十七年（1558 年）温州永昌堡抗倭史实考据，已通过 `.gitignore` 排除，不包含在本仓库分发包内。
+3. **AIGC 辅助说明**：部分美术初稿由 Gemini / NanoBanana 等 AIGC 工具辅助生成，并经项目组统一 0° 平视透视规范、明代青砖水墨调色、去底清理与逐帧对齐精修后入库；音频由程序化合成脚本及 `edge-tts` 生成并经人工审校。上述团队精修成果统一按 **CC BY 4.0** 授权。
