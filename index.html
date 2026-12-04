@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《永昌堡：铁血筑城》· 在线试玩与开发者日志</title>
+  <link rel="icon" href="data:," />
+  <style>
+    :root {
+      --bg: #080f1a;
+      --bar: #0c1726;
+      --gold: #e0a94b;
+      --vermilion: #c93b34;
+      --text: #f4ece0;
+      --muted: #9eb0c4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    }
+    header.portal-bar {
+      height: 52px;
+      padding: 0 20px;
+      background: linear-gradient(180deg, #101e31 0%, var(--bar) 100%);
+      border-bottom: 1px solid rgba(224, 169, 75, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+    .seal {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      background: var(--vermilion);
+      border: 1px solid #f7b29e;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 13px;
+      color: #fff6e6;
+      letter-spacing: 1px;
+    }
+    .brand-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff6e6;
+      letter-spacing: 0.5px;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(5, 10, 18, 0.65);
+      border: 1px solid rgba(224, 169, 75, 0.25);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .tab-btn:hover { color: #fff6e6; }
+    .tab-btn.active {
+      background: var(--gold);
+      color: #161006;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+    .action-link {
+      font-size: 13px;
+      color: #f6e7c8;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(224, 169, 75, 0.35);
+      background: rgba(224, 169, 75, 0.1);
+    }
+    .action-link:hover {
+      background: rgba(224, 169, 75, 0.22);
+    }
+    main.stage-wrap {
+      position: relative;
+      width: 100%;
+      height: calc(100vh - 52px);
+      background: #050a11;
+    }
+    iframe#stageFrame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .hint-pill {
+      position: absolute;
+      right: 14px;
+      bottom: 12px;
+      z-index: 10;
+      font-size: 12px;
+      color: #e9decb;
+      background: rgba(8, 15, 25, 0.78);
+      border: 1px solid rgba(224, 169, 75, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .hint-pill.hidden { display: none; }
+    @media (max-width: 860px) {
+      .brand-sub, .actions .hide-sm { display: none; }
+      header.portal-bar { padding: 0 10px; }
+      .tab-btn { padding: 6px 12px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="portal-bar">
+    <div class="brand">
+      <span class="seal">永昌</span>
+      <span class="brand-name">永昌堡：铁血筑城</span>
+      <span class="brand-sub">明嘉靖三十七年抗倭史实策略动作塔防</span>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" id="tabPlay" data-tab="play">在线试玩游戏</button>
+      <button class="tab-btn" id="tabDevlog" data-tab="devlog">开发者日志（有声版）</button>
+    </div>
+
+    <div class="actions">
+      <a class="action-link" href="devlog/yongchangbao_devlog.mp4" download>下载 1080p 视频</a>
+      <a class="action-link hide-sm" href="https://github.com/jakfc/Dora-SSR-test1" target="_blank" rel="noopener">GitHub 源码</a>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+    <iframe id="stageFrame" src="play/index.html" allow="autoplay; fullscreen" allowfullscreen></iframe>
+    <div class="hint-pill" id="playHint">操作：A/D 或鼠标点击移动 · E 交互筑堡 · 空格/J 武艺招式 · K 鸣鼓集结 · 点击画面激活声音</div>
+  </main>
+
+  <script>
+    (function () {
+      const frame = document.getElementById('stageFrame');
+      const tabPlay = document.getElementById('tabPlay');
+      const tabDevlog = document.getElementById('tabDevlog');
+      const playHint = document.getElementById('playHint');
+
+      function setTab(mode, pushUrl) {
+        const isDevlog = mode === 'devlog';
+        tabPlay.classList.toggle('active', !isDevlog);
+        tabDevlog.classList.toggle('active', isDevlog);
+        playHint.classList.toggle('hidden', isDevlog);
+        const targetSrc = isDevlog ? 'devlog/index.html' : 'play/index.html';
+        if (!frame.getAttribute('src') || frame.getAttribute('src') !== targetSrc) {
+          frame.setAttribute('src', targetSrc);
+        }
+        if (pushUrl) {
+          const url = new URL(window.location.href);
+          if (isDevlog) url.searchParams.set('tab', 'devlog');
+          else url.searchParams.delete('tab');
+          window.history.replaceState(null, '', url.toString());
+        }
+      }
+
+      tabPlay.addEventListener('click', () => setTab('play', true));
+      tabDevlog.addEventListener('click', () => setTab('devlog', true));
+
+      const initTab = new URLSearchParams(window.location.search).get('tab');
+      if (initTab === 'devlog') setTab('devlog', false);
+    })();
+  </script>
+</body>
+</html>

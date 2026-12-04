@@ -1,0 +1,2235 @@
+{
+  "format": "dora-web-game",
+  "version": 1,
+  "engineVersion": "1.10.2",
+  "profile": "dora-preset",
+  "entry": "init.lua",
+  "files": [
+    {
+      "path": "init.lua",
+      "url": "assets/c79a66255fa4a7809823c850c3c01d07f8790fc198e0cad7bffa37c04942cdd7/init.lua",
+      "size": 1610,
+      "sha256": "c79a66255fa4a7809823c850c3c01d07f8790fc198e0cad7bffa37c04942cdd7",
+      "startup": true
+    },
+    {
+      "path": "src/audio/Sound.lua",
+      "url": "assets/116524037d2cba2676a3c9b7951324eac0dd299f96f68894856745d98df73dad/src/audio/Sound.lua",
+      "size": 6212,
+      "sha256": "116524037d2cba2676a3c9b7951324eac0dd299f96f68894856745d98df73dad",
+      "startup": true
+    },
+    {
+      "path": "src/config/Assets.lua",
+      "url": "assets/ba56cb276a8a16977e9965740b6e05e340ddc52c2531c918a3d5860de80029fe/src/config/Assets.lua",
+      "size": 35551,
+      "sha256": "ba56cb276a8a16977e9965740b6e05e340ddc52c2531c918a3d5860de80029fe",
+      "startup": true
+    },
+    {
+      "path": "src/config/Boot.lua",
+      "url": "assets/5567e329332536fe90279eee6f79a1f8652c938cbd69b4bab2e5d3814cdd2395/src/config/Boot.lua",
+      "size": 1719,
+      "sha256": "5567e329332536fe90279eee6f79a1f8652c938cbd69b4bab2e5d3814cdd2395",
+      "startup": true
+    },
+    {
+      "path": "src/config/FrameScale.lua",
+      "url": "assets/d95873b5436a473f17db4f47a0dcdb5dc2ef473833de202620f84409c0837a17/src/config/FrameScale.lua",
+      "size": 1743,
+      "sha256": "d95873b5436a473f17db4f47a0dcdb5dc2ef473833de202620f84409c0837a17",
+      "startup": true
+    },
+    {
+      "path": "src/config/GameConfig.lua",
+      "url": "assets/939f719256f2e936e629aa57a0975eb9353a9146db011c9cf47799859fa4cddb/src/config/GameConfig.lua",
+      "size": 34629,
+      "sha256": "939f719256f2e936e629aa57a0975eb9353a9146db011c9cf47799859fa4cddb",
+      "startup": true
+    },
+    {
+      "path": "src/config/GameState.lua",
+      "url": "assets/b130d6be1062e493c9bb29821ae6bff6c0f7df3202abe55761276b5cd04a2b08/src/config/GameState.lua",
+      "size": 23972,
+      "sha256": "b130d6be1062e493c9bb29821ae6bff6c0f7df3202abe55761276b5cd04a2b08",
+      "startup": true
+    },
+    {
+      "path": "src/config/Screen.lua",
+      "url": "assets/438336bba4b4ead07ab2238d24f4c0418332a44d674f347319babc236476606f/src/config/Screen.lua",
+      "size": 6594,
+      "sha256": "438336bba4b4ead07ab2238d24f4c0418332a44d674f347319babc236476606f",
+      "startup": true
+    },
+    {
+      "path": "src/entities/DefenseTower.lua",
+      "url": "assets/3b9716691de11815668271e5699768614cd9c016d89092f1463041423b479866/src/entities/DefenseTower.lua",
+      "size": 21142,
+      "sha256": "3b9716691de11815668271e5699768614cd9c016d89092f1463041423b479866",
+      "startup": true
+    },
+    {
+      "path": "src/entities/Enemy.lua",
+      "url": "assets/4d4ad983163784127bdf026f33d4aebbbcc122fb8561f3b12c38b857761eac99/src/entities/Enemy.lua",
+      "size": 25328,
+      "sha256": "4d4ad983163784127bdf026f33d4aebbbcc122fb8561f3b12c38b857761eac99",
+      "startup": true
+    },
+    {
+      "path": "src/entities/Player.lua",
+      "url": "assets/4a7b953bde99a3cf7d9c765cf4a63ce9be30427aa4995cfb75563ff05fc1e341/src/entities/Player.lua",
+      "size": 20580,
+      "sha256": "4a7b953bde99a3cf7d9c765cf4a63ce9be30427aa4995cfb75563ff05fc1e341",
+      "startup": true
+    },
+    {
+      "path": "src/entities/Trap.lua",
+      "url": "assets/d5dc927e4fd1bf84ae284bf6ca072406e031bc0c98d7e18937a94990a829e903/src/entities/Trap.lua",
+      "size": 11480,
+      "sha256": "d5dc927e4fd1bf84ae284bf6ca072406e031bc0c98d7e18937a94990a829e903",
+      "startup": true
+    },
+    {
+      "path": "src/entities/Villager.lua",
+      "url": "assets/6721a8242c581bc8ca990edff32174a67ffd50fcd780fe66fc25968c82c915f5/src/entities/Villager.lua",
+      "size": 41016,
+      "sha256": "6721a8242c581bc8ca990edff32174a67ffd50fcd780fe66fc25968c82c915f5",
+      "startup": true
+    },
+    {
+      "path": "src/scenes/GameOverScene.lua",
+      "url": "assets/06218fa8653144114674ab464bc972186ded0f6982073c49060a148cbfeb997f/src/scenes/GameOverScene.lua",
+      "size": 4629,
+      "sha256": "06218fa8653144114674ab464bc972186ded0f6982073c49060a148cbfeb997f",
+      "startup": true
+    },
+    {
+      "path": "src/scenes/GameScene.lua",
+      "url": "assets/f48598938bc701fbf6446ec4787eda59347f81109e81c12a78cd7ad3f90edd7a/src/scenes/GameScene.lua",
+      "size": 139017,
+      "sha256": "f48598938bc701fbf6446ec4787eda59347f81109e81c12a78cd7ad3f90edd7a",
+      "startup": true
+    },
+    {
+      "path": "src/scenes/IntroCgScene.lua",
+      "url": "assets/3e1afd4c1b1d38d9e7ec4113705964db025708637078787183c71e35a6981b8b/src/scenes/IntroCgScene.lua",
+      "size": 13200,
+      "sha256": "3e1afd4c1b1d38d9e7ec4113705964db025708637078787183c71e35a6981b8b",
+      "startup": true
+    },
+    {
+      "path": "src/scenes/SceneManager.lua",
+      "url": "assets/6ce8e9c523eb1eb86f60846bc19efb391080dfdffb45db6e14c8cc140f7a3bd0/src/scenes/SceneManager.lua",
+      "size": 2553,
+      "sha256": "6ce8e9c523eb1eb86f60846bc19efb391080dfdffb45db6e14c8cc140f7a3bd0",
+      "startup": true
+    },
+    {
+      "path": "src/scenes/TitleScene.lua",
+      "url": "assets/c49a4e55f1af04adbed3dbde94fab58b95c9e788f1909e988192914ba6884d49/src/scenes/TitleScene.lua",
+      "size": 16150,
+      "sha256": "c49a4e55f1af04adbed3dbde94fab58b95c9e788f1909e988192914ba6884d49",
+      "startup": true
+    },
+    {
+      "path": "src/ui/Fx.lua",
+      "url": "assets/23e6e5c60c188ca4fcf9d6e0c63bdb0ca77e394f8ff3d9c5f3c19cdf8a9ac79c/src/ui/Fx.lua",
+      "size": 6886,
+      "sha256": "23e6e5c60c188ca4fcf9d6e0c63bdb0ca77e394f8ff3d9c5f3c19cdf8a9ac79c",
+      "startup": true
+    },
+    {
+      "path": "src/ui/HitFlash.lua",
+      "url": "assets/b7f5b44fd45026a5223c25dfd730a05420e88788ca786c23a498f8b709adab3b/src/ui/HitFlash.lua",
+      "size": 4607,
+      "sha256": "b7f5b44fd45026a5223c25dfd730a05420e88788ca786c23a498f8b709adab3b",
+      "startup": true
+    },
+    {
+      "path": "src/ui/HudLayer.lua",
+      "url": "assets/d70da539a7530f48cd2ff3215ba47614f82aba669141d12b3a4b43d8ac26a83c/src/ui/HudLayer.lua",
+      "size": 54074,
+      "sha256": "d70da539a7530f48cd2ff3215ba47614f82aba669141d12b3a4b43d8ac26a83c",
+      "startup": true
+    },
+    {
+      "path": "src/ui/PixelFx.lua",
+      "url": "assets/f4e7573e591ac06f83fe9f758724566b3c6e1de21da9ad537a54bdd08b6d1a7c/src/ui/PixelFx.lua",
+      "size": 4994,
+      "sha256": "f4e7573e591ac06f83fe9f758724566b3c6e1de21da9ad537a54bdd08b6d1a7c",
+      "startup": true
+    },
+    {
+      "path": "assets/audio/bgm/bgm_day.wav",
+      "url": "assets/2205c4c6127dfa606131af70f85f440049afdf70fc2b6d9bb3ccef4d9c0a4c55/assets/audio/bgm/bgm_day.wav",
+      "size": 1764044,
+      "sha256": "2205c4c6127dfa606131af70f85f440049afdf70fc2b6d9bb3ccef4d9c0a4c55",
+      "startup": true
+    },
+    {
+      "path": "assets/audio/bgm/bgm_defeat.wav",
+      "url": "assets/78107336228ef97a0883e85d0516935c8a241b50a2cbad1a4ebb8c9cb05fc25d/assets/audio/bgm/bgm_defeat.wav",
+      "size": 1058444,
+      "sha256": "78107336228ef97a0883e85d0516935c8a241b50a2cbad1a4ebb8c9cb05fc25d",
+      "startup": true
+    },
+    {
+      "path": "assets/audio/bgm/bgm_night.wav",
+      "url": "assets/848adcd209b51f411a9ada49b7cc1aa82fc3757fc8fd767fcaff2b29d743419a/assets/audio/bgm/bgm_night.wav",
+      "size": 2565860,
+      "sha256": "848adcd209b51f411a9ada49b7cc1aa82fc3757fc8fd767fcaff2b29d743419a",
+      "startup": true
+    },
+    {
+      "path": "assets/audio/bgm/bgm_title.wav",
+      "url": "assets/634940ba68944e153a078b3a1367e698aa6f067952e50d0cc15b6624bf6d3dff/assets/audio/bgm/bgm_title.wav",
+      "size": 2352044,
+      "sha256": "634940ba68944e153a078b3a1367e698aa6f067952e50d0cc15b6624bf6d3dff",
+      "startup": true
+    },
+    {
+      "path": "assets/audio/bgm/bgm_victory.wav",
+      "url": "assets/0031715f1b50b4dab5308214f9869b8824bcf8d814353e0eab75e9cb9dd0e4f9/assets/audio/bgm/bgm_victory.wav",
+      "size": 1058444,
+      "sha256": "0031715f1b50b4dab5308214f9869b8824bcf8d814353e0eab75e9cb9dd0e4f9",
+      "startup": true
+    },
+    {
+      "path": "assets/audio/sfx/sfx_arrow_hit.wav",
+      "url": "assets/6f1d812f21006f97f9d35c56a02886aeaaee6768c6f3c37784ccf682fac3e282/assets/audio/sfx/sfx_arrow_hit.wav",
+      "size": 14156,
+      "sha256": "6f1d812f21006f97f9d35c56a02886aeaaee6768c6f3c37784ccf682fac3e282",
+      "startup": true
+    },
+    {
+      "path": "assets/audio/sfx/sfx_arrow_shoot.wav",
+      "url": "assets/14feb4f150962b8b8b30a9aa0e266f45ff16142a9e7171de425b70c3b7bbb1da/assets/audio/sfx/sfx_arrow_shoot.wav",
+      "size": 21212,
+      "sha256": "14feb4f150962b8b8b30a9aa0e266f45ff16142a9e7171de425b70c3b7bbb1da",
+      "startup": true
+    },
+    {
+      "path": "assets/audio/sfx/sfx_build_hammer.wav",
+      "url": "assets/96f6fa99eff711fb4bea8c615a2b4322c4f6bf5a501e760557b654411bafec69/assets/audio/sfx/sfx_build_hammer.wav",
+      "size": 19448,
+      "sha256": "96f6fa99eff711fb4bea8c615a2b4322c4f6bf5a501e760557b654411bafec69",
+      "startup": true
+    },
+    {
+      "path": "assets/audio/sfx/sfx_cannon_fire.wav",
+      "url": "assets/14eaf86fb9a61b410c5b12860cd0271052faf789272ec89a0f5aef7804c6b817/assets/audio/sfx/sfx_cannon_fire.wav",
+      "size": 83834,
+      "sha256": "14eaf86fb9a61b410c5b12860cd0271052faf789272ec89a0f5aef7804c6b817",
+      "startup": true
+    },
+    {
+      "path": "assets/audio/sfx/sfx_cannon_hit.wav",
+      "url": "assets/2929bd8f01cccce92c9bbec459a27b5f850e5f82bce24b548e6f639947d4a4fd/assets/audio/sfx/sfx_cannon_hit.wav",
+      "size": 75014,
+      "sha256": "2929bd8f01cccce92c9bbec459a27b5f850e5f82bce24b548e6f639947d4a4fd",
+      "startup": true
+    },
+    {
+      "path": "assets/audio/sfx/sfx_coin_silver.wav",
+      "url": "assets/175434d5efbca59e0573ff5236a304878adce1623d382b17f65aac747a9983bd/assets/audio/sfx/sfx_coin_silver.wav",
+      "size": 39734,
+      "sha256": "175434d5efbca59e0573ff5236a304878adce1623d382b17f65aac747a9983bd",
+      "startup": true
+    },
+    {
+      "path": "assets/audio/sfx/sfx_drum_rally.wav",
+      "url": "assets/e3c4be8bf19b8e69809aa395b71ba079183f75c6cf955c60168150e777dde3f4/assets/audio/sfx/sfx_drum_rally.wav",
+      "size": 97064,
+      "sha256": "e3c4be8bf19b8e69809aa395b71ba079183f75c6cf955c60168150e777dde3f4",
+      "startup": true
+    },
+    {
+      "path": "assets/audio/sfx/sfx_enemy_die.wav",
+      "url": "assets/d69e78cab9f06ebf1fd5f543e13b4ac11c48b92b674dc0b185954dc57cedc2d8/assets/audio/sfx/sfx_enemy_die.wav",
+      "size": 39734,
+      "sha256": "d69e78cab9f06ebf1fd5f543e13b4ac11c48b92b674dc0b185954dc57cedc2d8",
+      "startup": true
+    },
+    {
+      "path": "assets/audio/sfx/sfx_farm_hoe.wav",
+      "url": "assets/e1fd75d29276712a7f87fbe10e0ecbe12aa22ddd2d3ef35dc496e8480ba25297/assets/audio/sfx/sfx_farm_hoe.wav",
+      "size": 21212,
+      "sha256": "e1fd75d29276712a7f87fbe10e0ecbe12aa22ddd2d3ef35dc496e8480ba25297",
+      "startup": true
+    },
+    {
+      "path": "assets/audio/sfx/sfx_gate_open.wav",
+      "url": "assets/70168de15cde88c73a170687025e6fb527e727e2d475d615795facc9eaeacb6b/assets/audio/sfx/sfx_gate_open.wav",
+      "size": 79424,
+      "sha256": "70168de15cde88c73a170687025e6fb527e727e2d475d615795facc9eaeacb6b",
+      "startup": true
+    },
+    {
+      "path": "assets/audio/sfx/sfx_hurt.wav",
+      "url": "assets/a43027d63eba58dc60e66873affd0ecc19724c071dbb5168f123cd586b755bce/assets/audio/sfx/sfx_hurt.wav",
+      "size": 17684,
+      "sha256": "a43027d63eba58dc60e66873affd0ecc19724c071dbb5168f123cd586b755bce",
+      "startup": true
+    },
+    {
+      "path": "assets/audio/sfx/sfx_qilin_punch.wav",
+      "url": "assets/1d5cb9c962e31dade0b73e7628a2cc25dab83d32f3dbb389863678405b0e4e66/assets/audio/sfx/sfx_qilin_punch.wav",
+      "size": 37088,
+      "sha256": "1d5cb9c962e31dade0b73e7628a2cc25dab83d32f3dbb389863678405b0e4e66",
+      "startup": true
+    },
+    {
+      "path": "assets/audio/sfx/sfx_recruit.wav",
+      "url": "assets/3303190492daea361784283dab7684c3423c9f2660292215abbe58a50dbc594d/assets/audio/sfx/sfx_recruit.wav",
+      "size": 79424,
+      "sha256": "3303190492daea361784283dab7684c3423c9f2660292215abbe58a50dbc594d",
+      "startup": true
+    },
+    {
+      "path": "assets/audio/sfx/sfx_shockwave.wav",
+      "url": "assets/b1282817b8225e932f14fbf9468df40a81decedd172cd4f81afba878623c6307/assets/audio/sfx/sfx_shockwave.wav",
+      "size": 48554,
+      "sha256": "b1282817b8225e932f14fbf9468df40a81decedd172cd4f81afba878623c6307",
+      "startup": true
+    },
+    {
+      "path": "assets/audio/sfx/sfx_sword_slash.wav",
+      "url": "assets/95d1725cec7c67a760480545bc746b5734b672fa5fcf13cf9a1ab76d15574d05/assets/audio/sfx/sfx_sword_slash.wav",
+      "size": 24740,
+      "sha256": "95d1725cec7c67a760480545bc746b5734b672fa5fcf13cf9a1ab76d15574d05",
+      "startup": true
+    },
+    {
+      "path": "assets/audio/sfx/sfx_ui_click.wav",
+      "url": "assets/a3118da04543cf80344a3e1261f9c56dfeddd531940be9b2d83b4eb3d7615ff9/assets/audio/sfx/sfx_ui_click.wav",
+      "size": 7100,
+      "sha256": "a3118da04543cf80344a3e1261f9c56dfeddd531940be9b2d83b4eb3d7615ff9",
+      "startup": true
+    },
+    {
+      "path": "assets/audio/sfx/sfx_ui_hover.wav",
+      "url": "assets/0ba2db019691e1411ff2837a0e7b0c32804221dc57740e401af5d7d4dcd2e174/assets/audio/sfx/sfx_ui_hover.wav",
+      "size": 4454,
+      "sha256": "0ba2db019691e1411ff2837a0e7b0c32804221dc57740e401af5d7d4dcd2e174",
+      "startup": true
+    },
+    {
+      "path": "assets/audio/sfx/sfx_upgrade.wav",
+      "url": "assets/c8c55973428bd7c262eddc31689e79629095885d18a85001b062dae7ee79788c/assets/audio/sfx/sfx_upgrade.wav",
+      "size": 105884,
+      "sha256": "c8c55973428bd7c262eddc31689e79629095885d18a85001b062dae7ee79788c",
+      "startup": true
+    },
+    {
+      "path": "assets/audio/sfx/sfx_wave_horn.wav",
+      "url": "assets/0a3235c5913a032c682422d0b8fc910b09388d49d4af6a1b18afbb80f6b9aa2f/assets/audio/sfx/sfx_wave_horn.wav",
+      "size": 123522,
+      "sha256": "0a3235c5913a032c682422d0b8fc910b09388d49d4af6a1b18afbb80f6b9aa2f",
+      "startup": true
+    },
+    {
+      "path": "assets/bg/b09_daluo_mountain.png",
+      "url": "assets/e2fd1515170450360ad34fbab3062d0fce902ddfe0a22be45a4675b44b6b0907/assets/bg/b09_daluo_mountain.png",
+      "size": 65097,
+      "sha256": "e2fd1515170450360ad34fbab3062d0fce902ddfe0a22be45a4675b44b6b0907",
+      "startup": true
+    },
+    {
+      "path": "assets/bg/b09_fog_cloud.png",
+      "url": "assets/1a2716972b0aeb4d8df505741719eebe35056e0db61ab540097ebb621f7818e4/assets/bg/b09_fog_cloud.png",
+      "size": 214855,
+      "sha256": "1a2716972b0aeb4d8df505741719eebe35056e0db61ab540097ebb621f7818e4",
+      "startup": true
+    },
+    {
+      "path": "assets/bg/b10_outer_salt_flat.png",
+      "url": "assets/2e08d6688389351e2b40451320ab5f2996867b5dc71ba83593c8782b22e1c9ee/assets/bg/b10_outer_salt_flat.png",
+      "size": 116922,
+      "sha256": "2e08d6688389351e2b40451320ab5f2996867b5dc71ba83593c8782b22e1c9ee",
+      "startup": true
+    },
+    {
+      "path": "assets/bg/b11_coast.png",
+      "url": "assets/848f2dedda8805ba7a151bf19a6bee3a0caa00541c4cbb06732541dd48b39844/assets/bg/b11_coast.png",
+      "size": 31620,
+      "sha256": "848f2dedda8805ba7a151bf19a6bee3a0caa00541c4cbb06732541dd48b39844",
+      "startup": true
+    },
+    {
+      "path": "assets/bg/cg01_wokou_raid.png",
+      "url": "assets/5b3ec6f5df88382b501b96c4fc2f3f47b656a1884939aaf7e93e145787ff60f8/assets/bg/cg01_wokou_raid.png",
+      "size": 1878586,
+      "sha256": "5b3ec6f5df88382b501b96c4fc2f3f47b656a1884939aaf7e93e145787ff60f8",
+      "startup": true
+    },
+    {
+      "path": "assets/bg/cg02_return_oath.png",
+      "url": "assets/64ba999230be143bf58ff4ecb0bbe923c3429034e707bf3f8602fd6f568ed57a/assets/bg/cg02_return_oath.png",
+      "size": 1631412,
+      "sha256": "64ba999230be143bf58ff4ecb0bbe923c3429034e707bf3f8602fd6f568ed57a",
+      "startup": true
+    },
+    {
+      "path": "assets/bg/cg03_eighteen_sections.png",
+      "url": "assets/37ddbd2c921394d5f806ed02cf40a7060c19b1d8cb27e80583129592eaea84a2/assets/bg/cg03_eighteen_sections.png",
+      "size": 1806390,
+      "sha256": "37ddbd2c921394d5f806ed02cf40a7060c19b1d8cb27e80583129592eaea84a2",
+      "startup": true
+    },
+    {
+      "path": "assets/bg/cg04_barbican_dawn.png",
+      "url": "assets/07505f4b8e012d7669593c6c19e1e93d3ee354dce0bbec5b32b8af0625cf69ae/assets/bg/cg04_barbican_dawn.png",
+      "size": 1542617,
+      "sha256": "07505f4b8e012d7669593c6c19e1e93d3ee354dce0bbec5b32b8af0625cf69ae",
+      "startup": true
+    },
+    {
+      "path": "assets/bg/d01_sky_day.png",
+      "url": "assets/0717cad3d0f57231ef6f9970d073611ba434e9b1d8b0af6a2b2ea7cd29997e8a/assets/bg/d01_sky_day.png",
+      "size": 1394783,
+      "sha256": "0717cad3d0f57231ef6f9970d073611ba434e9b1d8b0af6a2b2ea7cd29997e8a",
+      "startup": true
+    },
+    {
+      "path": "assets/bg/d02_sky_dusk.png",
+      "url": "assets/926e6eca593cc388068610d580633e65e49fcbcb757242a7634488da99d97dab/assets/bg/d02_sky_dusk.png",
+      "size": 1175206,
+      "sha256": "926e6eca593cc388068610d580633e65e49fcbcb757242a7634488da99d97dab",
+      "startup": true
+    },
+    {
+      "path": "assets/bg/d03_sky_night.png",
+      "url": "assets/ae2d57b705db50d3bb4f963014b7110a3446450f633cfb8b0dd626fdfc8b8670/assets/bg/d03_sky_night.png",
+      "size": 958778,
+      "sha256": "ae2d57b705db50d3bb4f963014b7110a3446450f633cfb8b0dd626fdfc8b8670",
+      "startup": true
+    },
+    {
+      "path": "assets/bg/d04_ground_fortress.png",
+      "url": "assets/68e2285cd6fe0ba472d7e81d55a07d8d07e17ec7c6389eec27332d75beae9066/assets/bg/d04_ground_fortress.png",
+      "size": 83077,
+      "sha256": "68e2285cd6fe0ba472d7e81d55a07d8d07e17ec7c6389eec27332d75beae9066",
+      "startup": true
+    },
+    {
+      "path": "assets/bg/d04_ground_fortress_b.png",
+      "url": "assets/60a110bc12a0102c52d1ca9c58023f4eaff0e663ca2ca86381c6788ca55ed406/assets/bg/d04_ground_fortress_b.png",
+      "size": 80262,
+      "sha256": "60a110bc12a0102c52d1ca9c58023f4eaff0e663ca2ca86381c6788ca55ed406",
+      "startup": true
+    },
+    {
+      "path": "assets/bg/d05_ground_beach.png",
+      "url": "assets/f0de6c8ef9f3dd11df418f07476c10711f4799584c5df09c31d0b71fdd4a4862/assets/bg/d05_ground_beach.png",
+      "size": 96855,
+      "sha256": "f0de6c8ef9f3dd11df418f07476c10711f4799584c5df09c31d0b71fdd4a4862",
+      "startup": true
+    },
+    {
+      "path": "assets/bg/d05_ground_beach_b.png",
+      "url": "assets/971cf5062f1d600b4decc402512bc91cefec78e3a008e2e2be18b8b8661b7c64/assets/bg/d05_ground_beach_b.png",
+      "size": 106176,
+      "sha256": "971cf5062f1d600b4decc402512bc91cefec78e3a008e2e2be18b8b8661b7c64",
+      "startup": true
+    },
+    {
+      "path": "assets/bg/d05_ground_beach_c.png",
+      "url": "assets/a997ddb21f9770b4bf381359d52fac82c3d8b595d4b9546c653dd65aa39b5720/assets/bg/d05_ground_beach_c.png",
+      "size": 102902,
+      "sha256": "a997ddb21f9770b4bf381359d52fac82c3d8b595d4b9546c653dd65aa39b5720",
+      "startup": true
+    },
+    {
+      "path": "assets/bg/d06_horizon_silhouette.png",
+      "url": "assets/232db84235e708d4908b982660a9dfbcc9b3bdbf5e6c4308fbdb10a989048d07/assets/bg/d06_horizon_silhouette.png",
+      "size": 120474,
+      "sha256": "232db84235e708d4908b982660a9dfbcc9b3bdbf5e6c4308fbdb10a989048d07",
+      "startup": true
+    },
+    {
+      "path": "assets/bg/d07_night_mask.png",
+      "url": "assets/5740290ec9c1deffcd33ca92863dcc015cd0b3e1510afac5ee2beae1f09b25bb/assets/bg/d07_night_mask.png",
+      "size": 5313,
+      "sha256": "5740290ec9c1deffcd33ca92863dcc015cd0b3e1510afac5ee2beae1f09b25bb",
+      "startup": true
+    },
+    {
+      "path": "assets/bg/d08_mid_houses.png",
+      "url": "assets/a67478bb82fb4aac93a91e5069346b8c1ee6d036282df2215811679de8823a82/assets/bg/d08_mid_houses.png",
+      "size": 132438,
+      "sha256": "a67478bb82fb4aac93a91e5069346b8c1ee6d036282df2215811679de8823a82",
+      "startup": true
+    },
+    {
+      "path": "assets/bg/d09_title_bg.png",
+      "url": "assets/736d6758b526421fb72f92b9636f1c0c8c289b21b1006d31bcaaded922224d59/assets/bg/d09_title_bg.png",
+      "size": 1491086,
+      "sha256": "736d6758b526421fb72f92b9636f1c0c8c289b21b1006d31bcaaded922224d59",
+      "startup": true
+    },
+    {
+      "path": "assets/bg/d10_victory.png",
+      "url": "assets/e7ce470771b6a2052183c0872b4caedf7c069baf6c27add75b86ce7dfdca7d61/assets/bg/d10_victory.png",
+      "size": 1820883,
+      "sha256": "e7ce470771b6a2052183c0872b4caedf7c069baf6c27add75b86ce7dfdca7d61",
+      "startup": true
+    },
+    {
+      "path": "assets/bg/d11_defeat.png",
+      "url": "assets/edc6514c4080c04cc038812aea6af6b0e2925a1c048cf26fc84c267e3ac1d748/assets/bg/d11_defeat.png",
+      "size": 1642060,
+      "sha256": "edc6514c4080c04cc038812aea6af6b0e2925a1c048cf26fc84c267e3ac1d748",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b01_shrine.png",
+      "url": "assets/8f2c48bdd26ba8ed4778eea089180603ceb00d1a192a138c2dd919bdd1166d48/assets/buildings/b01_shrine.png",
+      "size": 92268,
+      "sha256": "8f2c48bdd26ba8ed4778eea089180603ceb00d1a192a138c2dd919bdd1166d48",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b01_shrine_lv2.png",
+      "url": "assets/704ddce27455075e36ac8219f21c5ffee082d368e5bf4eedfd9082bc508b03e7/assets/buildings/b01_shrine_lv2.png",
+      "size": 119777,
+      "sha256": "704ddce27455075e36ac8219f21c5ffee082d368e5bf4eedfd9082bc508b03e7",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b01_shrine_lv3.png",
+      "url": "assets/1d294884ad5b1ccc431dffd65dec7a42e58c433402874c994a8dca3f6717d423/assets/buildings/b01_shrine_lv3.png",
+      "size": 213187,
+      "sha256": "1d294884ad5b1ccc431dffd65dec7a42e58c433402874c994a8dca3f6717d423",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b01_shrine_lv4.png",
+      "url": "assets/ab62119fbfdf7867bb37c60793116999b902b73bb1e4f84cef7f4f50f10a72ae/assets/buildings/b01_shrine_lv4.png",
+      "size": 219525,
+      "sha256": "ab62119fbfdf7867bb37c60793116999b902b73bb1e4f84cef7f4f50f10a72ae",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b01_shrine_lv5.png",
+      "url": "assets/8c602a874beeeaac94c1c317964db8e0b557777274949358c55cdf1b92df7f69/assets/buildings/b01_shrine_lv5.png",
+      "size": 323266,
+      "sha256": "8c602a874beeeaac94c1c317964db8e0b557777274949358c55cdf1b92df7f69",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b02_paddy.png",
+      "url": "assets/949491e8d5a6b24caba620539e7f1c6f9ed6f701d8f82b02a8667a1e6c2bf243/assets/buildings/b02_paddy.png",
+      "size": 51494,
+      "sha256": "949491e8d5a6b24caba620539e7f1c6f9ed6f701d8f82b02a8667a1e6c2bf243",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b02_paddy_lv0.png",
+      "url": "assets/9ebfa6f6893cd12a978b9f064989b0badab4fc60e1778dbb40c7c84a36cbc6a5/assets/buildings/b02_paddy_lv0.png",
+      "size": 66659,
+      "sha256": "9ebfa6f6893cd12a978b9f064989b0badab4fc60e1778dbb40c7c84a36cbc6a5",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b02_paddy_lv2.png",
+      "url": "assets/59af05839c8a2357159d9352e4e0c7df92b0b10b602330acdbfeb9254f6e2d47/assets/buildings/b02_paddy_lv2.png",
+      "size": 75437,
+      "sha256": "59af05839c8a2357159d9352e4e0c7df92b0b10b602330acdbfeb9254f6e2d47",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b02_paddy_lv3.png",
+      "url": "assets/d598413d03977772f6e6820dedb0f82c12b175706874b9dee8665c88979cad4d/assets/buildings/b02_paddy_lv3.png",
+      "size": 60145,
+      "sha256": "d598413d03977772f6e6820dedb0f82c12b175706874b9dee8665c88979cad4d",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b03_salt_office.png",
+      "url": "assets/dbdaabb9caa9e479486db9f4de6a5b4f9dd1c90ec6d291bbb79f0dc9d284b647/assets/buildings/b03_salt_office.png",
+      "size": 61484,
+      "sha256": "dbdaabb9caa9e479486db9f4de6a5b4f9dd1c90ec6d291bbb79f0dc9d284b647",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b04_inner_water_gate.png",
+      "url": "assets/0e8c369fb5bdaa22dd3a74160ca391ca57bb75120870105b3efd79bd6be58585/assets/buildings/b04_inner_water_gate.png",
+      "size": 104661,
+      "sha256": "0e8c369fb5bdaa22dd3a74160ca391ca57bb75120870105b3efd79bd6be58585",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b04_inner_water_gate_broken.png",
+      "url": "assets/65e8e5555ff6ae83c979f09c965cf77f5a815974a6231720c2129d0003410010/assets/buildings/b04_inner_water_gate_broken.png",
+      "size": 125667,
+      "sha256": "65e8e5555ff6ae83c979f09c965cf77f5a815974a6231720c2129d0003410010",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b04_inner_water_gate_lv2.png",
+      "url": "assets/89b68b408034025712a1c3adfa640d5ffc96396659aa0d7cb9b5c65f37c6883b/assets/buildings/b04_inner_water_gate_lv2.png",
+      "size": 129270,
+      "sha256": "89b68b408034025712a1c3adfa640d5ffc96396659aa0d7cb9b5c65f37c6883b",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b04_inner_water_gate_lv3.png",
+      "url": "assets/5fcd2e34525315cd8d644f84daa27f0e4d868da49dba68f18048461e056d990a/assets/buildings/b04_inner_water_gate_lv3.png",
+      "size": 165594,
+      "sha256": "5fcd2e34525315cd8d644f84daa27f0e4d868da49dba68f18048461e056d990a",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b05_main_wall.png",
+      "url": "assets/855288a35e79ada8370d569ef6fd73d151f9977ac8024c97ff6aa1a50c971569/assets/buildings/b05_main_wall.png",
+      "size": 112070,
+      "sha256": "855288a35e79ada8370d569ef6fd73d151f9977ac8024c97ff6aa1a50c971569",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b05_wall_end_e.png",
+      "url": "assets/7606d9449f868f8ea0a36ea9253758cd95f4a817b88a607cb827a11a4e2aa7c5/assets/buildings/b05_wall_end_e.png",
+      "size": 57735,
+      "sha256": "7606d9449f868f8ea0a36ea9253758cd95f4a817b88a607cb827a11a4e2aa7c5",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b05_wall_end_w.png",
+      "url": "assets/57fac8cc73ef21868b9615499737136d55a38915113eac421c0e546ccd13c252/assets/buildings/b05_wall_end_w.png",
+      "size": 57925,
+      "sha256": "57fac8cc73ef21868b9615499737136d55a38915113eac421c0e546ccd13c252",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b05_wall_segment.png",
+      "url": "assets/0a6f63cfcd5b74f92ddfd2ab2fc1984843e65cf68b45be9407e8256366bcabfe/assets/buildings/b05_wall_segment.png",
+      "size": 226844,
+      "sha256": "0a6f63cfcd5b74f92ddfd2ab2fc1984843e65cf68b45be9407e8256366bcabfe",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b05b_barbican_wall.png",
+      "url": "assets/ec37819fa31d675f925ec8ede28339ab3c3101ca9f30a7660e2931ba8ffc91dd/assets/buildings/b05b_barbican_wall.png",
+      "size": 121080,
+      "sha256": "ec37819fa31d675f925ec8ede28339ab3c3101ca9f30a7660e2931ba8ffc91dd",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b06_east_gate_barbican.png",
+      "url": "assets/61f1b545754450040a35fd0b5afeac77283f10a7ca361e0b259389499a83ed9f/assets/buildings/b06_east_gate_barbican.png",
+      "size": 112114,
+      "sha256": "61f1b545754450040a35fd0b5afeac77283f10a7ca361e0b259389499a83ed9f",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b06_east_gate_broken.png",
+      "url": "assets/5b514e2aec6f3729d5c6a7b452d45fe7c1765525343c2b887440ab239ca0b568/assets/buildings/b06_east_gate_broken.png",
+      "size": 106315,
+      "sha256": "5b514e2aec6f3729d5c6a7b452d45fe7c1765525343c2b887440ab239ca0b568",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b06_east_gate_lv2.png",
+      "url": "assets/a8b7b0ada4963e7defbd2d14fc61846832eec0ac16b9bcbbfe28c9ee726c3a82/assets/buildings/b06_east_gate_lv2.png",
+      "size": 131359,
+      "sha256": "a8b7b0ada4963e7defbd2d14fc61846832eec0ac16b9bcbbfe28c9ee726c3a82",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b06_east_gate_lv3.png",
+      "url": "assets/61783e388cde40efc41fae358d00bf5b8fd96d91ccf7879dec13eff4c9a39dba/assets/buildings/b06_east_gate_lv3.png",
+      "size": 194867,
+      "sha256": "61783e388cde40efc41fae358d00bf5b8fd96d91ccf7879dec13eff4c9a39dba",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b06_east_gate_open.png",
+      "url": "assets/fd4991dde449bbd0ea60bc7d683e4083f1596e11084053ffdc816e21667e1eaf/assets/buildings/b06_east_gate_open.png",
+      "size": 118366,
+      "sha256": "fd4991dde449bbd0ea60bc7d683e4083f1596e11084053ffdc816e21667e1eaf",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b06_east_gate_portcullis.png",
+      "url": "assets/6a0723a2c363dd05f980087c4983c668e58064d291a89e43feaf0774b3cf75cf/assets/buildings/b06_east_gate_portcullis.png",
+      "size": 3146,
+      "sha256": "6a0723a2c363dd05f980087c4983c668e58064d291a89e43feaf0774b3cf75cf",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b06b_outer_gate.png",
+      "url": "assets/02eef16b230561301e1d398a42548d5811cecc96adb89389cb6d274752fe4f63/assets/buildings/b06b_outer_gate.png",
+      "size": 114637,
+      "sha256": "02eef16b230561301e1d398a42548d5811cecc96adb89389cb6d274752fe4f63",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b06b_outer_gate_broken.png",
+      "url": "assets/d28a97d8d893c6194e66e751e70ea5735abd827e0a52a0c072de435ef6e1f70a/assets/buildings/b06b_outer_gate_broken.png",
+      "size": 143267,
+      "sha256": "d28a97d8d893c6194e66e751e70ea5735abd827e0a52a0c072de435ef6e1f70a",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b06b_outer_gate_lv2.png",
+      "url": "assets/230af737271665534b5902dad884af85d27ad7b6ca9cc3c64284e451a77d4fe8/assets/buildings/b06b_outer_gate_lv2.png",
+      "size": 152287,
+      "sha256": "230af737271665534b5902dad884af85d27ad7b6ca9cc3c64284e451a77d4fe8",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b06b_outer_gate_lv3.png",
+      "url": "assets/240bdba0f116b8b2e9654e7729918106bfdd73eefb5db7d3c1eaa0b41c46edc0/assets/buildings/b06b_outer_gate_lv3.png",
+      "size": 125749,
+      "sha256": "240bdba0f116b8b2e9654e7729918106bfdd73eefb5db7d3c1eaa0b41c46edc0",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b06b_outer_gate_open.png",
+      "url": "assets/42e3c0493a826cf9af35a4ff1117564326840bb613468473aba3f4e938d579e8/assets/buildings/b06b_outer_gate_open.png",
+      "size": 88749,
+      "sha256": "42e3c0493a826cf9af35a4ff1117564326840bb613468473aba3f4e938d579e8",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b07_tower_arrow.png",
+      "url": "assets/7ff3a4ee68c3db80896425442f204f67a1e661cd4e094054d2939b3931b7dbb0/assets/buildings/b07_tower_arrow.png",
+      "size": 49455,
+      "sha256": "7ff3a4ee68c3db80896425442f204f67a1e661cd4e094054d2939b3931b7dbb0",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b07_tower_arrow_lv2.png",
+      "url": "assets/81979851fbeddf0a511fd2e779f481b25afb757c6c18ad0cb1dae9d5694b1d07/assets/buildings/b07_tower_arrow_lv2.png",
+      "size": 45835,
+      "sha256": "81979851fbeddf0a511fd2e779f481b25afb757c6c18ad0cb1dae9d5694b1d07",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b07_tower_arrow_onwall.png",
+      "url": "assets/9d3a1b83c4efe41b74deebfb19125c5dcd063752eb1a8444f8979f4fde3ef0df/assets/buildings/b07_tower_arrow_onwall.png",
+      "size": 27516,
+      "sha256": "9d3a1b83c4efe41b74deebfb19125c5dcd063752eb1a8444f8979f4fde3ef0df",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b08_tower_cannon.png",
+      "url": "assets/c01a2253227438e109f7124ca44d4b2524b6e713566d94bc10b236d774b8eaa6/assets/buildings/b08_tower_cannon.png",
+      "size": 47653,
+      "sha256": "c01a2253227438e109f7124ca44d4b2524b6e713566d94bc10b236d774b8eaa6",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b08_tower_cannon_broken.png",
+      "url": "assets/e1940712babc5679cde484a958f09c075032290c66603e2a63c7e231212d2e3e/assets/buildings/b08_tower_cannon_broken.png",
+      "size": 20276,
+      "sha256": "e1940712babc5679cde484a958f09c075032290c66603e2a63c7e231212d2e3e",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b08_tower_cannon_lv2.png",
+      "url": "assets/79ae5e8f54c471339a9d8b6d298d282dfd7a52ecad711489790b8c07648152e3/assets/buildings/b08_tower_cannon_lv2.png",
+      "size": 46631,
+      "sha256": "79ae5e8f54c471339a9d8b6d298d282dfd7a52ecad711489790b8c07648152e3",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b08_tower_cannon_onwall.png",
+      "url": "assets/18dc4e737765b81db294d5a072050cf98df7ffa2922dd3541ef4d9e179ba4070/assets/buildings/b08_tower_cannon_onwall.png",
+      "size": 13892,
+      "sha256": "18dc4e737765b81db294d5a072050cf98df7ffa2922dd3541ef4d9e179ba4070",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b10_saltflat_lv0.png",
+      "url": "assets/f834828fa0c5b3807c2f4cec3d255eb8ae3566b06be239959197153211a4d103/assets/buildings/b10_saltflat_lv0.png",
+      "size": 49877,
+      "sha256": "f834828fa0c5b3807c2f4cec3d255eb8ae3566b06be239959197153211a4d103",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b10_saltflat_lv2.png",
+      "url": "assets/a6c6e66a56fb281eb093274b3a5dc8ad2c612ba7a3686134799229a12b091a4a/assets/buildings/b10_saltflat_lv2.png",
+      "size": 117858,
+      "sha256": "a6c6e66a56fb281eb093274b3a5dc8ad2c612ba7a3686134799229a12b091a4a",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b10_saltflat_lv3.png",
+      "url": "assets/3d830ebdd45290494451bcd31f18101384cda75d28fd9cec182a8b8d7b88326d/assets/buildings/b10_saltflat_lv3.png",
+      "size": 125359,
+      "sha256": "3d830ebdd45290494451bcd31f18101384cda75d28fd9cec182a8b8d7b88326d",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b12_house_lv1.png",
+      "url": "assets/36eb89a8605f1f754811cb3b9e5710574f990d51c471666cab16b7b8d9ce4099/assets/buildings/b12_house_lv1.png",
+      "size": 29360,
+      "sha256": "36eb89a8605f1f754811cb3b9e5710574f990d51c471666cab16b7b8d9ce4099",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b12_house_lv2.png",
+      "url": "assets/ca2fe1e8e489d67dbb23780803b30fb9ac91a40a8d1c3e3b4c0ea6097a2d29a6/assets/buildings/b12_house_lv2.png",
+      "size": 39692,
+      "sha256": "ca2fe1e8e489d67dbb23780803b30fb9ac91a40a8d1c3e3b4c0ea6097a2d29a6",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b12_house_lv3.png",
+      "url": "assets/dd1f149f6b9704f6ef44921c23811fd720d945093a1942b3f095d90d9f8e718e/assets/buildings/b12_house_lv3.png",
+      "size": 61055,
+      "sha256": "dd1f149f6b9704f6ef44921c23811fd720d945093a1942b3f095d90d9f8e718e",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b12_house_plot.png",
+      "url": "assets/b880d67b9b0735031fda79264c16e0e5b27f818f34b97b22159a82e91e1974f6/assets/buildings/b12_house_plot.png",
+      "size": 4731,
+      "sha256": "b880d67b9b0735031fda79264c16e0e5b27f818f34b97b22159a82e91e1974f6",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b13_pier.png",
+      "url": "assets/ec761dedf8eb0aa7ea2945d7e7c403ebc15c17058fd452ccf5480d44ec378908/assets/buildings/b13_pier.png",
+      "size": 45429,
+      "sha256": "ec761dedf8eb0aa7ea2945d7e7c403ebc15c17058fd452ccf5480d44ec378908",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b13_pier_broken.png",
+      "url": "assets/5469f59bce9a5be20db3043c26a395156072f81ddb4ab18d9db705bac7484a9e/assets/buildings/b13_pier_broken.png",
+      "size": 52305,
+      "sha256": "5469f59bce9a5be20db3043c26a395156072f81ddb4ab18d9db705bac7484a9e",
+      "startup": true
+    },
+    {
+      "path": "assets/buildings/b13_pier_damaged.png",
+      "url": "assets/ed9fb7b34fb97f7f6ad8f2e340fb7affec2bdc8a5138ff52f8cdf1bd948daff5/assets/buildings/b13_pier_damaged.png",
+      "size": 47786,
+      "sha256": "ed9fb7b34fb97f7f6ad8f2e340fb7affec2bdc8a5138ff52f8cdf1bd948daff5",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_boss_01.png",
+      "url": "assets/478bb3dfde529cfbe0846a19572959defe228f61e48734e0a2ebba43e0b75fcd/assets/sprites/enemies/enemy_boss_01.png",
+      "size": 24392,
+      "sha256": "478bb3dfde529cfbe0846a19572959defe228f61e48734e0a2ebba43e0b75fcd",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_boss_attack_01.png",
+      "url": "assets/7f2dc27d823e54533b8b89423611c3857008fa6ac78216f9dbe59e6718eb3f69/assets/sprites/enemies/enemy_boss_attack_01.png",
+      "size": 31836,
+      "sha256": "7f2dc27d823e54533b8b89423611c3857008fa6ac78216f9dbe59e6718eb3f69",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_boss_attack_02.png",
+      "url": "assets/b0783e7fd5266415300b2a0fb410ea2eae292ba2ecfb93997e25b6f271b505ea/assets/sprites/enemies/enemy_boss_attack_02.png",
+      "size": 29640,
+      "sha256": "b0783e7fd5266415300b2a0fb410ea2eae292ba2ecfb93997e25b6f271b505ea",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_boss_attack_r_01.png",
+      "url": "assets/6d40d61a4ab632f6a5f94863403e5bb1b0482a5d1c08fa292ba8b9d90e9fa77a/assets/sprites/enemies/enemy_boss_attack_r_01.png",
+      "size": 18772,
+      "sha256": "6d40d61a4ab632f6a5f94863403e5bb1b0482a5d1c08fa292ba8b9d90e9fa77a",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_boss_attack_r_02.png",
+      "url": "assets/1da4ddd01eebd763df2d3945d972502a0efdefc505d8c6b5badacdb412ef20d4/assets/sprites/enemies/enemy_boss_attack_r_02.png",
+      "size": 19400,
+      "sha256": "1da4ddd01eebd763df2d3945d972502a0efdefc505d8c6b5badacdb412ef20d4",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_boss_fall_01.png",
+      "url": "assets/ec6afe1ac4359376b89f2faa3302dee8b2d97772621a5deda374869070a551d3/assets/sprites/enemies/enemy_boss_fall_01.png",
+      "size": 23770,
+      "sha256": "ec6afe1ac4359376b89f2faa3302dee8b2d97772621a5deda374869070a551d3",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_boss_fall_r_01.png",
+      "url": "assets/a2b3d50c4be3378655d1e32eba49c658b3558d9b96fe2c2d60c3ca481ac0bb0d/assets/sprites/enemies/enemy_boss_fall_r_01.png",
+      "size": 21444,
+      "sha256": "a2b3d50c4be3378655d1e32eba49c658b3558d9b96fe2c2d60c3ca481ac0bb0d",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_boss_r_01.png",
+      "url": "assets/e824355dde808216c496285e42f4aa83f0e167788d1daec1455919fe7f4255e9/assets/sprites/enemies/enemy_boss_r_01.png",
+      "size": 22739,
+      "sha256": "e824355dde808216c496285e42f4aa83f0e167788d1daec1455919fe7f4255e9",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_boss_walk_01.png",
+      "url": "assets/0285cddfd6946948d769c0744667306f24266761a875793033790b8988d410bc/assets/sprites/enemies/enemy_boss_walk_01.png",
+      "size": 19797,
+      "sha256": "0285cddfd6946948d769c0744667306f24266761a875793033790b8988d410bc",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_boss_walk_02.png",
+      "url": "assets/188de5a3c7c4a1ca4139d61728d3efca8c0b08e9bd29e8a67adc540b7ec1226b/assets/sprites/enemies/enemy_boss_walk_02.png",
+      "size": 18606,
+      "sha256": "188de5a3c7c4a1ca4139d61728d3efca8c0b08e9bd29e8a67adc540b7ec1226b",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_boss_walk_03.png",
+      "url": "assets/f2c24628f3a408b49602c294430d4d860a6bec2fe1b96d3056706505cb31606f/assets/sprites/enemies/enemy_boss_walk_03.png",
+      "size": 19511,
+      "sha256": "f2c24628f3a408b49602c294430d4d860a6bec2fe1b96d3056706505cb31606f",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_boss_walk_04.png",
+      "url": "assets/e923b410c954204cfcf3b614af7416b67760c43e46a36ffaaf87b93ccd19cb98/assets/sprites/enemies/enemy_boss_walk_04.png",
+      "size": 18642,
+      "sha256": "e923b410c954204cfcf3b614af7416b67760c43e46a36ffaaf87b93ccd19cb98",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_boss_walk_05.png",
+      "url": "assets/dabf223628a5083cefd13dcbbff9e9098b3eb343bc9c8d4f395955e4484623e9/assets/sprites/enemies/enemy_boss_walk_05.png",
+      "size": 18193,
+      "sha256": "dabf223628a5083cefd13dcbbff9e9098b3eb343bc9c8d4f395955e4484623e9",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_boss_walk_06.png",
+      "url": "assets/56916b7295ac7d1aa44e7fa8bd244e94d89d277a5584affe52e53cb5e97844cb/assets/sprites/enemies/enemy_boss_walk_06.png",
+      "size": 18882,
+      "sha256": "56916b7295ac7d1aa44e7fa8bd244e94d89d277a5584affe52e53cb5e97844cb",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_boss_walk_r_01.png",
+      "url": "assets/28989b489134466137855cbefe0013ed29616adc89a32f4b0bd79cb795f0b629/assets/sprites/enemies/enemy_boss_walk_r_01.png",
+      "size": 19379,
+      "sha256": "28989b489134466137855cbefe0013ed29616adc89a32f4b0bd79cb795f0b629",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_boss_walk_r_02.png",
+      "url": "assets/7339afffc2be4480df8ffaa74bc00e63c43f0e3c955d3d8271bb71d6ebd5429b/assets/sprites/enemies/enemy_boss_walk_r_02.png",
+      "size": 17213,
+      "sha256": "7339afffc2be4480df8ffaa74bc00e63c43f0e3c955d3d8271bb71d6ebd5429b",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_boss_walk_r_03.png",
+      "url": "assets/af2b4026713e363098e70ee64a5b5cb48db4a0903242083d4dfac6f80c7a6864/assets/sprites/enemies/enemy_boss_walk_r_03.png",
+      "size": 19318,
+      "sha256": "af2b4026713e363098e70ee64a5b5cb48db4a0903242083d4dfac6f80c7a6864",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_boss_walk_r_04.png",
+      "url": "assets/fdcdb048077cc52b6f5d76892b2b6fed1b296e409e0a58a8ca1597b5e8c409a2/assets/sprites/enemies/enemy_boss_walk_r_04.png",
+      "size": 18220,
+      "sha256": "fdcdb048077cc52b6f5d76892b2b6fed1b296e409e0a58a8ca1597b5e8c409a2",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_samurai_01.png",
+      "url": "assets/e82e08fc46959aeb52aa53412e0401ba331548141a344031cb85def3078c09a3/assets/sprites/enemies/enemy_samurai_01.png",
+      "size": 10919,
+      "sha256": "e82e08fc46959aeb52aa53412e0401ba331548141a344031cb85def3078c09a3",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_samurai_attack_01.png",
+      "url": "assets/cf4bb8dece664a92b8f3fd191ccbb28eb196075b682d2cead018732774b80eae/assets/sprites/enemies/enemy_samurai_attack_01.png",
+      "size": 10257,
+      "sha256": "cf4bb8dece664a92b8f3fd191ccbb28eb196075b682d2cead018732774b80eae",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_samurai_attack_02.png",
+      "url": "assets/5927d32eb3062a3564d58bb6bf714a56b2b31961f45c4db054e16d560f990867/assets/sprites/enemies/enemy_samurai_attack_02.png",
+      "size": 13093,
+      "sha256": "5927d32eb3062a3564d58bb6bf714a56b2b31961f45c4db054e16d560f990867",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_samurai_attack_r_01.png",
+      "url": "assets/82acd8728766ac73d8b9a8def1b104cb5b8aaf288fc9e03e9a49fd3322187462/assets/sprites/enemies/enemy_samurai_attack_r_01.png",
+      "size": 8871,
+      "sha256": "82acd8728766ac73d8b9a8def1b104cb5b8aaf288fc9e03e9a49fd3322187462",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_samurai_attack_r_02.png",
+      "url": "assets/e53e668caa57967e0958d1c631f52f87f9dc20a0e33f2b2fc9bba88d761855f7/assets/sprites/enemies/enemy_samurai_attack_r_02.png",
+      "size": 11505,
+      "sha256": "e53e668caa57967e0958d1c631f52f87f9dc20a0e33f2b2fc9bba88d761855f7",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_samurai_fall_01.png",
+      "url": "assets/f7b4548a129d7e761562ca91e539927a318d6d6c96acd82264ee557be69eaa93/assets/sprites/enemies/enemy_samurai_fall_01.png",
+      "size": 3564,
+      "sha256": "f7b4548a129d7e761562ca91e539927a318d6d6c96acd82264ee557be69eaa93",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_samurai_fall_r_01.png",
+      "url": "assets/1b7ac20f70278d0d1d4e9c6e6a3fd7be92a3a44c7c60079ee0b1bca80b1a1d9c/assets/sprites/enemies/enemy_samurai_fall_r_01.png",
+      "size": 3190,
+      "sha256": "1b7ac20f70278d0d1d4e9c6e6a3fd7be92a3a44c7c60079ee0b1bca80b1a1d9c",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_samurai_r_01.png",
+      "url": "assets/50d0e73e9cb59aca10696a70e627c1222c02b43f436a834ad779f32c7b4f038d/assets/sprites/enemies/enemy_samurai_r_01.png",
+      "size": 9851,
+      "sha256": "50d0e73e9cb59aca10696a70e627c1222c02b43f436a834ad779f32c7b4f038d",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_samurai_walk_01.png",
+      "url": "assets/21e037f3ec3852d28f4fa953560cf2ba15a7cd2afefba4ff4ca3883d87daa02f/assets/sprites/enemies/enemy_samurai_walk_01.png",
+      "size": 10044,
+      "sha256": "21e037f3ec3852d28f4fa953560cf2ba15a7cd2afefba4ff4ca3883d87daa02f",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_samurai_walk_02.png",
+      "url": "assets/d421a07a488f577cd747103c03b9449e997849022d0c0c7993aee69eaa9de2e5/assets/sprites/enemies/enemy_samurai_walk_02.png",
+      "size": 9587,
+      "sha256": "d421a07a488f577cd747103c03b9449e997849022d0c0c7993aee69eaa9de2e5",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_samurai_walk_03.png",
+      "url": "assets/3276b61f1bcc93a3ce9d904bd5ad82b3cdba3a3147a397921135b61c42c15eef/assets/sprites/enemies/enemy_samurai_walk_03.png",
+      "size": 10182,
+      "sha256": "3276b61f1bcc93a3ce9d904bd5ad82b3cdba3a3147a397921135b61c42c15eef",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_samurai_walk_04.png",
+      "url": "assets/42dbd029a9540b7fc78b355ee957d17c49c3639c9df4f233f7f0bdb6e45ff4f7/assets/sprites/enemies/enemy_samurai_walk_04.png",
+      "size": 9832,
+      "sha256": "42dbd029a9540b7fc78b355ee957d17c49c3639c9df4f233f7f0bdb6e45ff4f7",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_samurai_walk_05.png",
+      "url": "assets/4e020d5c3bedb9c4c5d8f0969b18783c641f4fe8f2e09ac5eaa83249b5138ff7/assets/sprites/enemies/enemy_samurai_walk_05.png",
+      "size": 9587,
+      "sha256": "4e020d5c3bedb9c4c5d8f0969b18783c641f4fe8f2e09ac5eaa83249b5138ff7",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_samurai_walk_06.png",
+      "url": "assets/85f74833088ba84bd24ff91cb4e8a9778594eb26ff7a7b7321ba6cb8dc9fd728/assets/sprites/enemies/enemy_samurai_walk_06.png",
+      "size": 9628,
+      "sha256": "85f74833088ba84bd24ff91cb4e8a9778594eb26ff7a7b7321ba6cb8dc9fd728",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_samurai_walk_r_01.png",
+      "url": "assets/ccbb3cc5dcf1bd42aa03c1ddab3f95412afd4a7f734c3b1ca1a7771bc33670f7/assets/sprites/enemies/enemy_samurai_walk_r_01.png",
+      "size": 9603,
+      "sha256": "ccbb3cc5dcf1bd42aa03c1ddab3f95412afd4a7f734c3b1ca1a7771bc33670f7",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_samurai_walk_r_02.png",
+      "url": "assets/c7bc9def75ebd3a05b7318d63ef6646e7f7d40c1d5328e44b83363e203cdeea9/assets/sprites/enemies/enemy_samurai_walk_r_02.png",
+      "size": 7868,
+      "sha256": "c7bc9def75ebd3a05b7318d63ef6646e7f7d40c1d5328e44b83363e203cdeea9",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_samurai_walk_r_03.png",
+      "url": "assets/0a079ee5901a6bb9a04a3d7b81e90ae4378a284a5fa2d08f0ed7c42723b4214a/assets/sprites/enemies/enemy_samurai_walk_r_03.png",
+      "size": 8456,
+      "sha256": "0a079ee5901a6bb9a04a3d7b81e90ae4378a284a5fa2d08f0ed7c42723b4214a",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_samurai_walk_r_04.png",
+      "url": "assets/89e1de46c246837ff61d09acba87dc5a14b52a51c217f6aea4e0046797ecc35a/assets/sprites/enemies/enemy_samurai_walk_r_04.png",
+      "size": 8164,
+      "sha256": "89e1de46c246837ff61d09acba87dc5a14b52a51c217f6aea4e0046797ecc35a",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_scout_01.png",
+      "url": "assets/0d61acd7588aeee0c7528fe3ad6bb75f13a6ade741ef1621b910b15426cacb1f/assets/sprites/enemies/enemy_scout_01.png",
+      "size": 26293,
+      "sha256": "0d61acd7588aeee0c7528fe3ad6bb75f13a6ade741ef1621b910b15426cacb1f",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_scout_attack_01.png",
+      "url": "assets/dacd657ab2a87b06d05af172d43b2526ba8e15cbbe49e1892b94a68d62a07875/assets/sprites/enemies/enemy_scout_attack_01.png",
+      "size": 12286,
+      "sha256": "dacd657ab2a87b06d05af172d43b2526ba8e15cbbe49e1892b94a68d62a07875",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_scout_attack_02.png",
+      "url": "assets/91da6d7bd63be2911560a737731769801768433f52bd43d399e2b33356f6f731/assets/sprites/enemies/enemy_scout_attack_02.png",
+      "size": 12211,
+      "sha256": "91da6d7bd63be2911560a737731769801768433f52bd43d399e2b33356f6f731",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_scout_attack_r_01.png",
+      "url": "assets/934a99b22e9af572259f5baea9e6105071cf4490736b83a64223a5b33b0fb692/assets/sprites/enemies/enemy_scout_attack_r_01.png",
+      "size": 23500,
+      "sha256": "934a99b22e9af572259f5baea9e6105071cf4490736b83a64223a5b33b0fb692",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_scout_attack_r_02.png",
+      "url": "assets/8a20b13d1f69e9c56f22f0e6539a655f928053de0d90da7665578ab1e628cbc4/assets/sprites/enemies/enemy_scout_attack_r_02.png",
+      "size": 10660,
+      "sha256": "8a20b13d1f69e9c56f22f0e6539a655f928053de0d90da7665578ab1e628cbc4",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_scout_fall_01.png",
+      "url": "assets/b692684a94f2f7eb738e4938da9b958405fe583d8de37a435f24318a90527ac0/assets/sprites/enemies/enemy_scout_fall_01.png",
+      "size": 7235,
+      "sha256": "b692684a94f2f7eb738e4938da9b958405fe583d8de37a435f24318a90527ac0",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_scout_fall_r_01.png",
+      "url": "assets/95a9014cb67681aa89bae22990182acb0643a1fa98c708cf2bad1939dfeb27f7/assets/sprites/enemies/enemy_scout_fall_r_01.png",
+      "size": 6221,
+      "sha256": "95a9014cb67681aa89bae22990182acb0643a1fa98c708cf2bad1939dfeb27f7",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_scout_r_01.png",
+      "url": "assets/b15d382ffd1a2bccb783eae663f32aa1479232d5c350a72ef2475e4dd6900274/assets/sprites/enemies/enemy_scout_r_01.png",
+      "size": 24823,
+      "sha256": "b15d382ffd1a2bccb783eae663f32aa1479232d5c350a72ef2475e4dd6900274",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_scout_walk_01.png",
+      "url": "assets/80bfc3f7d5c4e25d4410417f7296f0d0b6f7c6b024c6914c9e4276ab816a3d21/assets/sprites/enemies/enemy_scout_walk_01.png",
+      "size": 19933,
+      "sha256": "80bfc3f7d5c4e25d4410417f7296f0d0b6f7c6b024c6914c9e4276ab816a3d21",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_scout_walk_02.png",
+      "url": "assets/4747d79935d0fe18b1ca0c0c91986250fd18f63c15f427ce80935001099d56dc/assets/sprites/enemies/enemy_scout_walk_02.png",
+      "size": 19826,
+      "sha256": "4747d79935d0fe18b1ca0c0c91986250fd18f63c15f427ce80935001099d56dc",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_scout_walk_03.png",
+      "url": "assets/a506548e55aa5bb859d740079ba1237a36c582135f7ffa251d21e2f7a9d037be/assets/sprites/enemies/enemy_scout_walk_03.png",
+      "size": 19485,
+      "sha256": "a506548e55aa5bb859d740079ba1237a36c582135f7ffa251d21e2f7a9d037be",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_scout_walk_04.png",
+      "url": "assets/1f3077ead345aa6fe91a9fadf9e8653f9db2770e7a452bd3b75841b24dc70e2c/assets/sprites/enemies/enemy_scout_walk_04.png",
+      "size": 20010,
+      "sha256": "1f3077ead345aa6fe91a9fadf9e8653f9db2770e7a452bd3b75841b24dc70e2c",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_scout_walk_05.png",
+      "url": "assets/e37209be73112ebfbd89631e4e61a83602a3facaa425a29a27828b54803cd7e5/assets/sprites/enemies/enemy_scout_walk_05.png",
+      "size": 19986,
+      "sha256": "e37209be73112ebfbd89631e4e61a83602a3facaa425a29a27828b54803cd7e5",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_scout_walk_06.png",
+      "url": "assets/8ca4702a23837b04196e6e668fef123b523def304230c18b203c397c0e095da0/assets/sprites/enemies/enemy_scout_walk_06.png",
+      "size": 17533,
+      "sha256": "8ca4702a23837b04196e6e668fef123b523def304230c18b203c397c0e095da0",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_scout_walk_r_01.png",
+      "url": "assets/38f8c842b221a80d400c2d54d1f7f6211e5cd851121f8f9b722ae58b64ef159d/assets/sprites/enemies/enemy_scout_walk_r_01.png",
+      "size": 17401,
+      "sha256": "38f8c842b221a80d400c2d54d1f7f6211e5cd851121f8f9b722ae58b64ef159d",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_scout_walk_r_02.png",
+      "url": "assets/d504628d450025aff8fe95f5b0b66275ba2a186e02e8d4cb230bf0159785b042/assets/sprites/enemies/enemy_scout_walk_r_02.png",
+      "size": 17768,
+      "sha256": "d504628d450025aff8fe95f5b0b66275ba2a186e02e8d4cb230bf0159785b042",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_scout_walk_r_03.png",
+      "url": "assets/093d6ed6071582fa3f0bc5646820898fc88944b19cba6034507ebb61d57bc19e/assets/sprites/enemies/enemy_scout_walk_r_03.png",
+      "size": 17144,
+      "sha256": "093d6ed6071582fa3f0bc5646820898fc88944b19cba6034507ebb61d57bc19e",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/enemies/enemy_scout_walk_r_04.png",
+      "url": "assets/3ca07664bc3efa68eefac062a57c5354ab4419e2c9363d7a75483db8fd2c739a/assets/sprites/enemies/enemy_scout_walk_r_04.png",
+      "size": 17916,
+      "sha256": "3ca07664bc3efa68eefac062a57c5354ab4419e2c9363d7a75483db8fd2c739a",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/player/player_attack_01.png",
+      "url": "assets/077ddc52fe5124bc7c598cfbc09c6036eefb8545a5c0ea92030ceb575f17685b/assets/sprites/player/player_attack_01.png",
+      "size": 15014,
+      "sha256": "077ddc52fe5124bc7c598cfbc09c6036eefb8545a5c0ea92030ceb575f17685b",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/player/player_attack_02.png",
+      "url": "assets/38e4086c2a745cd11bace897176f585827d49644fe671c5b6ead2548705bc040/assets/sprites/player/player_attack_02.png",
+      "size": 13944,
+      "sha256": "38e4086c2a745cd11bace897176f585827d49644fe671c5b6ead2548705bc040",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/player/player_attack_03.png",
+      "url": "assets/5ed48ab54b70e100c12c70bedef859be90f6c287affd05e99a58826860686b40/assets/sprites/player/player_attack_03.png",
+      "size": 14776,
+      "sha256": "5ed48ab54b70e100c12c70bedef859be90f6c287affd05e99a58826860686b40",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/player/player_hurt_01.png",
+      "url": "assets/94f22972ca3f6321827b15332d5ecdfc5b5a489a2495d3844fcadff0b4e07c9a/assets/sprites/player/player_hurt_01.png",
+      "size": 18751,
+      "sha256": "94f22972ca3f6321827b15332d5ecdfc5b5a489a2495d3844fcadff0b4e07c9a",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/player/player_idle_01.png",
+      "url": "assets/f81430bc811b30c820a8319d9b272037827439f29edf581add68983dd3e2a65b/assets/sprites/player/player_idle_01.png",
+      "size": 17233,
+      "sha256": "f81430bc811b30c820a8319d9b272037827439f29edf581add68983dd3e2a65b",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/player/player_qilin_01.png",
+      "url": "assets/b47c2b768e848ae5efd168ed35add1c76c95a4c61719bafbd2cfda7303202471/assets/sprites/player/player_qilin_01.png",
+      "size": 19146,
+      "sha256": "b47c2b768e848ae5efd168ed35add1c76c95a4c61719bafbd2cfda7303202471",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/player/player_qilin_02.png",
+      "url": "assets/6e18c665b2f3b14404ae1c53a524f2c3f390da29ebfaf19d64693d90b12b471d/assets/sprites/player/player_qilin_02.png",
+      "size": 20179,
+      "sha256": "6e18c665b2f3b14404ae1c53a524f2c3f390da29ebfaf19d64693d90b12b471d",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/player/player_qilin_03.png",
+      "url": "assets/9e3dfa8c25ef0146bbb37cd2395eec9b5b3bb878724dbeae6dc719827c5a9d34/assets/sprites/player/player_qilin_03.png",
+      "size": 22117,
+      "sha256": "9e3dfa8c25ef0146bbb37cd2395eec9b5b3bb878724dbeae6dc719827c5a9d34",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/player/player_walk_01.png",
+      "url": "assets/9a6ddef7c92a82816eb8711c1b104f6284c4c50af76f352f95e93389bc657b69/assets/sprites/player/player_walk_01.png",
+      "size": 19460,
+      "sha256": "9a6ddef7c92a82816eb8711c1b104f6284c4c50af76f352f95e93389bc657b69",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/player/player_walk_02.png",
+      "url": "assets/d3c34304f0446c38a1893bcac8cfb3ff9a0e9e724d5b9a9962175dd111b83895/assets/sprites/player/player_walk_02.png",
+      "size": 18771,
+      "sha256": "d3c34304f0446c38a1893bcac8cfb3ff9a0e9e724d5b9a9962175dd111b83895",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/player/player_walk_03.png",
+      "url": "assets/f58a5659d4fcf2b647e33abcf2d83954df8c0bc0a5bebc1d502538968c7f2faf/assets/sprites/player/player_walk_03.png",
+      "size": 20015,
+      "sha256": "f58a5659d4fcf2b647e33abcf2d83954df8c0bc0a5bebc1d502538968c7f2faf",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/player/player_walk_04.png",
+      "url": "assets/a3231881b321ff4270ed3e4c55755ae7b5a6a5185a950038d863f4fa55efb9c0/assets/sprites/player/player_walk_04.png",
+      "size": 19309,
+      "sha256": "a3231881b321ff4270ed3e4c55755ae7b5a6a5185a950038d863f4fa55efb9c0",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/player/player_walk_05.png",
+      "url": "assets/bccdd6f5268ec7484e8956e9c148a7fd75cdf268234d58324f159b91f34e5245/assets/sprites/player/player_walk_05.png",
+      "size": 21119,
+      "sha256": "bccdd6f5268ec7484e8956e9c148a7fd75cdf268234d58324f159b91f34e5245",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/player/player_walk_06.png",
+      "url": "assets/d525b4917eb586f8c57b6c4c413509a8e3b2056a5d98110f55be2aeb47f95aae/assets/sprites/player/player_walk_06.png",
+      "size": 21915,
+      "sha256": "d525b4917eb586f8c57b6c4c413509a8e3b2056a5d98110f55be2aeb47f95aae",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/decal_grass_01.png",
+      "url": "assets/15c34fbdc5ecf831dd0310344062a3b1afd8601f8f6687ffacf702dd045c1952/assets/sprites/props/decal_grass_01.png",
+      "size": 716,
+      "sha256": "15c34fbdc5ecf831dd0310344062a3b1afd8601f8f6687ffacf702dd045c1952",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/decal_grass_02.png",
+      "url": "assets/9e8179d358bab510e06c25c7413c9718d7cb97b0bdb930267f84febebd8fe16f/assets/sprites/props/decal_grass_02.png",
+      "size": 479,
+      "sha256": "9e8179d358bab510e06c25c7413c9718d7cb97b0bdb930267f84febebd8fe16f",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/decal_rock_01.png",
+      "url": "assets/299d0876aaa150cb81ed32d82453e332b384b50b4facffebf6282b92f92e3491/assets/sprites/props/decal_rock_01.png",
+      "size": 692,
+      "sha256": "299d0876aaa150cb81ed32d82453e332b384b50b4facffebf6282b92f92e3491",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/decal_rock_02.png",
+      "url": "assets/2cbe7d8454ad82d162cd823723485d37232af4f7a44345216206adb8287530dd/assets/sprites/props/decal_rock_02.png",
+      "size": 392,
+      "sha256": "2cbe7d8454ad82d162cd823723485d37232af4f7a44345216206adb8287530dd",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/decal_shell_01.png",
+      "url": "assets/fd8041a80c99d1ece51d01ac303f69bb9c841426d8de9f67b0b2c97e0900b9a3/assets/sprites/props/decal_shell_01.png",
+      "size": 308,
+      "sha256": "fd8041a80c99d1ece51d01ac303f69bb9c841426d8de9f67b0b2c97e0900b9a3",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/decal_wood_01.png",
+      "url": "assets/c89e43016fe790cf1457fde6e59d095bac8270a9aad420f27835656f2a191fb0/assets/sprites/props/decal_wood_01.png",
+      "size": 556,
+      "sha256": "c89e43016fe790cf1457fde6e59d095bac8270a9aad420f27835656f2a191fb0",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/fx_arrow_hit.png",
+      "url": "assets/2a7211a2521d72af032ed30aa976a322b2936d1f1dbf689ab91504006d8994b4/assets/sprites/props/fx_arrow_hit.png",
+      "size": 2309,
+      "sha256": "2a7211a2521d72af032ed30aa976a322b2936d1f1dbf689ab91504006d8994b4",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/fx_cannon_hit.png",
+      "url": "assets/a1d89170ace41092dd4e45c261de80f68802b45fbab52692a025461fa0b7f885/assets/sprites/props/fx_cannon_hit.png",
+      "size": 2679,
+      "sha256": "a1d89170ace41092dd4e45c261de80f68802b45fbab52692a025461fa0b7f885",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/fx_dust.png",
+      "url": "assets/f304bb0b5a8f720fa7b775e0a456b75eca96edfa332d3d43d3cb25285e8730d0/assets/sprites/props/fx_dust.png",
+      "size": 13693,
+      "sha256": "f304bb0b5a8f720fa7b775e0a456b75eca96edfa332d3d43d3cb25285e8730d0",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/fx_gun_smoke_01.png",
+      "url": "assets/38d9c54d8dc02db1b2e0008e64e165d45314ef822b811f73d19d750a1d343020/assets/sprites/props/fx_gun_smoke_01.png",
+      "size": 8290,
+      "sha256": "38d9c54d8dc02db1b2e0008e64e165d45314ef822b811f73d19d750a1d343020",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/fx_gun_smoke_02.png",
+      "url": "assets/2bf12c983f0fd92a84c63749ec5bd1fd7e8318577621fcb05ebf25f06d0749ef/assets/sprites/props/fx_gun_smoke_02.png",
+      "size": 10572,
+      "sha256": "2bf12c983f0fd92a84c63749ec5bd1fd7e8318577621fcb05ebf25f06d0749ef",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/fx_gun_smoke_03.png",
+      "url": "assets/8c6750e65cf6318eb88c9d60b2301853c0bb32e71248acc00bc7c14b9dc7d359/assets/sprites/props/fx_gun_smoke_03.png",
+      "size": 9271,
+      "sha256": "8c6750e65cf6318eb88c9d60b2301853c0bb32e71248acc00bc7c14b9dc7d359",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/fx_gun_smoke_04.png",
+      "url": "assets/238a6b4703c01b368cee0475d60bde504e74060bcdb2b64ff63b34f80bd5341a/assets/sprites/props/fx_gun_smoke_04.png",
+      "size": 3258,
+      "sha256": "238a6b4703c01b368cee0475d60bde504e74060bcdb2b64ff63b34f80bd5341a",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/fx_halo_loyalty.png",
+      "url": "assets/304f977cf48206916e860d0cf4e8465bcbfa6b70abaa4579105e76b2082cff6a/assets/sprites/props/fx_halo_loyalty.png",
+      "size": 115967,
+      "sha256": "304f977cf48206916e860d0cf4e8465bcbfa6b70abaa4579105e76b2082cff6a",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/fx_levelup.png",
+      "url": "assets/af5fbbad0f6decc1fe1a9e174dd6969f0df82b97e4fd6b1ae6ec1ee14ddf61e2/assets/sprites/props/fx_levelup.png",
+      "size": 12387,
+      "sha256": "af5fbbad0f6decc1fe1a9e174dd6969f0df82b97e4fd6b1ae6ec1ee14ddf61e2",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/fx_qi_wave.png",
+      "url": "assets/31c200a0e7f98c5ca030508521f3578a1a918b19be80dd98e7d6d03389332cde/assets/sprites/props/fx_qi_wave.png",
+      "size": 6957,
+      "sha256": "31c200a0e7f98c5ca030508521f3578a1a918b19be80dd98e7d6d03389332cde",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/fx_recruit.png",
+      "url": "assets/14704fe08adc060fb52938df4787a47f280be6831cd822086e4820fcbf9baeea/assets/sprites/props/fx_recruit.png",
+      "size": 12391,
+      "sha256": "14704fe08adc060fb52938df4787a47f280be6831cd822086e4820fcbf9baeea",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/fx_shockwave.png",
+      "url": "assets/cd376e2346c6b15d5335fbfe6861fa434e899a41c8cb5befcab851129833c003/assets/sprites/props/fx_shockwave.png",
+      "size": 24726,
+      "sha256": "cd376e2346c6b15d5335fbfe6861fa434e899a41c8cb5befcab851129833c003",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/fx_silver_pouch.png",
+      "url": "assets/e99708e544e8f22d0b984fddb054100cf4b5ee42b32a21a419fea91899a33757/assets/sprites/props/fx_silver_pouch.png",
+      "size": 1585,
+      "sha256": "e99708e544e8f22d0b984fddb054100cf4b5ee42b32a21a419fea91899a33757",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/fx_silver_rise.png",
+      "url": "assets/54ae3fb62b91078b5ab2de2227afcb8ecb4813ef78a83eda40ad2923a98222e3/assets/sprites/props/fx_silver_rise.png",
+      "size": 1133,
+      "sha256": "54ae3fb62b91078b5ab2de2227afcb8ecb4813ef78a83eda40ad2923a98222e3",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/fx_slash.png",
+      "url": "assets/d3ff4bec5550b7d913ea7317d4cbce84ad4fe65563ad8a1c5543c5655632ba03/assets/sprites/props/fx_slash.png",
+      "size": 1229,
+      "sha256": "d3ff4bec5550b7d913ea7317d4cbce84ad4fe65563ad8a1c5543c5655632ba03",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/fx_torch_glow.png",
+      "url": "assets/52bb888141702cd9cfa13b2a937d1dc60c824d0964e786a7b5596b3c3ccf3a1a/assets/sprites/props/fx_torch_glow.png",
+      "size": 11389,
+      "sha256": "52bb888141702cd9cfa13b2a937d1dc60c824d0964e786a7b5596b3c3ccf3a1a",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/gate_cannon_body.png",
+      "url": "assets/bb1650d68c832763f52e8997fbc5ee547365c0e9f92c6273041ee7c9944c2258/assets/sprites/props/gate_cannon_body.png",
+      "size": 8650,
+      "sha256": "bb1650d68c832763f52e8997fbc5ee547365c0e9f92c6273041ee7c9944c2258",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/gate_cannon_mount.png",
+      "url": "assets/cedd94ad16112718b2ebf79a3991303d2d8aca53bf532413e5b67ff8701d12a3/assets/sprites/props/gate_cannon_mount.png",
+      "size": 14097,
+      "sha256": "cedd94ad16112718b2ebf79a3991303d2d8aca53bf532413e5b67ff8701d12a3",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/proj_arrow.png",
+      "url": "assets/1c824a81c8d06b66e8d7ba9fc11b2ec4c306de5327d1133ec74abfb648134968/assets/sprites/props/proj_arrow.png",
+      "size": 579,
+      "sha256": "1c824a81c8d06b66e8d7ba9fc11b2ec4c306de5327d1133ec74abfb648134968",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/props/proj_cannonball.png",
+      "url": "assets/2004685d28307ad32b7e831e1724b3f20a16039a2f333d35502f8fa0ebf5d356/assets/sprites/props/proj_cannonball.png",
+      "size": 920,
+      "sha256": "2004685d28307ad32b7e831e1724b3f20a16039a2f333d35502f8fa0ebf5d356",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/tools/salvage_driftwood.png",
+      "url": "assets/4beef91d95a27a860a0ffb90764079bd74dcd3ca31fa950bd5c859e1fe359d9b/assets/sprites/tools/salvage_driftwood.png",
+      "size": 3357,
+      "sha256": "4beef91d95a27a860a0ffb90764079bd74dcd3ca31fa950bd5c859e1fe359d9b",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/tools/salvage_salt_bag.png",
+      "url": "assets/546bcaa9a20fd0010a45533c76bddcdcb3ec604b07bb6fea91d622e8d3ddbea8/assets/sprites/tools/salvage_salt_bag.png",
+      "size": 3428,
+      "sha256": "546bcaa9a20fd0010a45533c76bddcdcb3ec604b07bb6fea91d622e8d3ddbea8",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/tools/tool_bow.png",
+      "url": "assets/95dbd6a878ae7e9c6fbb1f808eed4f505c4ae7eb497e4d42c8670d17eae94b69/assets/sprites/tools/tool_bow.png",
+      "size": 1570,
+      "sha256": "95dbd6a878ae7e9c6fbb1f808eed4f505c4ae7eb497e4d42c8670d17eae94b69",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/tools/tool_hammer.png",
+      "url": "assets/ed6e4a7b974cd25a01ade4051e99102226e00d30a9d24deff63ed8106383e4be/assets/sprites/tools/tool_hammer.png",
+      "size": 3119,
+      "sha256": "ed6e4a7b974cd25a01ade4051e99102226e00d30a9d24deff63ed8106383e4be",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/tools/tool_hoe.png",
+      "url": "assets/a4f5eb8cb57e11e5915c2f5843e6d974eba880cd9889ac0707a5700230db293f/assets/sprites/tools/tool_hoe.png",
+      "size": 2376,
+      "sha256": "a4f5eb8cb57e11e5915c2f5843e6d974eba880cd9889ac0707a5700230db293f",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/tools/tool_manual.png",
+      "url": "assets/e4aabd72cfc07a176bca3c109de957ea4716cb6c7f78ab75ebc48cc1734979ad/assets/sprites/tools/tool_manual.png",
+      "size": 4195,
+      "sha256": "e4aabd72cfc07a176bca3c109de957ea4716cb6c7f78ab75ebc48cc1734979ad",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/tools/tool_shovel.png",
+      "url": "assets/46c3c6ed7806d8857b8bc9c00a863d3ef61b1c87566c77ef19d619125db44d17/assets/sprites/tools/tool_shovel.png",
+      "size": 2904,
+      "sha256": "46c3c6ed7806d8857b8bc9c00a863d3ef61b1c87566c77ef19d619125db44d17",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/tools/tool_spear.png",
+      "url": "assets/e9094a1522d718b1cbce4133677bc9ce0f2220e77c3c0bbcc7eecf80bcfe2814/assets/sprites/tools/tool_spear.png",
+      "size": 1336,
+      "sha256": "e9094a1522d718b1cbce4133677bc9ce0f2220e77c3c0bbcc7eecf80bcfe2814",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_archer_01.png",
+      "url": "assets/a678418c5a4103a82af061ccdc991ce10fced357e7629278e8a745d3fe41f84f/assets/sprites/villagers/villager_archer_01.png",
+      "size": 23529,
+      "sha256": "a678418c5a4103a82af061ccdc991ce10fced357e7629278e8a745d3fe41f84f",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_archer_attack_01.png",
+      "url": "assets/4c8fad181b1d8674fa1769269122cc817065838e54fcd96b2bee02eba0c333cd/assets/sprites/villagers/villager_archer_attack_01.png",
+      "size": 19591,
+      "sha256": "4c8fad181b1d8674fa1769269122cc817065838e54fcd96b2bee02eba0c333cd",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_archer_attack_02.png",
+      "url": "assets/94d3e45f909c0acab82d283837e1691dd45bcb850a9624dae70f0f9aa301a45c/assets/sprites/villagers/villager_archer_attack_02.png",
+      "size": 19060,
+      "sha256": "94d3e45f909c0acab82d283837e1691dd45bcb850a9624dae70f0f9aa301a45c",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_archer_walk_01.png",
+      "url": "assets/0ad7e7268d5a038d265c038af48a63705118e172a7dc28194555170001afc25d/assets/sprites/villagers/villager_archer_walk_01.png",
+      "size": 21435,
+      "sha256": "0ad7e7268d5a038d265c038af48a63705118e172a7dc28194555170001afc25d",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_archer_walk_02.png",
+      "url": "assets/54dc1ac280aa22728742d534f2d93018585d3642ea41fd1635190cc36f3933cf/assets/sprites/villagers/villager_archer_walk_02.png",
+      "size": 19953,
+      "sha256": "54dc1ac280aa22728742d534f2d93018585d3642ea41fd1635190cc36f3933cf",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_archer_walk_03.png",
+      "url": "assets/10e071b6cb823acaf7e8eb8e8b837da062ac7ee8f0d78bbd2712c97eae7df097/assets/sprites/villagers/villager_archer_walk_03.png",
+      "size": 19122,
+      "sha256": "10e071b6cb823acaf7e8eb8e8b837da062ac7ee8f0d78bbd2712c97eae7df097",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_archer_walk_04.png",
+      "url": "assets/86f5d8c224e649ee85b7a34f105b76abf027f80d07b2e0fb9ee113aa158107da/assets/sprites/villagers/villager_archer_walk_04.png",
+      "size": 22311,
+      "sha256": "86f5d8c224e649ee85b7a34f105b76abf027f80d07b2e0fb9ee113aa158107da",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_archer_walk_05.png",
+      "url": "assets/abab0f611c5130916c09ea02cfd5847dc5340d3c113d7ca836d85d800b5fdc28/assets/sprites/villagers/villager_archer_walk_05.png",
+      "size": 20873,
+      "sha256": "abab0f611c5130916c09ea02cfd5847dc5340d3c113d7ca836d85d800b5fdc28",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_archer_walk_06.png",
+      "url": "assets/cadbb3b7f055d4bc594d716ae5fd8e46b751ea1b6f8554018827781d4040513a/assets/sprites/villagers/villager_archer_walk_06.png",
+      "size": 21139,
+      "sha256": "cadbb3b7f055d4bc594d716ae5fd8e46b751ea1b6f8554018827781d4040513a",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_builder_01.png",
+      "url": "assets/d2ffa9995805ca49f3202d4d3ba59d4e15d1111a1ccfa9ef49bcf0f59b3a9fda/assets/sprites/villagers/villager_builder_01.png",
+      "size": 21051,
+      "sha256": "d2ffa9995805ca49f3202d4d3ba59d4e15d1111a1ccfa9ef49bcf0f59b3a9fda",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_builder_walk_01.png",
+      "url": "assets/dd2e65ca861ee7bd5e4bb437436d20dee2f15dbf7ec31ab5f9e992595c41e924/assets/sprites/villagers/villager_builder_walk_01.png",
+      "size": 22575,
+      "sha256": "dd2e65ca861ee7bd5e4bb437436d20dee2f15dbf7ec31ab5f9e992595c41e924",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_builder_walk_02.png",
+      "url": "assets/84c8f2b32d0c678f6950c1fc11107576ac080f757686a5007b6ed597926dae5c/assets/sprites/villagers/villager_builder_walk_02.png",
+      "size": 23548,
+      "sha256": "84c8f2b32d0c678f6950c1fc11107576ac080f757686a5007b6ed597926dae5c",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_builder_walk_03.png",
+      "url": "assets/528efce984885205de3ee67b91dcc5c8b8a426b5426b65e27271be46fb1935ea/assets/sprites/villagers/villager_builder_walk_03.png",
+      "size": 24192,
+      "sha256": "528efce984885205de3ee67b91dcc5c8b8a426b5426b65e27271be46fb1935ea",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_builder_walk_04.png",
+      "url": "assets/ca1f95dd5c9fd7eae10fc3555f106b9fd9ff9871c52fd3238e80ccb303ac9716/assets/sprites/villagers/villager_builder_walk_04.png",
+      "size": 22379,
+      "sha256": "ca1f95dd5c9fd7eae10fc3555f106b9fd9ff9871c52fd3238e80ccb303ac9716",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_builder_walk_05.png",
+      "url": "assets/1a2eeb0e56d814c1049589da944cf25b805a86d1b886050663b278688772b651/assets/sprites/villagers/villager_builder_walk_05.png",
+      "size": 20948,
+      "sha256": "1a2eeb0e56d814c1049589da944cf25b805a86d1b886050663b278688772b651",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_builder_walk_06.png",
+      "url": "assets/eb7534face3121d73bd55ac40e1ceee9ff1947cd38e8a3880a77a79e67016ca3/assets/sprites/villagers/villager_builder_walk_06.png",
+      "size": 24897,
+      "sha256": "eb7534face3121d73bd55ac40e1ceee9ff1947cd38e8a3880a77a79e67016ca3",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_builder_work_01.png",
+      "url": "assets/f8f42cfb992074228162f6eb8720d76c5e51a6e3a4043302f6900ad3a02b13da/assets/sprites/villagers/villager_builder_work_01.png",
+      "size": 25512,
+      "sha256": "f8f42cfb992074228162f6eb8720d76c5e51a6e3a4043302f6900ad3a02b13da",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_builder_work_02.png",
+      "url": "assets/38a241d1cbc92b0276f9bc20340daed80a714c6b7d75433ff458f8ef8ac8fe74/assets/sprites/villagers/villager_builder_work_02.png",
+      "size": 22616,
+      "sha256": "38a241d1cbc92b0276f9bc20340daed80a714c6b7d75433ff458f8ef8ac8fe74",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_farmer_01.png",
+      "url": "assets/c42105d686965202b897b36cac52909d21414672b966c664bcf5e490c14ccd1d/assets/sprites/villagers/villager_farmer_01.png",
+      "size": 22565,
+      "sha256": "c42105d686965202b897b36cac52909d21414672b966c664bcf5e490c14ccd1d",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_farmer_walk_01.png",
+      "url": "assets/e078a6659ee0e67a91aff9dc7c31b66919b35ecbbc8f81e434cdb29a895ee52e/assets/sprites/villagers/villager_farmer_walk_01.png",
+      "size": 22916,
+      "sha256": "e078a6659ee0e67a91aff9dc7c31b66919b35ecbbc8f81e434cdb29a895ee52e",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_farmer_walk_02.png",
+      "url": "assets/73313ea98cef0f20c9a58c704820d0ab7049fa84daa3e5722125e4efcff3905f/assets/sprites/villagers/villager_farmer_walk_02.png",
+      "size": 23711,
+      "sha256": "73313ea98cef0f20c9a58c704820d0ab7049fa84daa3e5722125e4efcff3905f",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_farmer_walk_03.png",
+      "url": "assets/5a67ec426f1c9a7cf3f09ec454d16a5c2b2146af6f665d840e84e9b3423eac0d/assets/sprites/villagers/villager_farmer_walk_03.png",
+      "size": 22904,
+      "sha256": "5a67ec426f1c9a7cf3f09ec454d16a5c2b2146af6f665d840e84e9b3423eac0d",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_farmer_walk_04.png",
+      "url": "assets/d0106f825bcd1ee8d4286b2109643a9e0b16aa2ce794b72d36c6e5c69726de17/assets/sprites/villagers/villager_farmer_walk_04.png",
+      "size": 23862,
+      "sha256": "d0106f825bcd1ee8d4286b2109643a9e0b16aa2ce794b72d36c6e5c69726de17",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_farmer_walk_05.png",
+      "url": "assets/54326ac5c2782dc1ee148d046d20167309ebffc480c30cada80777809d88a5c8/assets/sprites/villagers/villager_farmer_walk_05.png",
+      "size": 22136,
+      "sha256": "54326ac5c2782dc1ee148d046d20167309ebffc480c30cada80777809d88a5c8",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_farmer_walk_06.png",
+      "url": "assets/dfb1e562ff0c06a4305c5747a738c24296e542f4f882a03147bd50ad42cef1b2/assets/sprites/villagers/villager_farmer_walk_06.png",
+      "size": 25096,
+      "sha256": "dfb1e562ff0c06a4305c5747a738c24296e542f4f882a03147bd50ad42cef1b2",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_farmer_work_01.png",
+      "url": "assets/3b6b267935049a64a39dfba208fad1ed177c9ad153d68bfa9a0dfc4298c5103b/assets/sprites/villagers/villager_farmer_work_01.png",
+      "size": 23251,
+      "sha256": "3b6b267935049a64a39dfba208fad1ed177c9ad153d68bfa9a0dfc4298c5103b",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_farmer_work_02.png",
+      "url": "assets/64e788345c92ff17492ce1d1415af049febfad4e1e8f971900107636ed99f658/assets/sprites/villagers/villager_farmer_work_02.png",
+      "size": 20976,
+      "sha256": "64e788345c92ff17492ce1d1415af049febfad4e1e8f971900107636ed99f658",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_idle_01.png",
+      "url": "assets/fa34f7fed15b9ea961abf2ae70a80a78a2d1e3e324aee598a435e9a18bed1b12/assets/sprites/villagers/villager_idle_01.png",
+      "size": 18175,
+      "sha256": "fa34f7fed15b9ea961abf2ae70a80a78a2d1e3e324aee598a435e9a18bed1b12",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_idle_walk_01.png",
+      "url": "assets/c141009e493be132a509521447ae11afe56cedcce68f992de02b0f455e888494/assets/sprites/villagers/villager_idle_walk_01.png",
+      "size": 21164,
+      "sha256": "c141009e493be132a509521447ae11afe56cedcce68f992de02b0f455e888494",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_idle_walk_02.png",
+      "url": "assets/544dd2c2078901f7953e249cb0b24acce58911275ab6e90d749f254582f30484/assets/sprites/villagers/villager_idle_walk_02.png",
+      "size": 21917,
+      "sha256": "544dd2c2078901f7953e249cb0b24acce58911275ab6e90d749f254582f30484",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_idle_walk_03.png",
+      "url": "assets/3f7d29a88453ee94d2b6765c90faa179872fe28f9aa80737f92d547f856dac68/assets/sprites/villagers/villager_idle_walk_03.png",
+      "size": 22375,
+      "sha256": "3f7d29a88453ee94d2b6765c90faa179872fe28f9aa80737f92d547f856dac68",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_idle_walk_04.png",
+      "url": "assets/14ed8aca91b451f956c566851736424794ee658d5922b072145c9103d00deb65/assets/sprites/villagers/villager_idle_walk_04.png",
+      "size": 18946,
+      "sha256": "14ed8aca91b451f956c566851736424794ee658d5922b072145c9103d00deb65",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_idle_walk_05.png",
+      "url": "assets/483df6c504c0a7a708eb121c86954804230e1c447f38cf92b884370322d5e84b/assets/sprites/villagers/villager_idle_walk_05.png",
+      "size": 18195,
+      "sha256": "483df6c504c0a7a708eb121c86954804230e1c447f38cf92b884370322d5e84b",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_idle_walk_06.png",
+      "url": "assets/6d9a40e67366b2a345efe637c6b161b9c83a98a114e14d7e2bb0b13627328460/assets/sprites/villagers/villager_idle_walk_06.png",
+      "size": 22282,
+      "sha256": "6d9a40e67366b2a345efe637c6b161b9c83a98a114e14d7e2bb0b13627328460",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_idle_work_01.png",
+      "url": "assets/72b5ceb7a0eb2f5c1ae1ae6dbfb07dd0663b037471a68c1b88a067d7a16aa4bf/assets/sprites/villagers/villager_idle_work_01.png",
+      "size": 23763,
+      "sha256": "72b5ceb7a0eb2f5c1ae1ae6dbfb07dd0663b037471a68c1b88a067d7a16aa4bf",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_idle_work_02.png",
+      "url": "assets/1bedefa66bf33fd40c07e9ab6cf66134f59b68c58d7ae53bc063494738ae2e32/assets/sprites/villagers/villager_idle_work_02.png",
+      "size": 20557,
+      "sha256": "1bedefa66bf33fd40c07e9ab6cf66134f59b68c58d7ae53bc063494738ae2e32",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_kung_fu_01.png",
+      "url": "assets/5e1930a9206f4437ed33c75c2cb40dcafea4bc5f03763ca2695e5930d193a84f/assets/sprites/villagers/villager_kung_fu_01.png",
+      "size": 17880,
+      "sha256": "5e1930a9206f4437ed33c75c2cb40dcafea4bc5f03763ca2695e5930d193a84f",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_kung_fu_attack_01.png",
+      "url": "assets/c297379f00119bd004c845f2916328124f156640b12d376da2c2b927b71b8081/assets/sprites/villagers/villager_kung_fu_attack_01.png",
+      "size": 19109,
+      "sha256": "c297379f00119bd004c845f2916328124f156640b12d376da2c2b927b71b8081",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_kung_fu_attack_02.png",
+      "url": "assets/bcbccae1c37fb1010b2bfe8402041acbdcf2b431d59481fc09c57c7ddcb334b1/assets/sprites/villagers/villager_kung_fu_attack_02.png",
+      "size": 14702,
+      "sha256": "bcbccae1c37fb1010b2bfe8402041acbdcf2b431d59481fc09c57c7ddcb334b1",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_kung_fu_walk_01.png",
+      "url": "assets/aba18d3fec356ff55cf9704437044799bc107d3b681a1f4c3fbeb6827e2b335d/assets/sprites/villagers/villager_kung_fu_walk_01.png",
+      "size": 24932,
+      "sha256": "aba18d3fec356ff55cf9704437044799bc107d3b681a1f4c3fbeb6827e2b335d",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_kung_fu_walk_02.png",
+      "url": "assets/8c9b7268890b656a0ab71fbd779f6002b4e9b22760458dfa78640eaa986eb283/assets/sprites/villagers/villager_kung_fu_walk_02.png",
+      "size": 24831,
+      "sha256": "8c9b7268890b656a0ab71fbd779f6002b4e9b22760458dfa78640eaa986eb283",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_kung_fu_walk_03.png",
+      "url": "assets/ac3c7bda98d6d5f307c9a5e86c4805ab5179770807363055de043e7efc11fedb/assets/sprites/villagers/villager_kung_fu_walk_03.png",
+      "size": 21702,
+      "sha256": "ac3c7bda98d6d5f307c9a5e86c4805ab5179770807363055de043e7efc11fedb",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_kung_fu_walk_04.png",
+      "url": "assets/a1cda4e5c1d90fcf4dbd48fbeff75522dea444efdfcb2614dfaf30f1cfab2abb/assets/sprites/villagers/villager_kung_fu_walk_04.png",
+      "size": 15216,
+      "sha256": "a1cda4e5c1d90fcf4dbd48fbeff75522dea444efdfcb2614dfaf30f1cfab2abb",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_kung_fu_walk_05.png",
+      "url": "assets/d3dc0bc20885336746aaeab9702da6c8f2e6b9a0d8e38a79343b3f9a02a55d2f/assets/sprites/villagers/villager_kung_fu_walk_05.png",
+      "size": 26153,
+      "sha256": "d3dc0bc20885336746aaeab9702da6c8f2e6b9a0d8e38a79343b3f9a02a55d2f",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_kung_fu_walk_06.png",
+      "url": "assets/433d1ccaf142ef47fb95a87c0505f87db0e0fb67ebd7ef1ba208fd1f6d261d86/assets/sprites/villagers/villager_kung_fu_walk_06.png",
+      "size": 25385,
+      "sha256": "433d1ccaf142ef47fb95a87c0505f87db0e0fb67ebd7ef1ba208fd1f6d261d86",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_militia_01.png",
+      "url": "assets/b67f1a98457593fb6247ee1824d6bf9333a7143ba9bec19fecc9def9d7ac435c/assets/sprites/villagers/villager_militia_01.png",
+      "size": 20512,
+      "sha256": "b67f1a98457593fb6247ee1824d6bf9333a7143ba9bec19fecc9def9d7ac435c",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_militia_attack_01.png",
+      "url": "assets/23c345885ba665bbf1d04bcd17f85e1da7d3d49a56ee9188be32ed849debde50/assets/sprites/villagers/villager_militia_attack_01.png",
+      "size": 12799,
+      "sha256": "23c345885ba665bbf1d04bcd17f85e1da7d3d49a56ee9188be32ed849debde50",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_militia_attack_02.png",
+      "url": "assets/0dfaa996a33f370353f10a2f85210a81e2412fdac6598fd69e78d5908a41a9a0/assets/sprites/villagers/villager_militia_attack_02.png",
+      "size": 13234,
+      "sha256": "0dfaa996a33f370353f10a2f85210a81e2412fdac6598fd69e78d5908a41a9a0",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_militia_walk_01.png",
+      "url": "assets/83316144d92362bd1b82013acdceaccff055505f0d25946cbe8d8d7346f2009c/assets/sprites/villagers/villager_militia_walk_01.png",
+      "size": 22508,
+      "sha256": "83316144d92362bd1b82013acdceaccff055505f0d25946cbe8d8d7346f2009c",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_militia_walk_02.png",
+      "url": "assets/73683a8728a85b8597fbd3b33914a7cee5c65ca5450ba5e680ea1e2a2381643f/assets/sprites/villagers/villager_militia_walk_02.png",
+      "size": 22042,
+      "sha256": "73683a8728a85b8597fbd3b33914a7cee5c65ca5450ba5e680ea1e2a2381643f",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_militia_walk_03.png",
+      "url": "assets/71526c581607b65be3eecc4725a81a4c9de58c52566af5c3dfd1705a444f28d7/assets/sprites/villagers/villager_militia_walk_03.png",
+      "size": 20540,
+      "sha256": "71526c581607b65be3eecc4725a81a4c9de58c52566af5c3dfd1705a444f28d7",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_militia_walk_04.png",
+      "url": "assets/4fd1a6a75a53b6edb93c309228b0882d83b9d812ec7645ce41a7562ffaeec787/assets/sprites/villagers/villager_militia_walk_04.png",
+      "size": 23051,
+      "sha256": "4fd1a6a75a53b6edb93c309228b0882d83b9d812ec7645ce41a7562ffaeec787",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_militia_walk_05.png",
+      "url": "assets/6c46384b43d1f06d26287af3d58003ab94f051d3126a5c34a0cf153a30278100/assets/sprites/villagers/villager_militia_walk_05.png",
+      "size": 23206,
+      "sha256": "6c46384b43d1f06d26287af3d58003ab94f051d3126a5c34a0cf153a30278100",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_militia_walk_06.png",
+      "url": "assets/e77bec17277635d0f29bfdb3d808b6943483896988b4d480cf873f25bb5461d1/assets/sprites/villagers/villager_militia_walk_06.png",
+      "size": 21893,
+      "sha256": "e77bec17277635d0f29bfdb3d808b6943483896988b4d480cf873f25bb5461d1",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_salt_worker_01.png",
+      "url": "assets/8123f68494c9b934e61ae23fa889a292883e230f67ed659dea053d1deb8d37e8/assets/sprites/villagers/villager_salt_worker_01.png",
+      "size": 24593,
+      "sha256": "8123f68494c9b934e61ae23fa889a292883e230f67ed659dea053d1deb8d37e8",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_salt_worker_walk_01.png",
+      "url": "assets/489c6ab7bbd75653e6a8a0d814c89b6dc17a946744d70e67a7ef3b1450754ba3/assets/sprites/villagers/villager_salt_worker_walk_01.png",
+      "size": 25149,
+      "sha256": "489c6ab7bbd75653e6a8a0d814c89b6dc17a946744d70e67a7ef3b1450754ba3",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_salt_worker_walk_02.png",
+      "url": "assets/7f79b9c1e2c9a97de14b6652528687a5c7e4ed17fe90caeb09e14ff495aac54f/assets/sprites/villagers/villager_salt_worker_walk_02.png",
+      "size": 24448,
+      "sha256": "7f79b9c1e2c9a97de14b6652528687a5c7e4ed17fe90caeb09e14ff495aac54f",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_salt_worker_walk_03.png",
+      "url": "assets/380689a1523d30305aa67fed3a13dcee4d0e08c51b6f5038a6101e17ec33e684/assets/sprites/villagers/villager_salt_worker_walk_03.png",
+      "size": 26942,
+      "sha256": "380689a1523d30305aa67fed3a13dcee4d0e08c51b6f5038a6101e17ec33e684",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_salt_worker_walk_04.png",
+      "url": "assets/9b1f935d8faf471b8063c2d72b4d88dfe42191a4ab2e68e8e16bee14188e611d/assets/sprites/villagers/villager_salt_worker_walk_04.png",
+      "size": 25633,
+      "sha256": "9b1f935d8faf471b8063c2d72b4d88dfe42191a4ab2e68e8e16bee14188e611d",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_salt_worker_walk_05.png",
+      "url": "assets/14e533cd092fc113a2eb5c266286b4379b6db1f188788e7579dec70c32fc5e12/assets/sprites/villagers/villager_salt_worker_walk_05.png",
+      "size": 26017,
+      "sha256": "14e533cd092fc113a2eb5c266286b4379b6db1f188788e7579dec70c32fc5e12",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_salt_worker_walk_06.png",
+      "url": "assets/52aa16312c74c147f274bbe7d14b6f2384bc856d5740ecc4445b26453d54b96b/assets/sprites/villagers/villager_salt_worker_walk_06.png",
+      "size": 27101,
+      "sha256": "52aa16312c74c147f274bbe7d14b6f2384bc856d5740ecc4445b26453d54b96b",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_salt_worker_work_01.png",
+      "url": "assets/d7d2e4dd8dc65b855ac07a51552679ece1531c5ee24119393ee8b5642cd0a748/assets/sprites/villagers/villager_salt_worker_work_01.png",
+      "size": 22652,
+      "sha256": "d7d2e4dd8dc65b855ac07a51552679ece1531c5ee24119393ee8b5642cd0a748",
+      "startup": true
+    },
+    {
+      "path": "assets/sprites/villagers/villager_salt_worker_work_02.png",
+      "url": "assets/62a2c45a4689287d49788f767e0eb30f0177e15ce59127ec4cf445a5d1ff0e20/assets/sprites/villagers/villager_salt_worker_work_02.png",
+      "size": 25511,
+      "sha256": "62a2c45a4689287d49788f767e0eb30f0177e15ce59127ec4cf445a5d1ff0e20",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/e01_top_bar.png",
+      "url": "assets/4c774c28569e1a9a19f0e6f57fafd32501eaeb0ee647d4a04b7ba93b23c3b89e/assets/ui/e01_top_bar.png",
+      "size": 1085,
+      "sha256": "4c774c28569e1a9a19f0e6f57fafd32501eaeb0ee647d4a04b7ba93b23c3b89e",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/e02_bottom_bar.png",
+      "url": "assets/bb4d8354599775e7b35682df301818467022314b1e43d3d15cfcb37580fa9392/assets/ui/e02_bottom_bar.png",
+      "size": 6356,
+      "sha256": "bb4d8354599775e7b35682df301818467022314b1e43d3d15cfcb37580fa9392",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/e03_modal_dialog.png",
+      "url": "assets/18b0d9f62c9361b105eed45c4a9a5df1b2729f055c1effc14dfe289bad1dc6a4/assets/ui/e03_modal_dialog.png",
+      "size": 12647,
+      "sha256": "18b0d9f62c9361b105eed45c4a9a5df1b2729f055c1effc14dfe289bad1dc6a4",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/e04_btn_disabled.png",
+      "url": "assets/a70d450d868bfa5cc516ecbbb92b34ce5b372145b06c8a3ee148496bf00191e4/assets/ui/e04_btn_disabled.png",
+      "size": 901,
+      "sha256": "a70d450d868bfa5cc516ecbbb92b34ce5b372145b06c8a3ee148496bf00191e4",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/e04_btn_hover.png",
+      "url": "assets/765e906fef96941a637665aee678ca24348ff80b20f797382fae2297b36bbfc0/assets/ui/e04_btn_hover.png",
+      "size": 1452,
+      "sha256": "765e906fef96941a637665aee678ca24348ff80b20f797382fae2297b36bbfc0",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/e04_btn_normal.png",
+      "url": "assets/52ca54039821950db0eb23341346d9a53f7fa7e91736c208d3a4c8ee5303bc49/assets/ui/e04_btn_normal.png",
+      "size": 1065,
+      "sha256": "52ca54039821950db0eb23341346d9a53f7fa7e91736c208d3a4c8ee5303bc49",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/e04_btn_pressed.png",
+      "url": "assets/6c0ad766bea6375489171ffbdf41c8b9e8bd6d4f225241a12842d64dec6ef5fb/assets/ui/e04_btn_pressed.png",
+      "size": 1095,
+      "sha256": "6c0ad766bea6375489171ffbdf41c8b9e8bd6d4f225241a12842d64dec6ef5fb",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/e07_bar_health.png",
+      "url": "assets/8d95589b92c37f2b83c21e61548418b51c670c45a843ba4cef196dd687dafef9/assets/ui/e07_bar_health.png",
+      "size": 497,
+      "sha256": "8d95589b92c37f2b83c21e61548418b51c670c45a843ba4cef196dd687dafef9",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/e08_bar_stamina.png",
+      "url": "assets/a02ef7ffa7ed93a3cf1a95da664226a65b65f5efb5b9a3c0f7e8270986d1aa1a/assets/ui/e08_bar_stamina.png",
+      "size": 218,
+      "sha256": "a02ef7ffa7ed93a3cf1a95da664226a65b65f5efb5b9a3c0f7e8270986d1aa1a",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/e09_prompt_bubble.png",
+      "url": "assets/de3a1a36125d4b670b10ec56a4b9d1498edfa0190208bb904298a63ce89053d5/assets/ui/e09_prompt_bubble.png",
+      "size": 6948,
+      "sha256": "de3a1a36125d4b670b10ec56a4b9d1498edfa0190208bb904298a63ce89053d5",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/e10_bar_empty.png",
+      "url": "assets/d9fc6fa7ab5066e40bf752b49f096003a481f6e1b01fb660ca6a3647b1746614/assets/ui/e10_bar_empty.png",
+      "size": 182,
+      "sha256": "d9fc6fa7ab5066e40bf752b49f096003a481f6e1b01fb660ca6a3647b1746614",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/e11_boss_bar.png",
+      "url": "assets/7db7a8c071b3608d7479249f86c4c57931a18c409f24184e063beddd0f140828/assets/ui/e11_boss_bar.png",
+      "size": 337,
+      "sha256": "7db7a8c071b3608d7479249f86c4c57931a18c409f24184e063beddd0f140828",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/e12_cursor.png",
+      "url": "assets/51a2ed4d37616e674fef0944973af3fff470dafda4afdcaae04c56266e5dfd5b/assets/ui/e12_cursor.png",
+      "size": 1367,
+      "sha256": "51a2ed4d37616e674fef0944973af3fff470dafda4afdcaae04c56266e5dfd5b",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/icons/icon_day.png",
+      "url": "assets/7b8edb9fa26b987d3cbc8ff913b1d65dc703834653f3220ad8838311e2366e45/assets/ui/icons/icon_day.png",
+      "size": 2958,
+      "sha256": "7b8edb9fa26b987d3cbc8ff913b1d65dc703834653f3220ad8838311e2366e45",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/icons/icon_east_gate.png",
+      "url": "assets/045f36ccf60c74bbadc3c10fca1ec077c501b5c136a7778b42751f6d6c941585/assets/ui/icons/icon_east_gate.png",
+      "size": 3259,
+      "sha256": "045f36ccf60c74bbadc3c10fca1ec077c501b5c136a7778b42751f6d6c941585",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/icons/icon_grain.png",
+      "url": "assets/86b44565c3a901bba4bf01789fc3c9e593fddd0f60ff85c770b172fa83e61010/assets/ui/icons/icon_grain.png",
+      "size": 4006,
+      "sha256": "86b44565c3a901bba4bf01789fc3c9e593fddd0f60ff85c770b172fa83e61010",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/icons/icon_night.png",
+      "url": "assets/815e7ef7ece70da409df38db80e57dbece197d96eeeab0f8a13f3b383f329197/assets/ui/icons/icon_night.png",
+      "size": 3409,
+      "sha256": "815e7ef7ece70da409df38db80e57dbece197d96eeeab0f8a13f3b383f329197",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/icons/icon_op_attack.png",
+      "url": "assets/3b914a06cf9db11282988bf94d31ff4246cdee226ab57d70dd1470e8d9050087/assets/ui/icons/icon_op_attack.png",
+      "size": 3523,
+      "sha256": "3b914a06cf9db11282988bf94d31ff4246cdee226ab57d70dd1470e8d9050087",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/icons/icon_op_build.png",
+      "url": "assets/0aca9558098fceeb2ec3eb60d2c1a249febd028e75f13c9a3004495c8769c0ea/assets/ui/icons/icon_op_build.png",
+      "size": 3888,
+      "sha256": "0aca9558098fceeb2ec3eb60d2c1a249febd028e75f13c9a3004495c8769c0ea",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/icons/icon_op_move.png",
+      "url": "assets/90b991782c839215900e97ca07a44bf4d784b853f26a43797e62a0ba6fa7cc00/assets/ui/icons/icon_op_move.png",
+      "size": 2615,
+      "sha256": "90b991782c839215900e97ca07a44bf4d784b853f26a43797e62a0ba6fa7cc00",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/icons/icon_op_rest.png",
+      "url": "assets/288066d59ccfba8e186388cbb5f54a634e066ba6fd05b576e6640a88236bf3bb/assets/ui/icons/icon_op_rest.png",
+      "size": 3178,
+      "sha256": "288066d59ccfba8e186388cbb5f54a634e066ba6fd05b576e6640a88236bf3bb",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/icons/icon_population.png",
+      "url": "assets/cbcd8ffbb90389c0bf5fc38501f3ae1e40b1a91169cee2d251700d267520cf9a/assets/ui/icons/icon_population.png",
+      "size": 3521,
+      "sha256": "cbcd8ffbb90389c0bf5fc38501f3ae1e40b1a91169cee2d251700d267520cf9a",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/icons/icon_role_archer.png",
+      "url": "assets/338875635c24c30464bb0cce277bef41e01a3e02f2cdba2b88db3fac2e4ce736/assets/ui/icons/icon_role_archer.png",
+      "size": 2663,
+      "sha256": "338875635c24c30464bb0cce277bef41e01a3e02f2cdba2b88db3fac2e4ce736",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/icons/icon_role_builder.png",
+      "url": "assets/f26696faa6eaa38abeb2957ee116cb55ed6b593a5baa74b169a31cd94d36a250/assets/ui/icons/icon_role_builder.png",
+      "size": 3791,
+      "sha256": "f26696faa6eaa38abeb2957ee116cb55ed6b593a5baa74b169a31cd94d36a250",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/icons/icon_role_farmer.png",
+      "url": "assets/4a7e482b0a1dfda8e3686534fe682d951e3e433d3e1065d30ae3411dd9aee140/assets/ui/icons/icon_role_farmer.png",
+      "size": 2855,
+      "sha256": "4a7e482b0a1dfda8e3686534fe682d951e3e433d3e1065d30ae3411dd9aee140",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/icons/icon_role_kungfu.png",
+      "url": "assets/ff4d1052a7802737a34242db572b40868c773b7b521517846c8c6b1e412238a1/assets/ui/icons/icon_role_kungfu.png",
+      "size": 3228,
+      "sha256": "ff4d1052a7802737a34242db572b40868c773b7b521517846c8c6b1e412238a1",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/icons/icon_role_militia.png",
+      "url": "assets/0adf5c4d9d4f8d93e95932d596616f0b2ae6ebc375acb599e11879f92bd89b3a/assets/ui/icons/icon_role_militia.png",
+      "size": 2563,
+      "sha256": "0adf5c4d9d4f8d93e95932d596616f0b2ae6ebc375acb599e11879f92bd89b3a",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/icons/icon_role_salt.png",
+      "url": "assets/a8afbae4e6020ade9629a3fca1a93f02e811eb314786060701a55603d01c097a/assets/ui/icons/icon_role_salt.png",
+      "size": 3558,
+      "sha256": "a8afbae4e6020ade9629a3fca1a93f02e811eb314786060701a55603d01c097a",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/icons/icon_role_villager.png",
+      "url": "assets/caab318feef8f92b7b691d21408f922cf9ef9aa89fd3ad8fb74cb547c85ac945/assets/ui/icons/icon_role_villager.png",
+      "size": 3391,
+      "sha256": "caab318feef8f92b7b691d21408f922cf9ef9aa89fd3ad8fb74cb547c85ac945",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/icons/icon_shrine.png",
+      "url": "assets/881a6fcf70bd5650b6b080519076b666df78ecb79cb3e807978b225e4526ed27/assets/ui/icons/icon_shrine.png",
+      "size": 3933,
+      "sha256": "881a6fcf70bd5650b6b080519076b666df78ecb79cb3e807978b225e4526ed27",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/icons/icon_silver.png",
+      "url": "assets/1073c2d40da6378431b57b7e72a766455c616e178bd718f72046299f2c34e651/assets/ui/icons/icon_silver.png",
+      "size": 3372,
+      "sha256": "1073c2d40da6378431b57b7e72a766455c616e178bd718f72046299f2c34e651",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/icons/icon_tool_hammer.png",
+      "url": "assets/572fc381a278365b8ce4b4b97ee1bcdd9f5f12a4aa5687332d1f629a3b7b66f3/assets/ui/icons/icon_tool_hammer.png",
+      "size": 3095,
+      "sha256": "572fc381a278365b8ce4b4b97ee1bcdd9f5f12a4aa5687332d1f629a3b7b66f3",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/icons/icon_tool_hoe.png",
+      "url": "assets/7f55deaaebd69e8e814bbf7b85e7f53351359fed3024c373880b4883d85debc6/assets/ui/icons/icon_tool_hoe.png",
+      "size": 2339,
+      "sha256": "7f55deaaebd69e8e814bbf7b85e7f53351359fed3024c373880b4883d85debc6",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/icons/icon_tool_manual.png",
+      "url": "assets/fbd34b2bcc5a0fe51a91a2f80d483cf0f5b776dc76f82765312abb00178cc592/assets/ui/icons/icon_tool_manual.png",
+      "size": 4197,
+      "sha256": "fbd34b2bcc5a0fe51a91a2f80d483cf0f5b776dc76f82765312abb00178cc592",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/icons/icon_tool_shovel.png",
+      "url": "assets/bbe8f8e63e36d1bb7a6a504d2ae6c01b84e48196fef73c36bcdea8780496f9ec/assets/ui/icons/icon_tool_shovel.png",
+      "size": 2866,
+      "sha256": "bbe8f8e63e36d1bb7a6a504d2ae6c01b84e48196fef73c36bcdea8780496f9ec",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/icons/icon_tool_spear.png",
+      "url": "assets/03b62dca3c1ea080bf1b39a6d4edd87ce5738da0a7de18b74e26838e78a31a52/assets/ui/icons/icon_tool_spear.png",
+      "size": 1314,
+      "sha256": "03b62dca3c1ea080bf1b39a6d4edd87ce5738da0a7de18b74e26838e78a31a52",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/icons/icon_tower.png",
+      "url": "assets/4e92ab3b5200225ab7c0b6286fe55354de87c847307e3f844556cd8df1178b2e/assets/ui/icons/icon_tower.png",
+      "size": 2160,
+      "sha256": "4e92ab3b5200225ab7c0b6286fe55354de87c847307e3f844556cd8df1178b2e",
+      "startup": true
+    },
+    {
+      "path": "assets/ui/icons/icon_water_gate.png",
+      "url": "assets/ccb993fe1be4b8abfa96908fa7dd978bc5307f58bb293b4a3808445df423fbf8/assets/ui/icons/icon_water_gate.png",
+      "size": 3194,
+      "sha256": "ccb993fe1be4b8abfa96908fa7dd978bc5307f58bb293b4a3808445df423fbf8",
+      "startup": true
+    }
+  ]
+}

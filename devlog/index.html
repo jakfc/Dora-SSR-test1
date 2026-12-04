@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《永昌堡：铁血筑城》开发者日志 · 参赛作品展示</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage" class="stage">
+      <!-- Fixed Persistent Top & Bottom Chrome -->
+      <header class="top-chrome">
+        <div class="brand-badge">
+          <span class="seal">永昌</span>
+          <div class="brand-meta">
+            <span class="brand-title">永昌堡：铁血筑城</span>
+            <span class="brand-sub">DEVLOG #01 · 竞赛实机与设计解析</span>
+          </div>
+        </div>
+
+        <nav class="chapter-pills" id="chapterPills">
+          <button class="pill" data-jump="0">01 开篇</button>
+          <button class="pill" data-jump="1">02 设计思路</button>
+          <button class="pill" data-jump="2">03 核心玩法</button>
+          <button class="pill" data-jump="3">04 实机演示</button>
+          <button class="pill" data-jump="4">05 画面与匠心</button>
+          <button class="pill" data-jump="5">06 尾声</button>
+        </nav>
+
+        <div class="clock-badge" id="clockBadge">00:00 / 02:36</div>
+      </header>
+
+      <!-- ===============================================================
+           ACT 0 (0s - 11s): 片头开篇
+      =============================================================== -->
+      <section class="act act-0" id="act-0">
+        <div class="act0-backdrop">
+          <img class="bg-sky" src="../assets/bg/d01_sky_day.png" alt="sky" />
+          <img class="bg-cloud cloud-a" src="../assets/bg/b09_fog_cloud.png" alt="cloud" />
+          <img class="bg-cloud cloud-b" src="../assets/bg/b09_fog_cloud.png" alt="cloud" />
+          <img class="bg-shot" src="../assets/bg/d09_title_bg.png" alt="永昌堡海防古城" />
+          <div class="bg-vignette"></div>
+        </div>
+
+        <div class="act0-center">
+          <div class="era-tag">明嘉靖三十七年（1558） · 温州龙湾永嘉场史实抗倭</div>
+          <h1 class="hero-title">永昌堡：铁血筑城</h1>
+          <div class="hero-sub">开发者日志 · 参赛作品全面解析与实机演示</div>
+          <div class="hero-desc">横版 2D 策略经营 × 动作塔防 ｜ Dora SSR 引擎（TypeScript → Lua）</div>
+        </div>
+
+        <div class="kpi-row" id="kpiRow">
+          <div class="kpi-card">
+            <span class="kpi-val">Dora SSR</span>
+            <span class="kpi-lbl">TS → Lua 原生 2D 引擎</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-val">150+ 手绘</span>
+            <span class="kpi-lbl">明代青砖国风高清素材</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-val">8 昼夜战役</span>
+            <span class="kpi-lbl">双岸登陆 × 瓮城口袋防线</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-val">7 大族丁兵种</span>
+            <span class="kpi-lbl">城墙垛口弓手 × 王家拳武师</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           ACT 1 (11s - 32s): 怎么设计的
+      =============================================================== -->
+      <section class="act act-1" id="act-1">
+        <div class="act-bg-ink"></div>
+
+        <!-- Scene 1A (11s - 21s): 历史原型与三大设计支柱 -->
+        <div class="subscene subscene-1a" id="sub-1a">
+          <div class="sec-header">
+            <span class="sec-kicker">CHAPTER 02 · GAME DESIGN</span>
+            <h2>历史转译：如何把温州抗倭古堡做成可玩机制</h2>
+          </div>
+
+          <div class="grid-1a">
+            <div class="scroll-panel">
+              <div class="scroll-title">
+                <span class="vermilion-dot"></span>
+                <span>历史原型 · 英桥王氏筑堡御倭</span>
+              </div>
+              <div class="timeline-list">
+                <div class="tl-item">
+                  <div class="tl-year">嘉靖三十七年（1558）</div>
+                  <div class="tl-body">倭寇屡犯温州永嘉场，族长<b>王沛</b>殉国于梅头、乡贤<b>王德</b>血战金岙。</div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-year">散财七千余金 · 十一月成城</div>
+                  <div class="tl-body"><b>王叔果</b>上疏请筑，<b>王叔杲</b>辍试归乡主持大计，以宗族<b>「十八号分段包干」</b>历时十一个月建成石堡。</div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-year">八挫倭锋 · 保全生灵</div>
+                  <div class="tl-body">内设宗祠、盐课司与水田自给，东设<b>环海楼瓮城</b>与十二敌台，先后八次击退大股倭寇。</div>
+                </div>
+              </div>
+              <div class="shrine-preview">
+                <img src="../assets/buildings/b01_shrine_lv3.png" alt="王氏宗祠" />
+                <div class="shrine-cap">游戏内「王氏宗祠」核心建筑实装美术</div>
+              </div>
+            </div>
+
+            <div class="pillars-col">
+              <div class="pillar-card" id="pillar-1">
+                <div class="pillar-num">设计支柱 01</div>
+                <h3>「十八号包干制」→ 全堡异步分工</h3>
+                <p>参考《王国：新大陆》极简操作：主角王叔杲只负责巡视与<b>投银决策</b>，7 类族丁依所取工具各司农桑、煮盐、修城与巡防，让宗族协同感融入每一步经营。</p>
+                <div class="pillar-tags"><span>[E] 投银募丁</span><span>[K] 鸣鼓集结</span><span>工匠加建 +70%</span></div>
+              </div>
+
+              <div class="pillar-card" id="pillar-2">
+                <div class="pillar-num">设计支柱 02</div>
+                <h3>「城内水田 · 城外盐滩」→ 风险收益纵深</h3>
+                <p>严格按历史地理分工：<b>水田产粮只设于堡内</b>，安全但产出稳步；<b>盐田煮盐设于城外海滩</b>，单趟 6~24 两暴利，但灶户负重跑得慢，黄昏未归必遭倭寇夜猎弃担。</p>
+                <div class="pillar-tags"><span>Lv0→Lv3 逐级开垦</span><span>负重减速 0.62×</span><span>黄昏宵禁倒计时</span></div>
+              </div>
+
+              <div class="pillar-card" id="pillar-3">
+                <div class="pillar-num">设计支柱 03</div>
+                <h3>「双岸夹击 · 瓮城双闸」→ 空间与防线美学</h3>
+                <p><b>8000 设计单位</b>东西对称大海图：西海湾与东海岸两头刷怪，仅主角可揭开<b>战争迷雾</b>。东向环海楼构建「外门 + 内门 + 城墙木栈道」立体交叉火力网。</p>
+                <div class="pillar-tags"><span>8000 单位双岸海域</span><span>双道铁闸缓动</span><span>门顶佛郎机炮</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scene 1B (21s - 32s): 8000px 空间结构全景 -->
+        <div class="subscene subscene-1b" id="sub-1b">
+          <div class="sec-header">
+            <span class="sec-kicker">CHAPTER 02 · LEVEL TOPOLOGY</span>
+            <h2>8000px 永昌堡横版空间结构全景</h2>
+          </div>
+
+          <div class="panorama-box">
+            <div class="sky-strip"></div>
+            <div class="building-strip">
+              <div class="bldg-item x-pier-w"><img src="../assets/buildings/b13_pier.png" alt="西湾码头" /><span>西湾码头 x=260</span></div>
+              <div class="bldg-item x-salt-w"><img src="../assets/buildings/b10_saltflat_lv2.png" alt="西盐田" /><span>西滩盐田 Lv1→3</span></div>
+              <div class="bldg-item x-wgate"><img src="../assets/buildings/b04_inner_water_gate.png" alt="内城水门" /><span>内城水门 x=2350</span></div>
+              <div class="bldg-item x-paddy"><img src="../assets/buildings/b02_paddy_lv3.png" alt="堡内水田" /><span>堡内水田 x=2820</span></div>
+              <div class="bldg-item x-salt-off"><img src="../assets/buildings/b03_salt_office.png" alt="盐课司" /><span>盐课司 x=3060</span></div>
+              <div class="bldg-item x-hall"><img src="../assets/buildings/b01_shrine_lv3.png" alt="宗祠" /><span>王氏宗祠 x=3240</span></div>
+              <div class="bldg-item x-house"><img src="../assets/buildings/b12_house_lv2.png" alt="民居" /><span>民居群 x=3480~3880</span></div>
+              <div class="bldg-item x-wall"><img src="../assets/buildings/b05_wall_segment.png" alt="主城墙" /><span>木栈道垛口×8</span></div>
+              <div class="bldg-item x-egate"><img src="../assets/buildings/b06_east_gate_barbican.png" alt="东门内门" /><span>环海楼内门 x=4980</span></div>
+              <div class="bldg-item x-ogate"><img src="../assets/buildings/b06b_outer_gate.png" alt="瓮城外门" /><span>瓮城外门 x=5320</span></div>
+              <div class="bldg-item x-salt-e"><img src="../assets/buildings/b10_saltflat_lv3.png" alt="东盐田" /><span>东滩盐田 x=6330</span></div>
+              <div class="bldg-item x-pier-e"><img src="../assets/buildings/b13_pier.png" alt="东海码头" /><span>东海码头 x=7420</span></div>
+            </div>
+            <div class="water-strip"></div>
+            <div class="spotlight-beam" id="spotlightBeam"></div>
+          </div>
+
+          <div class="zone-cards" id="zoneCards">
+            <div class="zone-card" data-zone="0">
+              <div class="z-tag">区域 ① · 西滩荒野</div>
+              <h4>战争迷雾 × 西湾码头</h4>
+              <p>开局笼罩未探明迷雾，须王叔杲亲赴探明；西岸高产盐田直面西面登岸倭寇。</p>
+            </div>
+            <div class="zone-card" data-zone="1">
+              <div class="z-tag">区域 ② · 永昌堡内城</div>
+              <h4>水门 · 宗祠 · 盐课司 · 民居</h4>
+              <p>宗祠提供士气光环与春祭回血；民居扩建决定人口上限；内城炮台压阵守死线。</p>
+            </div>
+            <div class="zone-card" data-zone="2">
+              <div class="z-tag">区域 ③ · 东门瓮城防线</div>
+              <h4>双门铁闸 × 栈道弓手 × 门顶炮</h4>
+              <p>外门先扛伤、内门留后手；8 处木栈道垛口免疫近战，与两门佛郎机炮构成杀伤口袋。</p>
+            </div>
+            <div class="zone-card" data-zone="3">
+              <div class="z-tag">区域 ④ · 东海前哨</div>
+              <h4>东滩鹿砦 × 主动拆毁栈桥</h4>
+              <p>滩头布设鹿砦迟滞敌锋；孤军深入砸断 520 血倭寇码头可砍掉该侧 65% 夜袭兵力。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           ACT 2 (32s - 58s): 有什么玩法
+      =============================================================== -->
+      <section class="act act-2" id="act-2">
+        <div class="act-bg-ink"></div>
+
+        <!-- Scene 2A (32s - 44s): 昼夜循环 + 7大族丁实时精灵展示 -->
+        <div class="subscene subscene-2a" id="sub-2a">
+          <div class="sec-header">
+            <span class="sec-kicker">CHAPTER 03 · CORE GAMEPLAY</span>
+            <h2>昼夜双拍经营与七大族丁协同体系</h2>
+          </div>
+
+          <div class="rhythm-bar">
+            <div class="rhythm-seg seg-day"><b>白昼 66s</b>（普通档 99s）· 耕田煮盐 · 扩房筑城 · 探雾拾荒</div>
+            <div class="rhythm-arrow">→</div>
+            <div class="rhythm-seg seg-dusk"><b>黄昏 10s</b> · 钟响催归 · 闭闸布防</div>
+            <div class="rhythm-arrow">→</div>
+            <div class="rhythm-seg seg-night"><b>入夜 8 波</b> · 双岸登陆 · 铁闸塔防 × 武师搏杀</div>
+          </div>
+
+          <div class="roles-grid">
+            <div class="role-card">
+              <div class="sprite-stage">
+                <img class="anim-sprite" data-anim="farmer" src="../assets/sprites/villagers/villager_farmer_walk_01.png" alt="农夫" />
+                <img class="tool-badge" src="../assets/sprites/tools/tool_hoe.png" alt="锄头" />
+              </div>
+              <div class="role-info">
+                <div class="role-head"><span>农夫</span><span class="cost">锄头 · 2两</span></div>
+                <p>堡内水田耕作，每 5s 产出 15+ 粮草，确保全堡兵丁不因断粮减攻速。</p>
+              </div>
+            </div>
+
+            <div class="role-card">
+              <div class="sprite-stage">
+                <img class="anim-sprite" data-anim="salt" src="../assets/sprites/villagers/villager_salt_worker_walk_01.png" alt="灶户" />
+                <img class="tool-badge" src="../assets/sprites/tools/tool_shovel.png" alt="盐铲" />
+              </div>
+              <div class="role-info">
+                <div class="role-head"><span>盐场灶户</span><span class="cost">盐铲 · 3两</span></div>
+                <p>出城盐田装盐背回盐课司（每趟 6~24 两），夜临遇敌会弃担逃命。</p>
+              </div>
+            </div>
+
+            <div class="role-card">
+              <div class="sprite-stage">
+                <img class="anim-sprite" data-anim="builder" src="../assets/sprites/villagers/villager_builder_walk_01.png" alt="工匠" />
+                <img class="tool-badge" src="../assets/sprites/tools/tool_hammer.png" alt="木锤" />
+              </div>
+              <div class="role-info">
+                <div class="role-head"><span>筑城工匠</span><span class="cost">木锤 · 3两</span></div>
+                <p>全天候抢修受损城门（15/s），赶赴工地每名加快 70% 施工进度。</p>
+              </div>
+            </div>
+
+            <div class="role-card">
+              <div class="sprite-stage">
+                <img class="anim-sprite" data-anim="militia" src="../assets/sprites/villagers/villager_militia_walk_01.png" alt="乡兵" />
+                <img class="tool-badge" src="../assets/sprites/tools/tool_spear.png" alt="长枪" />
+              </div>
+              <div class="role-info">
+                <div class="role-head"><span>永嘉场乡兵</span><span class="cost">长枪 · 3两</span></div>
+                <p>220 气血近战防线主力，白昼巡逻校场，入夜按单双号列阵东西两门。</p>
+              </div>
+            </div>
+
+            <div class="role-card highlight-new">
+              <div class="sprite-stage">
+                <img class="anim-sprite" data-anim="archer" src="../assets/sprites/villagers/villager_archer_walk_01.png" alt="弓手" />
+                <img class="tool-badge" src="../assets/sprites/tools/tool_bow.png" alt="弓" />
+              </div>
+              <div class="role-info">
+                <div class="role-head"><span>城墙弓手 <em>新实装</em></span><span class="cost">弓 · 1两</span></div>
+                <p>入夜登上城墙木栈道巡逻放箭，免疫近战 + 1.15× 高地射程（限 8 垛口）。</p>
+              </div>
+            </div>
+
+            <div class="role-card">
+              <div class="sprite-stage">
+                <img class="anim-sprite" data-anim="kungfu" src="../assets/sprites/villagers/villager_kung_fu_walk_01.png" alt="武师" />
+                <img class="tool-badge" src="../assets/sprites/tools/tool_manual.png" alt="拳谱" />
+              </div>
+              <div class="role-info">
+                <div class="role-head"><span>王家拳武师</span><span class="cost">拳谱 · 6两</span></div>
+                <p>320 血精锐！每 3 拳触发 130 范围震击回血，240 距放出穿透气劲波。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scene 2B (44s - 58s): 主角动作 + 肉鸽三选一 + 敌军生态 -->
+        <div class="subscene subscene-2b" id="sub-2b">
+          <div class="sec-header">
+            <span class="sec-kicker">CHAPTER 03 · ACTION & ROGUELITE</span>
+            <h2>王叔杲动作武艺 × 肉鸽构筑 × 三阶倭寇生态</h2>
+          </div>
+
+          <div class="grid-2b">
+            <div class="hero-action-box">
+              <div class="box-title">主角「筑堡总指挥 · 王叔杲」实时动作帧演武</div>
+              <div class="action-arena">
+                <img class="arena-wall" src="../assets/buildings/b05_wall_segment.png" alt="wall" />
+                <img class="player-live" id="playerLiveSprite" src="../assets/sprites/player/player_walk_01.png" alt="王叔杲" />
+                <img class="fx-slash" id="fxSlash" src="../assets/sprites/props/fx_slash.png" alt="slash" />
+                <img class="fx-shock" id="fxShock" src="../assets/sprites/props/fx_shockwave.png" alt="shockwave" />
+                <div class="action-mode-pill" id="actionModePill">麒麟步突进 + 号令敌台齐射（1.6× 威力）</div>
+              </div>
+              <div class="keycap-strip">
+                <span><kbd>A/D</kbd> 巡城移动</span>
+                <span><kbd>E</kbd> 十八号交互</span>
+                <span><kbd>空格</kbd> 连段轻拳</span>
+                <span><kbd>J</kbd> 麒麟步齐射</span>
+                <span><kbd>K</kbd> 鸣鼓集结</span>
+                <span><kbd>F</kbd> 撒银退敌</span>
+              </div>
+            </div>
+
+            <div class="right-features">
+              <div class="feat-card">
+                <div class="feat-head">01 · 全堡战功经验 &amp; 10 张肉鸽流派卡三选一</div>
+                <p>全堡所有单位击杀共享经验，主角升级至高 Lv.12。从「力贯千斤」「连环快拳」「麒麟健步」「饮血止渴」「缴获赃银」等 10 张卡片中构筑武艺流派。</p>
+                <div class="rogue-mini-cards">
+                  <span>力贯千斤 · 重拳+25%</span>
+                  <span>铜皮铁骨 · 气血+40</span>
+                  <span>饮血止渴 · 杀敌回4血</span>
+                </div>
+              </div>
+
+              <div class="feat-card">
+                <div class="feat-head">02 · 主动奇袭：砸毁东西倭寇栈桥码头</div>
+                <p>不再被动挨打！潜出城外对 520 血实木栈桥出拳或麒麟步突击，每锤立即引来船载抢滩小队反扑；砸断码头可削减该侧 65% 夜袭兵力！</p>
+              </div>
+
+              <div class="feat-card enemies-card">
+                <div class="feat-head">03 · 三阶倭寇 AI（支持 普通 / 困难 双历史档位）</div>
+                <div class="enemy-trio">
+                  <div class="e-item">
+                    <img class="anim-sprite" data-anim="scout" src="../assets/sprites/enemies/enemy_scout_walk_01.png" alt="浪人斥候" />
+                    <div><b>浪人斥候</b><span>90 HP · 疾走抢滩</span></div>
+                  </div>
+                  <div class="e-item">
+                    <img class="anim-sprite" data-anim="samurai" src="../assets/sprites/enemies/enemy_samurai_walk_01.png" alt="倭刀精锐" />
+                    <div><b>倭刀精锐</b><span>210 HP · 居合/怒吼/格挡</span></div>
+                  </div>
+                  <div class="e-item">
+                    <img class="anim-sprite" data-anim="boss" src="../assets/sprites/enemies/enemy_boss_01.png" alt="倭酋统领" />
+                    <div><b>倭酋统领</b><span>780 HP · 全场震慑首领</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           ACT 3 (58s - 92s): 实机演示
+      =============================================================== -->
+      <section class="act act-3" id="act-3">
+        <div class="act-bg-ink"></div>
+
+        <div class="theater-wrap">
+          <div class="theater-top">
+            <div class="clip-pill" id="clipBadge">实机演示 · 01 / 05 · 标题画面与双难度抉择</div>
+            <div class="clip-metrics" id="clipMetrics">Dora SSR 实机录制 · 1920×1080</div>
+          </div>
+
+          <div class="video-frame">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+
+            <video id="vid-0" class="clip-vid" src="clips/clip1_title.mp4" poster="clips/clip1_title.png" muted playsinline preload="auto"></video>
+            <video id="vid-1" class="clip-vid" src="clips/clip0_cg.mp4" poster="clips/clip0_cg.png" muted playsinline preload="auto"></video>
+            <video id="vid-2" class="clip-vid" src="clips/clip2_day.mp4" poster="clips/clip2_day.png" muted playsinline preload="auto"></video>
+            <video id="vid-3" class="clip-vid" src="clips/clip3_barbican.mp4" poster="clips/clip3_barbican.png" muted playsinline preload="auto"></video>
+            <video id="vid-4" class="clip-vid" src="clips/clip4_night.mp4" poster="clips/clip4_night.png" muted playsinline preload="auto"></video>
+
+            <div class="callout-overlay" id="clipCallout">
+              <div class="callout-title" id="calloutTitle">双难度历史口径</div>
+              <div class="callout-text" id="calloutText">「困难 · 八挫倭锋」还原 8 两起手银与 66 秒白昼；「普通 · 捐资筑堡」放宽银钱与日长但不软化敌潮。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           ACT 4 (119s - 136s): 画面与匠心
+      =============================================================== -->
+      <section class="act act-4" id="act-4">
+        <div class="act-bg-ink"></div>
+        <div class="sec-header">
+          <span class="sec-kicker">CHAPTER 05 · ART & CRAFT</span>
+          <h2>手绘明代青砖国风 · 每一座建筑都随战局成长</h2>
+        </div>
+
+        <div class="eng-grid">
+          <div class="eng-card">
+            <div>
+              <div class="eng-num">01 / 建筑逐级蜕变</div>
+              <h3>升级不是涨数字，而是亲手建起巍峨宗祠</h3>
+              <p>宗祠、城门、民居、水田与盐滩均绘制了独立的多级外观。每一两投入古堡的银钱，都会在眼前一点点变成飞檐青瓦的真实变化。</p>
+            </div>
+            <div class="eng-showcase craft-evolve">
+              <div class="evo-step">
+                <img class="evo-lv1" src="../assets/buildings/b01_shrine.png" alt="宗祠 Lv.1" />
+                <span class="evo-tag">Lv.1 初建</span>
+              </div>
+              <span class="evo-arrow">›</span>
+              <div class="evo-step">
+                <img class="evo-lv3" src="../assets/buildings/b01_shrine_lv3.png" alt="宗祠 Lv.3" />
+                <span class="evo-tag">Lv.3 重檐</span>
+              </div>
+              <span class="evo-arrow">›</span>
+              <div class="evo-step">
+                <img class="evo-lv5" src="../assets/buildings/b01_shrine_lv5.png" alt="宗祠 Lv.5" />
+                <span class="evo-tag">Lv.5 大殿</span>
+              </div>
+            </div>
+            <div class="eng-stat-bar"><span>宗祠 5 阶蜕变</span><span>城门与民居独立分级</span><span>受损态真实可见</span></div>
+          </div>
+
+          <div class="eng-card">
+            <div>
+              <div class="eng-num">02 / 青砖风骨与古堡尺度</div>
+              <h3>统一平视青砖笔触，还原海防石堡压迫感</h3>
+              <p>全堡 150 余件手绘素材坚持统一的明代浙东青砖水墨色调与正侧平视视角，让城门高墙与巡城人物严守真实比例，一眼感受到石堡雄姿。</p>
+            </div>
+            <div class="eng-showcase craft-scale">
+              <span class="stage-caption">真实比例同框 · 城门约 3.5 倍人高</span>
+              <img class="scale-wgate" src="../assets/buildings/b04_inner_water_gate_lv2.png" alt="内城水门" />
+              <img class="scale-house" src="../assets/buildings/b12_house_lv3.png" alt="明代民居" />
+              <img class="scale-hero" src="../assets/sprites/player/player_idle_01.png" alt="王叔杲" />
+              <img class="scale-egate" src="../assets/buildings/b06_east_gate_barbican.png" alt="环海楼东门" />
+            </div>
+            <div class="eng-stat-bar"><span>150+ 手绘素材</span><span>明代青砖水墨色调</span><span>人物建筑真实比例</span></div>
+          </div>
+
+          <div class="eng-card">
+            <div>
+              <div class="eng-num">03 / 昼夜光影与逐帧手绘</div>
+              <h3>从白昼水镜到黑夜硝烟，让历史活在画面里</h3>
+              <p>白昼晴空、黄昏余晖、深夜海风三段天色配以城前实时水波倒影自然流转；主角、族丁与倭寇招式均采用逐帧手绘动画，打斗利落干脆。</p>
+            </div>
+            <div class="craft-atmo-wrap">
+              <div class="sky-trio">
+                <div class="sky-chip">
+                  <img src="../assets/bg/d01_sky_day.png" alt="白昼晴空" />
+                  <span>白昼 · 晴空水镜</span>
+                </div>
+                <div class="sky-chip">
+                  <img src="../assets/bg/d02_sky_dusk.png" alt="黄昏余晖" />
+                  <span>黄昏 · 钟响催归</span>
+                </div>
+                <div class="sky-chip">
+                  <img src="../assets/bg/d03_sky_night.png" alt="深夜海风" />
+                  <span>黑夜 · 炮火守城</span>
+                </div>
+              </div>
+              <div class="eng-showcase craft-sprites">
+                <img class="anim-sprite spr-player" data-anim="player" src="../assets/sprites/player/player_attack_02.png" alt="王叔杲出拳" />
+                <img class="anim-sprite spr-archer" data-anim="archer" src="../assets/sprites/villagers/villager_archer_walk_01.png" alt="城墙弓手" />
+                <img class="anim-sprite spr-samurai" data-anim="samurai" src="../assets/sprites/enemies/enemy_samurai_walk_01.png" alt="倭刀精锐" />
+              </div>
+            </div>
+            <div class="eng-stat-bar"><span>三段昼夜光影</span><span>实时城楼水面倒影</span><span>全角色逐帧手绘</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           ACT 5 (136s - 145s): 结尾致谢与参赛名片
+      =============================================================== -->
+      <section class="act act-5" id="act-5">
+        <div class="act5-backdrop">
+          <img class="bg-sky" src="../assets/bg/d10_victory.png" alt="victory" />
+          <div class="bg-vignette"></div>
+        </div>
+
+        <div class="act5-card">
+          <div class="seal-large">永昌</div>
+          <h2>永昌堡：铁血筑城</h2>
+          <p class="epilogue-quote">「嘉靖三十七年始筑，十一个月功成；四门十二敌台，八挫倭锋，永昌之名震于浙东。」</p>
+          <div class="credits-pills">
+            <span>引擎：Dora SSR (TypeScript → Lua)</span>
+            <span>画面：1080p 手绘明代青砖国风</span>
+            <span>音频：5 首场景 BGM + 19 组实装音效</span>
+            <span>协议：MIT / CC BY-NC-SA 4.0</span>
+          </div>
+          <div class="thanks-line">感谢各位评审与玩家观看</div>
+        </div>
+      </section>
+
+      <!-- Bottom Presenter Subtitle Bar & Timeline -->
+      <footer class="bottom-chrome">
+        <div class="subtitle-pill" id="subtitlePill">
+          <span id="subtitleText">明嘉靖三十七年，温州永嘉场——把一座真实抗倭古堡，做成可玩的横版经营防御游戏。</span>
+        </div>
+        <div class="progress-track" id="progressTrack">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </footer>
+
+      <!-- Interactive Controls (Hidden automatically in ?record=1 mode) -->
+      <div class="interactive-controls" id="interactiveControls">
+        <button id="btnPlayPause" title="播放 / 暂停 (Space)">暂停</button>
+        <button id="btnPrev" title="上一章 (←)">◀</button>
+        <button id="btnNext" title="下一章 (→)">▶</button>
+        <button id="btnAudio" title="开启旁白与背景乐">配音：关</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

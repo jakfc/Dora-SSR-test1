@@ -1,0 +1,1453 @@
+:root {
+  --ink: #0a121e;
+  --slate: #132134;
+  --slate-card: rgba(16, 29, 46, 0.88);
+  --brick: #2e4760;
+  --brick-light: #446484;
+  --parchment: #f2e7d3;
+  --muted: #b4c2d1;
+  --vermilion: #c93b34;
+  --gold: #e0a94b;
+  --gold-soft: rgba(224, 169, 75, 0.25);
+  --jade: #5cc492;
+  --font-sans: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  --font-serif: "KaiTi", "STKaiti", "SimSun", serif;
+  --font-mono: "Cascadia Mono", "Consolas", monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #060b12;
+  color: var(--parchment);
+  font-family: var(--font-sans);
+  user-select: none;
+}
+
+.record-mode *,
+.record-mode *::before,
+.record-mode *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+#viewport {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #060b12;
+}
+
+.stage {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--ink);
+  transform-origin: center center;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75);
+}
+
+/* ============================================================
+   Persistent Top & Bottom Chrome
+============================================================ */
+.top-chrome {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 76px;
+  padding: 0 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 40;
+  background: linear-gradient(180deg, rgba(8, 15, 25, 0.92) 0%, rgba(8, 15, 25, 0.35) 75%, transparent 100%);
+}
+
+.brand-badge {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.seal {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: var(--vermilion);
+  color: #fff8ea;
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 5px;
+  border: 1.5px solid #f4a48d;
+  box-shadow: 0 2px 10px rgba(201, 59, 52, 0.45);
+  letter-spacing: 1px;
+}
+
+.brand-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--parchment);
+  letter-spacing: 1px;
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--gold);
+  font-family: var(--font-mono);
+  letter-spacing: 0.6px;
+}
+
+.chapter-pills {
+  display: flex;
+  gap: 8px;
+  background: rgba(14, 24, 38, 0.72);
+  border: 1px solid rgba(224, 169, 75, 0.25);
+  border-radius: 999px;
+  padding: 5px 8px;
+}
+
+.pill {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pill:hover {
+  color: var(--parchment);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.pill.active {
+  background: var(--gold);
+  color: #111824;
+  font-weight: 700;
+}
+
+.clock-badge {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--parchment);
+  background: rgba(16, 29, 46, 0.75);
+  border: 1px solid rgba(224, 169, 75, 0.28);
+  padding: 6px 14px;
+  border-radius: 6px;
+}
+
+.bottom-chrome {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.subtitle-pill {
+  margin-bottom: 16px;
+  max-width: 1440px;
+  padding: 12px 34px;
+  border-radius: 10px;
+  background: rgba(6, 11, 19, 0.86);
+  border: 1px solid rgba(224, 169, 75, 0.35);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+  text-align: center;
+}
+
+#subtitleText {
+  font-size: 24px;
+  line-height: 1.4;
+  color: #fff6e6;
+  letter-spacing: 0.4px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+.progress-track {
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--vermilion), var(--gold));
+}
+
+.interactive-controls {
+  position: absolute;
+  right: 42px;
+  bottom: 92px;
+  z-index: 50;
+  display: flex;
+  gap: 8px;
+}
+
+.interactive-controls.hidden {
+  display: none;
+}
+
+.interactive-controls button {
+  background: rgba(16, 29, 46, 0.88);
+  border: 1px solid rgba(224, 169, 75, 0.4);
+  color: var(--parchment);
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.interactive-controls button:hover {
+  background: var(--gold);
+  color: #0e1622;
+}
+
+/* ============================================================
+   Acts Base & Transitions
+============================================================ */
+.act {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.act.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 10;
+}
+
+.act-bg-ink {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(46, 71, 96, 0.28) 0%, transparent 55%),
+    radial-gradient(circle at 82% 78%, rgba(201, 59, 52, 0.14) 0%, transparent 50%),
+    linear-gradient(165deg, #0b1523 0%, #0f1d2f 55%, #09101a 100%);
+}
+
+.sec-header {
+  position: relative;
+  z-index: 2;
+  padding: 88px 64px 20px;
+}
+
+.sec-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 2.4px;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.sec-header h2 {
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--parchment);
+  letter-spacing: 1px;
+}
+
+.subscene {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.subscene.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ============================================================
+   ACT 0: 开篇片头
+============================================================ */
+.act0-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.act0-backdrop .bg-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+}
+
+.act0-backdrop .bg-shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.52;
+  transform: scale(var(--kb-scale, 1.0)) translateY(var(--kb-y, 0px));
+}
+
+.act0-backdrop .bg-cloud {
+  position: absolute;
+  top: 70px;
+  width: 680px;
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.cloud-a { left: var(--cloud-a-x, 120px); }
+.cloud-b { left: var(--cloud-b-x, 1080px); top: 140px; }
+
+.bg-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(9, 16, 27, 0.35) 0%, rgba(6, 11, 19, 0.92) 82%);
+}
+
+.act0-center {
+  position: relative;
+  z-index: 5;
+  height: 760px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: 40px;
+}
+
+.era-tag {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  color: var(--gold);
+  letter-spacing: 3px;
+  padding: 6px 22px;
+  border: 1px solid rgba(224, 169, 75, 0.45);
+  background: rgba(12, 22, 36, 0.72);
+  border-radius: 999px;
+  margin-bottom: 24px;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: 96px;
+  font-weight: 700;
+  color: #fff6e3;
+  letter-spacing: 10px;
+  text-shadow: 0 8px 34px rgba(0, 0, 0, 0.85), 0 0 28px rgba(224, 169, 75, 0.3);
+  margin-bottom: 18px;
+}
+
+.hero-sub {
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 4px;
+  margin-bottom: 14px;
+}
+
+.hero-desc {
+  font-size: 20px;
+  color: var(--muted);
+  letter-spacing: 1.5px;
+}
+
+.kpi-row {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding: 0 110px;
+}
+
+.kpi-card {
+  background: rgba(13, 24, 39, 0.86);
+  border: 1px solid rgba(224, 169, 75, 0.34);
+  border-top: 3px solid var(--gold);
+  border-radius: 10px;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.kpi-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.kpi-val {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.kpi-lbl {
+  font-size: 15px;
+  color: var(--parchment);
+}
+
+/* ============================================================
+   ACT 1A: 历史原型与三大设计支柱
+============================================================ */
+.grid-1a {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 700px 1fr;
+  gap: 36px;
+  padding: 12px 64px 0;
+  height: 750px;
+}
+
+.scroll-panel {
+  background: rgba(16, 29, 46, 0.88);
+  border: 1px solid rgba(224, 169, 75, 0.32);
+  border-radius: 14px;
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.scroll-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+
+.vermilion-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--vermilion);
+  border-radius: 2px;
+}
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tl-item {
+  border-left: 2.5px solid rgba(224, 169, 75, 0.45);
+  padding-left: 16px;
+}
+
+.tl-year {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fbd38d;
+  margin-bottom: 4px;
+}
+
+.tl-body {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--parchment);
+}
+
+.shrine-preview {
+  margin-top: 16px;
+  background: linear-gradient(180deg, rgba(46, 71, 96, 0.32), rgba(14, 34, 58, 0.65));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.shrine-preview img {
+  height: 220px;
+  width: auto;
+  image-rendering: pixelated;
+}
+
+.shrine-cap {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.pillars-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pillar-card {
+  background: var(--slate-card);
+  border: 1px solid rgba(90, 125, 165, 0.32);
+  border-left: 4px solid var(--brick-light);
+  border-radius: 12px;
+  padding: 22px 26px;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pillar-card.active {
+  border-color: var(--gold);
+  border-left-color: var(--vermilion);
+  background: rgba(23, 41, 64, 0.96);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  transform: translateX(-6px);
+}
+
+.pillar-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 1.5px;
+  margin-bottom: 4px;
+}
+
+.pillar-card h3 {
+  font-size: 24px;
+  color: #fff6e6;
+  margin-bottom: 8px;
+}
+
+.pillar-card p {
+  font-size: 17px;
+  line-height: 1.55;
+  color: #d6e1ec;
+  margin-bottom: 12px;
+}
+
+.pillar-tags {
+  display: flex;
+  gap: 10px;
+}
+
+.pillar-tags span {
+  font-size: 13px;
+  font-family: var(--font-mono);
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(224, 169, 75, 0.14);
+  border: 1px solid rgba(224, 169, 75, 0.35);
+  color: #fbd38d;
+}
+
+/* ============================================================
+   ACT 1B: 8000px 全景空间结构图
+============================================================ */
+.panorama-box {
+  position: relative;
+  z-index: 2;
+  margin: 12px 64px 28px;
+  height: 410px;
+  border-radius: 14px;
+  border: 1px solid rgba(224, 169, 75, 0.38);
+  overflow: hidden;
+  background: #132236;
+}
+
+.sky-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 310px;
+  background: linear-gradient(180deg, #274467 0%, #5c81a6 78%, #86a6be 100%);
+}
+
+.water-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100px;
+  background: linear-gradient(180deg, #3c658e 0%, #19304d 100%);
+  border-top: 6px solid #7d7362;
+}
+
+.building-strip {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 100px;
+  height: 280px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  z-index: 3;
+}
+
+.bldg-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.bldg-item img {
+  display: block;
+  height: 175px;
+  width: auto;
+  max-width: 150px;
+  object-fit: contain;
+  object-position: bottom center;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+}
+
+.bldg-item.x-wall img {
+  height: 112px;
+  width: auto;
+  max-width: 240px;
+}
+
+.bldg-item.x-pier-w img,
+.bldg-item.x-pier-e img,
+.bldg-item.x-paddy img,
+.bldg-item.x-salt-w img,
+.bldg-item.x-salt-e img {
+  height: 76px;
+}
+
+.bldg-item.x-house img,
+.bldg-item.x-salt-off img {
+  height: 128px;
+}
+
+.bldg-item.x-hall img {
+  height: 195px;
+}
+
+.bldg-item span {
+  position: absolute;
+  bottom: -36px;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff6e6;
+  background: rgba(8, 15, 25, 0.78);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.spotlight-beam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24%;
+  left: var(--spot-left, 2%);
+  background: linear-gradient(90deg, transparent 0%, rgba(251, 211, 141, 0.22) 50%, transparent 100%);
+  border-left: 2px solid rgba(251, 211, 141, 0.65);
+  border-right: 2px solid rgba(251, 211, 141, 0.65);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.zone-cards {
+  position: relative;
+  z-index: 2;
+  margin: 0 64px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.zone-card {
+  background: var(--slate-card);
+  border: 1px solid rgba(90, 125, 165, 0.35);
+  border-radius: 12px;
+  padding: 20px 22px;
+  transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.zone-card.active {
+  border-color: var(--gold);
+  background: rgba(25, 44, 68, 0.96);
+  transform: translateY(-6px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+}
+
+.z-tag {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.zone-card h4 {
+  font-size: 21px;
+  color: #fff6e6;
+  margin-bottom: 8px;
+}
+
+.zone-card p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ============================================================
+   ACT 2A: 昼夜节奏 & 6大核心族丁职业精灵秀
+============================================================ */
+.rhythm-bar {
+  position: relative;
+  z-index: 2;
+  margin: 4px 64px 26px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.rhythm-seg {
+  flex: 1;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-size: 17px;
+  color: #fff6e6;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.seg-day { background: linear-gradient(90deg, rgba(50, 99, 145, 0.85), rgba(74, 111, 165, 0.72)); }
+.seg-dusk { flex: 0.72; background: linear-gradient(90deg, rgba(145, 86, 50, 0.85), rgba(180, 102, 54, 0.72)); }
+.seg-night { background: linear-gradient(90deg, rgba(130, 38, 46, 0.85), rgba(31, 41, 66, 0.9)); }
+
+.rhythm-arrow {
+  font-size: 24px;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.roles-grid {
+  position: relative;
+  z-index: 2;
+  margin: 0 64px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.role-card {
+  background: var(--slate-card);
+  border: 1px solid rgba(90, 125, 165, 0.35);
+  border-radius: 12px;
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 270px;
+}
+
+.role-card.highlight-new {
+  border-color: var(--jade);
+  box-shadow: 0 0 24px rgba(92, 196, 146, 0.18);
+}
+
+.sprite-stage {
+  position: relative;
+  width: 150px;
+  height: 210px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 65%, rgba(68, 100, 132, 0.42), rgba(10, 18, 30, 0.9));
+  border: 1px solid rgba(224, 169, 75, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.anim-sprite {
+  height: 158px;
+  width: auto;
+  image-rendering: pixelated;
+}
+
+.tool-badge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  background: rgba(8, 15, 25, 0.78);
+  border: 1px solid rgba(224, 169, 75, 0.4);
+  border-radius: 6px;
+  padding: 4px;
+}
+
+.role-info {
+  flex: 1;
+}
+
+.role-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff6e6;
+}
+
+.role-head em {
+  font-style: normal;
+  font-size: 12px;
+  background: var(--jade);
+  color: #0b1812;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
+.cost {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--gold);
+  background: rgba(224, 169, 75, 0.14);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.role-info p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #d6e1ec;
+}
+
+/* ============================================================
+   ACT 2B: 主角动作 & 肉鸽 & 三阶倭寇
+============================================================ */
+.grid-2b {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 820px 1fr;
+  gap: 32px;
+  padding: 8px 64px 0;
+  height: 750px;
+}
+
+.hero-action-box {
+  background: var(--slate-card);
+  border: 1px solid rgba(224, 169, 75, 0.35);
+  border-radius: 14px;
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.box-title {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.action-arena {
+  position: relative;
+  height: 520px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, #1b314c 0%, #3a5c80 76%, #59554c 76%, #2c4a6b 100%);
+}
+
+.arena-wall {
+  position: absolute;
+  left: -40px;
+  bottom: 124px;
+  height: 330px;
+  width: auto;
+  opacity: 0.9;
+  image-rendering: pixelated;
+}
+
+.player-live {
+  position: absolute;
+  bottom: 124px;
+  left: var(--px, 310px);
+  height: 210px;
+  width: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.55));
+}
+
+.fx-slash {
+  position: absolute;
+  bottom: 185px;
+  left: 440px;
+  width: 150px;
+  opacity: var(--slash-op, 0);
+  image-rendering: pixelated;
+}
+
+.fx-shock {
+  position: absolute;
+  bottom: 112px;
+  left: 250px;
+  width: 260px;
+  opacity: var(--shock-op, 0);
+  image-rendering: pixelated;
+}
+
+.action-mode-pill {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  background: rgba(8, 15, 25, 0.84);
+  border: 1px solid var(--gold);
+  color: #fbd38d;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.keycap-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.keycap-strip span {
+  font-size: 14px;
+  color: var(--parchment);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 7px 12px;
+  border-radius: 6px;
+}
+
+.keycap-strip kbd {
+  font-family: var(--font-mono);
+  background: var(--gold);
+  color: #0e1622;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.right-features {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.feat-card {
+  background: var(--slate-card);
+  border: 1px solid rgba(90, 125, 165, 0.35);
+  border-radius: 12px;
+  padding: 20px 24px;
+}
+
+.feat-head {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+
+.feat-card p {
+  font-size: 17px;
+  line-height: 1.55;
+  color: #d6e1ec;
+}
+
+.rogue-mini-cards {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.rogue-mini-cards span {
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(92, 196, 146, 0.14);
+  border: 1px solid rgba(92, 196, 146, 0.45);
+  color: #9ae6b4;
+}
+
+.enemies-card {
+  flex: 1;
+}
+
+.enemy-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.e-item {
+  background: rgba(10, 18, 30, 0.85);
+  border: 1px solid rgba(201, 59, 52, 0.38);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.e-item img {
+  height: 112px;
+  width: auto;
+  image-rendering: pixelated;
+}
+
+.e-item b {
+  display: block;
+  font-size: 17px;
+  color: #fff6e6;
+}
+
+.e-item span {
+  font-size: 13px;
+  color: #fc8181;
+}
+
+/* ============================================================
+   ACT 3: 实机演示大剧院
+============================================================ */
+.theater-wrap {
+  position: relative;
+  z-index: 2;
+  padding: 76px 120px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.theater-top {
+  width: 1420px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.clip-pill {
+  background: rgba(201, 59, 52, 0.9);
+  color: #fff8ee;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 7px 18px;
+  border-radius: 6px;
+  letter-spacing: 0.6px;
+}
+
+.clip-metrics {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--gold);
+  background: rgba(16, 29, 46, 0.85);
+  border: 1px solid rgba(224, 169, 75, 0.3);
+  padding: 7px 14px;
+  border-radius: 6px;
+}
+
+.video-frame {
+  position: relative;
+  width: 1420px;
+  height: 798px;
+  background: #050a10;
+  border: 2px solid rgba(224, 169, 75, 0.45);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+}
+
+.corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-color: var(--gold);
+  border-style: solid;
+  z-index: 15;
+  pointer-events: none;
+}
+
+.corner.tl { top: 8px; left: 8px; border-width: 3px 0 0 3px; }
+.corner.tr { top: 8px; right: 8px; border-width: 3px 3px 0 0; }
+.corner.bl { bottom: 8px; left: 8px; border-width: 0 0 3px 3px; }
+.corner.br { bottom: 8px; right: 8px; border-width: 0 3px 3px 0; }
+
+.clip-vid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  z-index: 1;
+}
+
+.clip-vid.active {
+  opacity: 1;
+  z-index: 5;
+}
+
+.callout-overlay {
+  position: absolute;
+  left: 26px;
+  bottom: 24px;
+  z-index: 12;
+  max-width: 560px;
+  background: rgba(7, 13, 22, 0.86);
+  border-left: 4px solid var(--gold);
+  border-radius: 8px;
+  padding: 14px 18px;
+}
+
+.callout-overlay.hidden {
+  display: none;
+}
+
+.callout-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.callout-text {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #f3ead8;
+}
+
+/* ============================================================
+   ACT 4: 画面与匠心
+============================================================ */
+.eng-grid {
+  position: relative;
+  z-index: 2;
+  padding: 12px 64px 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  height: 730px;
+}
+
+.eng-card {
+  background: var(--slate-card);
+  border: 1px solid rgba(90, 125, 165, 0.38);
+  border-top: 4px solid var(--gold);
+  border-radius: 14px;
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.eng-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--gold);
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.eng-card h3 {
+  font-size: 24px;
+  color: #fff6e6;
+  margin-bottom: 10px;
+}
+
+.eng-card p {
+  font-size: 16px;
+  line-height: 1.62;
+  color: #d6e1ec;
+}
+
+.eng-showcase {
+  position: relative;
+  height: 258px;
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 42, 66, 0.72) 0%,
+    rgba(12, 22, 36, 0.92) 84%,
+    rgba(56, 68, 82, 0.85) 84%,
+    rgba(30, 39, 50, 0.96) 100%
+  );
+  border: 1px solid rgba(224, 169, 75, 0.22);
+  border-radius: 10px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  padding: 12px 14px 30px;
+}
+
+.craft-evolve {
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px 32px;
+}
+
+.evo-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.evo-step img {
+  width: auto;
+  max-height: none;
+  image-rendering: auto;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+}
+
+.evo-lv1 { height: 148px; }
+.evo-lv3 { height: 168px; }
+.evo-lv5 { height: 214px; }
+
+.evo-tag {
+  position: absolute;
+  bottom: -24px;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+  color: #f6e7c8;
+  background: rgba(15, 25, 39, 0.92);
+  border: 1px solid rgba(224, 169, 75, 0.35);
+  padding: 1px 8px;
+  border-radius: 10px;
+}
+
+.evo-arrow {
+  color: var(--gold);
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 56px;
+  opacity: 0.85;
+}
+
+.craft-scale {
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 12px 24px;
+}
+
+.craft-scale img {
+  max-height: none;
+  width: auto;
+  image-rendering: auto;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.55));
+}
+
+.scale-wgate { height: 196px; }
+.scale-house { height: 122px; }
+.scale-hero { height: 58px; margin-bottom: -2px; }
+.scale-egate { height: 212px; }
+
+.stage-caption {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-size: 12px;
+  color: #f6e7c8;
+  background: rgba(8, 15, 25, 0.78);
+  border: 1px solid rgba(224, 169, 75, 0.32);
+  padding: 3px 10px;
+  border-radius: 10px;
+}
+
+.craft-atmo-wrap {
+  height: 258px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sky-trio {
+  height: 78px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.sky-chip {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.sky-chip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sky-chip span {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 4px 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff6e6;
+  text-align: center;
+  background: linear-gradient(transparent, rgba(6, 12, 20, 0.88));
+}
+
+.eng-showcase.craft-sprites {
+  height: 170px;
+  padding: 0 18px 20px;
+  justify-content: space-around;
+  align-items: flex-end;
+}
+
+.craft-sprites img {
+  max-height: none;
+  width: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.55));
+}
+
+.spr-player { height: 214px; margin-bottom: -8px; }
+.spr-archer { height: 128px; margin-bottom: -4px; }
+.spr-samurai { height: 212px; margin-bottom: -8px; }
+
+.eng-stat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.eng-stat-bar span {
+  font-size: 14px;
+  font-family: var(--font-sans);
+  padding: 5px 12px;
+  border-radius: 6px;
+  background: rgba(224, 169, 75, 0.15);
+  color: #fbd38d;
+}
+
+/* ============================================================
+   ACT 5: 尾声名片
+============================================================ */
+.act5-backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+.act5-backdrop .bg-sky {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.45;
+}
+
+.act5-card {
+  position: relative;
+  z-index: 5;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 180px 40px;
+}
+
+.seal-large {
+  width: 82px;
+  height: 82px;
+  display: grid;
+  place-items: center;
+  background: var(--vermilion);
+  border: 2px solid #f7b29e;
+  border-radius: 10px;
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 700;
+  color: #fff6e6;
+  margin-bottom: 24px;
+  box-shadow: 0 10px 30px rgba(201, 59, 52, 0.5);
+}
+
+.act5-card h2 {
+  font-family: var(--font-serif);
+  font-size: 74px;
+  letter-spacing: 8px;
+  color: #fff6e3;
+  margin-bottom: 20px;
+}
+
+.epilogue-quote {
+  font-family: var(--font-serif);
+  font-size: 25px;
+  line-height: 1.6;
+  color: #fbd38d;
+  max-width: 1220px;
+  margin-bottom: 34px;
+}
+
+.credits-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 34px;
+}
+
+.credits-pills span {
+  background: rgba(13, 24, 39, 0.88);
+  border: 1px solid rgba(224, 169, 75, 0.35);
+  color: var(--parchment);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 17px;
+}
+
+.thanks-line {
+  font-size: 24px;
+  letter-spacing: 3px;
+  color: var(--jade);
+  font-weight: 600;
+}
