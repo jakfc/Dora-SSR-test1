@@ -1140,6 +1140,10 @@ html, body {
   padding: 14px 18px;
 }
 
+.callout-overlay.hidden {
+  display: none;
+}
+
 .callout-title {
   font-size: 18px;
   font-weight: 700;

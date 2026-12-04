@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const TOTAL_DURATION = 145.0;
+  const TOTAL_DURATION = 156.0;
   const isRecordMode = new URLSearchParams(window.location.search).get('record') === '1';
 
   const SPRITE_FRAMES = {
@@ -32,9 +32,9 @@
     { start: 0, end: 18, act: 0 },
     { start: 18, end: 51, act: 1 },
     { start: 51, end: 84, act: 2 },
-    { start: 84, end: 119, act: 3 },
-    { start: 119, end: 136, act: 4 },
-    { start: 136, end: 145, act: 5 },
+    { start: 84, end: 130, act: 3 },
+    { start: 130, end: 147, act: 4 },
+    { start: 147, end: 156, act: 5 },
   ];
 
   const SUBTITLES = [
@@ -49,43 +49,53 @@
     [67.5, 76.15, '王叔杲可施展连段轻拳与麒麟步号令齐射，并从十张肉鸽强化卡中三选一构筑流派。'],
     [76.15, 84.0, '还能孤军深入砸毁 520 血倭寇栈桥削减夜袭兵力，直面斥候、居合精锐与倭酋统领。'],
     [84.0, 92.2, '【实机演示 01】标题界面提供「普通 · 捐资筑堡」与「困难 · 八挫倭锋」双历史档位选择。'],
-    [92.2, 101.0, '【实机演示 02】白昼巡视王氏宗祠与民居，地面以下呈现动态潮汐、光斑与城楼水面倒影。'],
-    [101.0, 109.0, '【实机演示 03】东门瓮城双铁闸平滑升降，城墙木栈道弓手与门顶佛郎机炮共同扼守要冲。'],
-    [109.0, 119.0, '【实机演示 04】入夜四方受敌！炮火烟团、栈道箭雨、王家拳震击与双门铁闸协同退敌。'],
-    [119.0, 127.75, '美术上，全堡统一明代青砖手绘风格，宗祠、城门与民居每次升级都换新貌，亲眼见证古堡崛起。'],
-    [127.75, 136.0, '从白昼水面倒影到黑夜火炮硝烟，再到流畅的手绘逐帧动作，我们想让抗倭历史真正活在画面里。'],
-    [136.0, 145.0, '八战八捷，倭患终靖——感谢各位评审与玩家观看《永昌堡：铁血筑城》开发者日志！'],
+    [92.2, 103.2, '【实机演示 02】开局播放四幕手绘水墨史实开场 CG：先烈捐躯、辍试散财、十八号包干筑城，直至环海楼迎敌。'],
+    [103.2, 112.0, '【实机演示 03】白昼巡视王氏宗祠与民居，地面以下呈现动态潮汐、光斑与城楼水面倒影。'],
+    [112.0, 120.0, '【实机演示 04】东门瓮城双铁闸平滑升降，城墙木栈道弓手与门顶佛郎机炮共同扼守要冲。'],
+    [120.0, 130.0, '【实机演示 05】入夜四方受敌！炮火烟团、栈道箭雨、王家拳震击与双门铁闸协同退敌。'],
+    [130.0, 138.75, '美术上，全堡统一明代青砖手绘风格，宗祠、城门与民居每次升级都换新貌，亲眼见证古堡崛起。'],
+    [138.75, 147.0, '从白昼水面倒影到黑夜火炮硝烟，再到流畅的手绘逐帧动作，我们想让抗倭历史真正活在画面里。'],
+    [147.0, 156.0, '八战八捷，倭患终靖——感谢各位评审与玩家观看《永昌堡：铁血筑城》开发者日志！'],
   ];
 
   const CLIPS = [
     {
       start: 84.0,
       end: 92.2,
-      badge: '实机演示 · 01 / 04 · 标题画面与双难度抉择',
+      badge: '实机演示 · 01 / 05 · 标题画面与双难度抉择',
       metrics: 'Dora SSR 实机录制 · TitleScene',
       title: '双难度历史口径',
       text: '「困难 · 八挫倭锋」还原 8 两起手银与 66 秒白昼；「普通 · 捐资筑堡」放宽银钱与日长，但倭潮强度分毫不让。',
     },
     {
       start: 92.2,
-      end: 101.0,
-      badge: '实机演示 · 02 / 04 · 白昼经营与水面倒影',
+      end: 103.2,
+      badge: '实机演示 · 02 / 05 · 嘉靖三十七年史实四幕开场 CG',
+      metrics: 'Dora SSR 实机录制 · IntroCgScene',
+      title: '四幕手绘水墨史实序章',
+      text: '四幅明代青砖水墨原画配运镜与号角鼓声，演绎梅头金岙捐躯、辍试散财七千金、十八号包干筑城史实。',
+      hideCallout: true,
+    },
+    {
+      start: 103.2,
+      end: 112.0,
+      badge: '实机演示 · 03 / 05 · 白昼经营与水面倒影',
       metrics: 'Dora SSR 实机录制 · Day Phase',
       title: '宗祠核心与城前水镜',
       text: '王叔杲巡视宗祠、水田与民居，调派农夫、工匠与灶户；地平线以下以多层波动绘制城楼真实水面倒影。',
     },
     {
-      start: 101.0,
-      end: 109.0,
-      badge: '实机演示 · 03 / 04 · 瓮城双闸与栈道弓手',
+      start: 112.0,
+      end: 120.0,
+      badge: '实机演示 · 04 / 05 · 瓮城双闸与栈道弓手',
       metrics: 'Dora SSR 实机录制 · East Barbican',
       title: '环海楼口袋防线',
       text: '内门与外门共用平滑升降铁闸，黄昏时分城墙弓手登上离地 177 单位木栈道巡逻警戒，门顶架设佛郎机炮。',
     },
     {
-      start: 109.0,
-      end: 119.0,
-      badge: '实机演示 · 04 / 04 · 入夜抗倭激战',
+      start: 120.0,
+      end: 130.0,
+      badge: '实机演示 · 05 / 05 · 入夜抗倭激战',
       metrics: 'Dora SSR 实机录制 · Night Combat',
       title: '火炮、箭雨、王家拳协同退敌',
       text: '四帧炮口烟喷发轰击滩头贼阵，城墙弓手居高放箭，王叔杲施展麒麟步号令齐射迎战倭酋统领！',
@@ -116,9 +126,10 @@
   const actionArena = document.querySelector('.action-arena');
   const actionModePill = document.getElementById('actionModePill');
 
-  const videos = [0, 1, 2, 3].map((i) => document.getElementById(`vid-${i}`));
+  const videos = [0, 1, 2, 3, 4].map((i) => document.getElementById(`vid-${i}`));
   const clipBadge = document.getElementById('clipBadge');
   const clipMetrics = document.getElementById('clipMetrics');
+  const clipCallout = document.getElementById('clipCallout');
   const calloutTitle = document.getElementById('calloutTitle');
   const calloutText = document.getElementById('calloutText');
 
@@ -270,6 +281,7 @@
       const meta = CLIPS[activeClipIdx];
       clipBadge.textContent = meta.badge;
       clipMetrics.textContent = meta.metrics;
+      clipCallout.classList.toggle('hidden', Boolean(meta.hideCallout));
       calloutTitle.textContent = meta.title;
       calloutText.textContent = meta.text;
     }
