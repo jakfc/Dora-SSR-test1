@@ -4,14 +4,14 @@
 		"target": "ESNext",
 		"module": "ESNext",
 		"strict": true,
-		"esModuleInterop": false,
 		"skipLibCheck": true,
 		"forceConsistentCasingInFileNames": true,
 		"allowSyntheticDefaultImports": true,
+		"baseUrl": "./",
 		"rootDir": "./",
-		"typeRoots": ["API"],
+		"typeRoots": [".dora-types"],
 		"types": ["Dora"]
 	},
 	"include": ["**/*.ts", "**/*.tsx"],
-	"exclude": ["node_modules", "dist"]
+	"exclude": ["node_modules", "dist", ".dora-types"]
 }

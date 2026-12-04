@@ -40,7 +40,7 @@ git clone https://github.com/jakfc/Dora-SSR-test1.git yongchangbao
 
 ### 3. 编译并运行
 
-首次运行前必须先把 TypeScript 编译成 Lua（`.lua` 是构建产物，不在仓库里）：
+仓库已预编译好 `init.lua` 与 `src/**/*.lua`，从原子派（AtomPie）或 Dora SSR 导入克隆后，直接打开 <http://localhost:8866> 选择 `init` 即可运行。若修改了 `.ts` 源码，请重新编译：
 
 ```bash
 # Windows：在引擎安装目录下执行（或用开始菜单里的 dora 命令行）
@@ -78,17 +78,15 @@ assets/                  美术资源（不含空白底，直接可用）
   gemini/                AI 出图原始稿（美术溯源自留，不影响运行）
 docs/                    设计规范与素材文档
 tools/                   素材生成、处理、校验脚本
-API/Dora.d.ts            引擎导出的类型声明（提供编辑器补全）
+.dora-types/Dora.d.ts    引擎导出的类型声明（提供编辑器补全，隐藏目录以避开引擎重复加载）
 ```
 
 ## 开发流程
 
-1. 改 `src/**/*.ts`；
-2. **编译**：`dora cli build -p <工程路径>`（只改一个文件时可用 `-f src/xxx.ts` 增量编译）；
+1. 改 `src/**/*.ts` 或 `init.ts`；
+2. **编译**：在 Web IDE 或终端执行 `dora cli build -p <工程路径>` 生成最新的 `init.lua` 与 `src/**/*.lua`；
 3. 运行看效果，或抓帧核对：`dora cli agent preview -p <工程路径> --entry init --capture-at 1,4,9`；
-4. 提交。**只提交 `.ts`，不要提交 `.lua`**。
-
-> 没改完就别提交 `.lua`；如果本地出现「改了代码但游戏没变化」，先删掉对应的 `.lua` 重新编译。
+4. 提交时请同时提交修改后的 `.ts` 源码以及对应的预编译 `.lua`（`init.lua`、`src/**/*.lua`）。
 
 ## 美术资源怎么接
 

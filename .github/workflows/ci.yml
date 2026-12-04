@@ -28,15 +28,19 @@ jobs:
             exit 1
           fi
 
-      - name: 检查是否误提交了构建产物
+      - name: 检查预编译 Lua 产物是否齐全
         run: |
-          bad=0
-          for f in $(git ls-files '*.lua'); do
-            # 同名 .ts 存在 → 这个 .lua 就是引擎的编译产物，不该入库
-            if git ls-files --error-unmatch "${f%.lua}.ts" >/dev/null 2>&1; then
-              echo "::error::$f 是 ${f%.lua}.ts 的编译产物，不应入库"
-              bad=1
+          missing=0
+          if ! git ls-files --error-unmatch init.lua >/dev/null 2>&1; then
+            echo "::error::缺少预编译入口 init.lua"
+            missing=1
+          fi
+          for f in $(git ls-files 'src/*.ts' 'src/**/*.ts'); do
+            lua="${f%.ts}.lua"
+            if ! git ls-files --error-unmatch "$lua" >/dev/null 2>&1; then
+              echo "::error::缺少与 $f 对应的预编译产物 $lua"
+              missing=1
             fi
           done
-          if [ "$bad" -ne 0 ]; then exit 1; fi
-          echo "OK：没有提交 TS 编译产物（tools/ 下手写的自检探针不在此列）"
+          if [ "$missing" -ne 0 ]; then exit 1; fi
+          echo "OK：init.lua 与 src/**/*.lua 预编译产物齐全"
