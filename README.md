@@ -107,8 +107,26 @@ API/Dora.d.ts            引擎导出的类型声明（提供编辑器补全）
 
 见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。简单说：从 `main` 切分支 → 提交前跑 `python tools/lint_assets.py` → 开 PR 等一个人 review。
 
-## 授权
+## 代码许可
 
-- 代码：MIT，见 [`LICENSE`](LICENSE)
-- 美术素材（`assets/`、`docs/` 内图片）：CC BY-NC-SA 4.0，署名「永昌堡项目组」
-- `参考/` 目录的资料来自公开出版物与地方文献，**仅供内部参考，不随仓库分发**
+本项目全部源代码（`init.ts`、`src/`、`tools/`、`devlog/`）采用 **MIT License** 开源，详见 [`LICENSE`](LICENSE)。
+
+## 资产许可
+
+本项目原创及二次精修的美术贴图、四幕史实开场 CG 原画、音频文件与文档图片（位于 `assets/`、`docs/`、`devlog/clips/`、`devlog/devlog_audio.mp3`、`devlog/yongchangbao_devlog.mp4`）统一采用 **CC BY-NC-SA 4.0（署名-非商业性使用-相同方式共享 4.0 国际许可协议）** 发布，署名「永昌堡：铁血筑城项目组」，详见 [`LICENSE-ASSETS.md`](LICENSE-ASSETS.md)。
+
+- 您可以出于**非商业用途**复制、传播或改编上述资产，但必须保留原作者署名，且基于其创作的衍生作品须继续以 **CC BY-NC-SA 4.0** 协议分发。
+
+## 第三方素材与 AIGC 声明
+
+### 第三方素材声明
+
+- 本项目**未使用任何未经授权的第三方商业美术、音频或代码素材**。
+- 游戏运行时与内置 CJK 字体（`sarasa-mono-sc-regular` / 更纱黑体）由开源引擎 [Dora SSR](https://github.com/IppClub/Dora-SSR)（MIT 许可）及其开源字体协议（SIL OFL 1.1）提供。
+- 开发过程中查阅的地方文献资料（本地 `参考/` 目录）仅用于明嘉靖三十七年史实考据，已通过 `.gitignore` 排除，**不随本仓库分发**。
+
+### AIGC 声明
+
+- **美术资源（AIGC 辅助生成 + 人工审校精修）**：`assets/` 目录下的背景、明代青砖建筑、角色逐帧精灵及四幕史实开场 CG 原画（`cg01`–`cg04`），采用 AI 图像生成模型（Gemini / NanoBanana 等 AIGC 工具）生成初稿，并由项目组完成统一 0° 平视透视规范、明代青砖水墨调色、白边去底清理、逐帧躯干重心对齐与人高比例验收后入库。
+- **音频与旁白**：`assets/audio/` 目录下的 5 首场景 BGM 与 19 组游戏音效由项目组通过程序化合成脚本（`tools/generate_audio_assets.py`）生成；开发者日志网页及视频旁白使用 `edge-tts`（微软语音合成）生成。
+- 所有 AIGC 辅助产出均已由项目组审校并二次加工，对外分发均受上述 **CC BY-NC-SA 4.0** 资产许可约束。
